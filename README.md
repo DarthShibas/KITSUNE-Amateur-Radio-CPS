@@ -56,7 +56,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - **Why a zone stayed small:** on a full radio, a list could only add what fitted, so every zone got the same few channels. A zone itself can hold every channel of the UV60D.
   The dialog, the message after adding and the Zones page say so now
 - 2.87 was on GitHub for a few seconds with a mistake that kept the program from starting, and was taken back. This is the corrected one
-- Tried in the program with full made-up radios, the UV60D and the QRZ-1
+- **Confirmed on a real radio:** the UV60D has a zone SHTF with 200 channels. The QRZ-1 was tried with a made-up memory
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 

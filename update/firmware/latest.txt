@@ -17,4 +17,4 @@ note rt890 Runs on a real radio: A and B show different zones there
 fw uv60d KITSUNE_v2.22_UV60D.bin 60842 ad66c9d352ffc395923ba20aeb43b6f501fd6267d69e310bacb07b8cf422535f 2.44 KITSUNE v2.22
 note uv60d Zones have names: SHTF, LOCAL and so on. Give them on the Zones page of KITSUNE CPS 2.75
 note uv60d The radio shows the name in the list of zones, at the top of the main screen and above the channel list
-note uv60d Tried in an emulator, not on a real radio yet
+note uv60d Confirmed on a real radio: a zone SHTF with 200 channels
