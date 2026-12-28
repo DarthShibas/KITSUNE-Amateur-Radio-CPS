@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.78
+# KITSUNE CPS 2.79
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -43,12 +43,15 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.78
+## New in CPS 2.79
 
-- **KG-UV9PX+, side key PF1:** Scan, Stopwatch and Flashlight are gone from its choices. They came from a related radio, and on a real KG-UV9PX+ they don't work.
-  PF2 and PF3 held still have them. If PF1 is set to one of them now, it shows as "as on the radio": choose another one and write
-- **KG-UV9PX+:** reading and writing are confirmed on a real radio
-- Everything else is the same as in 2.77
+- **RT-890: zones instead of scan lists,** with MIKA v3.14. The page Scan lists is called Zones now, and what you had in the lists is still there. On the radio,
+  UP, DOWN and the scan stay inside the zone you choose, A and B show its name, and holding the star key changes it
+- **RT-890: a list can name its zone.** When you add a list such as SHTF 200, choose a zone, and its name is right below, as on the RT-752
+- **RT-890: several channels at once go into a zone:** type slots such as 1-10, 18 under Add channel on the Zones page
+- **RT-890:** channels that were never put into a list counted as in all eight. Now they are in none, so a zone has only what you put into it. If you added SHTF 200 before,
+  add it once more and choose its zone: then the channels you already had are in it too. Nothing gets in twice
+- Tried with the real firmware in an emulator: all of SHTF 200 in a zone, written, read back and shown on the radio's screen. Not on a real radio yet
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -56,8 +59,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.78.dmg](downloads/KITSUNE-CPS-2.78.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.78-mac.zip](downloads/KITSUNE-CPS-2.78-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.79.dmg](downloads/KITSUNE-CPS-2.79.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.79-mac.zip](downloads/KITSUNE-CPS-2.79-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).
@@ -119,7 +122,7 @@ has one side key: monitor, power, alarm or nothing. The buttons of the UV-5RX3, 
 | Side key 1, upper | Power | Spectrum |
 | Side key 2, lower | Weather | Monitor |
 | EXIT | Back; on the main screen, switch between A and B | |
-| `*` | Scan | Lock the keys, or the key that has the lock printed on it: `#` on the RT-890 and UV60D |
+| `*` | Scan | Lock the keys, or the key that has the lock printed on it: `#` on the RT-890 and UV60D, where held `*` opens the zones |
 | `#` | Channels or VFO; in FM broadcast, station list or frequency | |
 | 0 | Digit | FM broadcast |
 | 1 | Digit | Scan |

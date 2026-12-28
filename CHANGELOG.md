@@ -3,6 +3,16 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.79
+
+- **RT-890: zones instead of scan lists,** with MIKA v3.14. The page Scan lists is called Zones now, and what you had in the lists is still there. On the radio,
+  UP, DOWN and the scan stay inside the zone you choose, A and B show its name, and holding the star key changes it
+- **RT-890: a list can name its zone.** When you add a list such as SHTF 200, choose a zone, and its name is right below, as on the RT-752
+- **RT-890: several channels at once go into a zone:** type slots such as 1-10, 18 under Add channel on the Zones page
+- **RT-890:** channels that were never put into a list counted as in all eight. Now they are in none, so a zone has only what you put into it. If you added SHTF 200 before,
+  add it once more and choose its zone: then the channels you already had are in it too. Nothing gets in twice
+- Tried with the real firmware in an emulator: all of SHTF 200 in a zone, written, read back and shown on the radio's screen. Not on a real radio yet
+
 ## CPS 2.78
 
 - **KG-UV9PX+, side key PF1:** Scan, Stopwatch and Flashlight are gone from its choices. They came from a related radio, and on a real KG-UV9PX+ they don't work.

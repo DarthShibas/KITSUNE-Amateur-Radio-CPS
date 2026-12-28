@@ -1,5 +1,6 @@
-# Zones against the real firmware: the zone the radio starts in, chosen on the Settings page, and on the RT-752 two zones for a channel.
-#   zones.py rt4d EMU4D FIRMWARE.bin | rt752 EMU752 FIRMWARE.bin FIXTURE752.py      (needs KITSUNE v2.26, MIKA v2.7. Made-up memories; EMU4D built with -DHZ=144000000ull)
+# Zones against the real firmware: the zone the radio starts in, chosen on the Settings page, two zones for a channel on the RT-752,
+# several on the RT-890, and what an older MIKA there gets.
+#   zones.py rt4d EMU4D FIRMWARE.bin | rt752 EMU752 FIRMWARE.bin FIXTURE752.py | rt890 EMU890 FIRMWARE.bin      (needs KITSUNE v2.26, MIKA v2.7 and v3.14. Made-up memories; EMU4D built with -DHZ=144000000ull)
 import os, shutil, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 H = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(H); K, A = sys.argv[1], [os.path.abspath(x) for x in sys.argv[2:]]; T = '/tmp/zones-' + K; shutil.rmtree(T, ignore_errors=True); os.makedirs(T); os.chdir(T); bad = 0; rd = lambda f: open(f, 'rb').read(); errs = []
@@ -7,6 +8,9 @@ def ok(t, c, x=''): global bad; bad += not c; print('ok  ' if c else 'BAD ', t, 
 if K == 'rt4d':
     subprocess.run([sys.executable, H + '/made.py', 'rt4d', 'new'], check=True); shutil.copy(A[1], 'fw')
     run = lambda mem, script: subprocess.Popen([A[0], 'fw', mem], stdin=subprocess.PIPE, stdout=open('emu.log', 'a'), text=True); boot, end = 'run 14000\n', 'savesf after.bin\nstat\n'
+elif K == 'rt890':
+    subprocess.run([sys.executable, H + '/made.py', 'rt890', 'new'], check=True); shutil.copy(A[1], 'fw')
+    run = lambda mem, script: subprocess.Popen([A[0], 'fw', mem], stdin=subprocess.PIPE, stdout=open('emu.log', 'a'), text=True); boot, end = 'run 9000\n', 'savesf after.bin\nstat\n'
 else:
     subprocess.run([sys.executable, A[2], 'fw', 'new', A[1]], check=True)
     run = lambda mem, script: subprocess.Popen([A[0], 'fw', mem], stdin=subprocess.PIPE, stdout=open('emu.log', 'a'), text=True); boot, end = 'adc 8 3050\nbk 1\npins 2\nrun 3500\nidle 40\n', 'save x after.bin\nstat\n'
@@ -14,7 +18,7 @@ def radio(mem, script): p = run(mem, script); p.stdin.write(boot + script + end)
 radio('new', 'run 60000\n' if K == 'rt4d' else 'run 5000\n').wait(); shutil.copy('after.bin', 'mem'); shutil.copy('mem', 'fresh')	# its first start
 def session(work, shot):
     if os.path.exists('pty.name'): os.remove('pty.name')
-    p = radio('mem', 'pty 60\nrun %d\nshot %s.ppm\n' % (45000 if K == 'rt4d' else 6000, shot))
+    p = radio('mem', ('idle 6\npty\n' if K == 'rt890' else 'pty 60\n') + 'run %d\nshot %s.ppm\n' % ({'rt4d': 45000, 'rt890': 11000}.get(K, 6000), shot))
     while not os.path.exists('pty.name') or not rd('pty.name'): time.sleep(.1)
     time.sleep(.5); s = subprocess.Popen(['perl', C + '/server.pl'], env={**os.environ, 'KITSUNE_NO_OPEN': '1', 'KITSUNE_PORTS': open('pty.name').read(), 'KITSUNE_STORE': T + '/store', 'KITSUNE_UPDATES': T + '/u'}, stdout=subprocess.PIPE, text=True); url = s.stdout.readline().strip()
     try:
@@ -43,6 +47,21 @@ if K == 'rt4d':
         ok('and on the radio', said(g) == 'SHTF', said(g)); ok('200 channels', g.evaluate("R.sets().find(z=>z.name==='SHTF').m.length") == 200)
         g.click('nav >> text=Zones'); g.locator('tbody tr', has_text='SHTF').click(); g.click('text=Delete zone'); ok('the zone itself is deleted: All Channels', said(g) == 'All Channels', said(g)); g.evaluate('undo()'); ok('Undo brings both back', said(g) == 'SHTF', said(g))
         ok('its last channel is deleted: All Channels', g.evaluate("(()=>{const z=R.sets().find(z=>z.name==='Second').m,s=R.sets().find(z=>z.name==='SHTF').m;for(const i of s)R.delCh(i);touch();return R.sets().length})()") >= 1 and said(g) == 'All Channels', said(g))
+elif K == 'rt890':
+    want = {}; LS, EX = 0x9000, 0x100
+    def first(g):
+        ok('a new radio: no channel is in a zone', g.evaluate("R.sets().length") == 0); ok('the radio takes the list SHTF 200, without what it can\'t do', sum(g.evaluate(PUT, LIST)) == 200)
+        g.evaluate("(()=>{const many=%s,L=many(3,14500000,'L');rename890(0,'SHTF');for(const i of shtf)setCh(i,{...getCh(i),lists:1});for(const i of L)setCh(i,{...getCh(i),lists:2});setCh(L[1],{...getCh(L[1]),lists:0x83});img[0x1000+32*L[2]+19]=255;touch();draw()})()" .replace("rename890(0,'SHTF')", "(wr16(%d,0xA12B),pname(%d,10,'SHTF',32))" % (LS, LS + 16)) % MANY)
+        ok('all eight, as older firmware left it: in none', 'L 3' not in str(g.evaluate("R.sets().map(z=>z.m.map(i=>getCh(i).name))")))
+        g.click('nav >> text=Zones'); g.locator('tbody tr').nth(1).click(); f = g.locator('aside fieldset input').first; f.fill('Local'); f.press('Tab'); a = g.get_by_label('Add channel'); a.fill('1'); a.press('Tab'); g.get_by_label('Add channel').fill('3-4, 6'); g.get_by_label('Add channel').press('Tab'); ok('a list of slots goes into a zone', g.locator('.mem > div').count() == 6, g.locator('.mem').inner_text()); g.locator('.mem button').nth(1).click(); g.locator('.mem button').nth(1).click(); g.locator('.mem button').nth(1).click(); g.wait_for_timeout(100); g.screenshot(path='page.png')
+        zone(g).select_option(label='SHTF'); want['n'] = g.evaluate('R.sets().map(z=>[z.name,z.m])'); print('  ', [(n, len(m)) for n, m in want['n']]); ok('three zones', [n for n, m in want['n']] == ['SHTF', 'Local', 'Zone 8'] and len(want['n'][1][1]) == 3, want['n'][1:]); write(g)
+    def second(g):
+        ok('the radio is in SHTF', said(g) == 'SHTF', said(g)); ok('every zone of every channel is there', g.evaluate('R.sets().map(z=>[z.name,z.m])') == want['n']); ch = g.evaluate('[rd16(0x3c),rd16(0x3e),img[0x3b]&6]'); m = dict((n, m) for n, m in want['n'])['SHTF']
+        ok('and both sides are on a channel of it, where they show channels', all(c in m for c, b in zip(ch, (2, 4)) if ch[2] & b), ch); g.click('nav >> text=Buttons'); ok('held * opens the zones', 'Zones' in g.evaluate("[...document.querySelectorAll('.set fieldset select')].map(e=>e.selectedOptions[0].textContent)")); g.screenshot(path='buttons.png')
+    # What Write radio would send: which mark at 0x44, held * and pressed * it takes for the same. file: that is of an older version, or else the radio is
+    P = "([file,held])=>{const old=img.slice(),keep=img.slice(),K=[%d,%d],r=[];(file?img:old)[0x44]&=127;img[K[0]]=held;if(!file)img[K[1]]=35;img[0x1000]^=1;const p=R.plan(old)[0];for(const m of [0,128])for(const h of [0,24,35])for(const s of [0,11,35]){const n=img.slice();n[0x44]=n[0x44]&127|m;n[K[0]]=h;n[K[1]]=s;if(p.good(n))r.push([m,h,s])}img.set(keep);return r}" % (EX + 11, EX + 24)
+    def third(g):
+        r = g.evaluate(P, [1, 24]); ok('a file of an older version: held * gets the zones', r == [[128, 35, 11]], r); r = g.evaluate(P, [0, 35]); ok('an older radio: held * shows the frequency again, and * nothing it doesn\'t know', r == [[0, 24, 0]], r)
 else:
     def first(g):
         ok('the radio takes all 200 of SHTF 200', g.evaluate(PUT, LIST) == [200, 0]); ok('two zones are possible', g.evaluate("(()=>{const many=%s,L=many(3,14500000,'L'),X=shtf;pname(32992+8,12,'LOCAL',0);pname(32992+20,12,'SHTF',0);for(const i of L)setCh(i,{...getCh(i),zone:1});for(const i of X)setCh(i,{...getCh(i),zone:2});setCh(L[1],{...getCh(L[1]),zone2:2});touch();draw();return [getCh(L[1]).zone,getCh(L[1]).zone2]})()" % MANY) == [1, 2])
@@ -53,16 +72,16 @@ else:
     def third(g):
         w = g.evaluate("(()=>{const old=img.slice();old[33120+41]=8;const i=all(R.nch,hasCh).find(i=>getCh(i).zone2),a=i<500?32*i:0,L=[],q=R.plan(old).map(t=>t.name);return [img[a+17]>15,q]})()"); ok('a radio with v2.6 would get one zone for each channel', w[0] and any('Channels' in x for x in w[1]), w)
 session(first, 'one'); session(second, 'two'); session(third, 'three')
-if K == 'rt752':	# a list goes into a zone and names it, all in one window
+if K != 'rt4d':	# a list goes into a zone and names it, all in one window
     def add(g, card):
         g.click('nav >> text="Add channels"'); g.wait_for_timeout(900); g.locator('.two .card', has_text=card).first.locator('text=Look and add…').click(); g.click('.bar button.go'); g.wait_for_selector('#dx select'); return g.locator('#dx select'), g.locator('#dx input')
     sets = lambda g: {z: n for z, n in g.evaluate("R.sets().map(z=>[z.name,z.m.length])")}
     def fourth(g):
-        z, n = add(g, 'SHTF 200'); ok('no zone unless one is chosen, and then no name either', z.input_value() == '0' and n.is_disabled() and n.input_value() == '')
+        N = g.evaluate(PUT.replace('setCh(s,c);P.push(s)', 'P.push(1)').replace('const s=free(R.nch,hasCh);', ''), LIST)[0]; want['N'] = N; z, n = add(g, 'SHTF 200'); ok('no zone unless one is chosen, and then no name either', z.input_value() == '0' and n.is_disabled() and n.input_value() == '')
         z.select_option('3'); ok('a zone without a name gets the name of the list', n.is_enabled() and n.input_value() == 'SHTF 200', n.input_value()); g.screenshot(path='add.png')
-        n.fill('SHTF'); g.click('#db button.go'); g.wait_for_timeout(200); ok('or another one, typed there', sets(g).get('SHTF') == 200, sets(g))
-        z, n = add(g, 'Railroad'); z.select_option('3'); ok('a zone that has a name keeps it', n.input_value() == 'SHTF', n.input_value()); z.select_option('4'); had = n.input_value(); n.fill(''); g.click('#db button.go'); g.wait_for_timeout(200); ok('no name: it stays Zone 4', had != '' and 'SHTF' in sets(g) and g.evaluate("gname(32992+8+36,12)") == '', (had, sets(g)))
+        n.fill('SHTF'); g.click('#db button.go'); g.wait_for_timeout(200); ok('or another one, typed there', sets(g).get('SHTF') == N, sets(g))
+        z, n = add(g, 'Railroad'); z.select_option('3'); ok('a zone that has a name keeps it', n.input_value() == 'SHTF', n.input_value()); z.select_option('4'); had = n.input_value(); n.fill(''); g.click('#db button.go'); g.wait_for_timeout(200); ok('no name: it stays Zone 4', had != '' and 'SHTF' in sets(g) and g.evaluate("gname(32992+8+36,12)" if K == 'rt752' else "gname(0x9000+16+30,10).trim()") == '', (had, sets(g)))
         zone(g).select_option(label='SHTF'); write(g)
-    def fifth(g): ok('the radio has the zone, its name and its channels', said(g) == 'SHTF' and sets(g).get('SHTF') == 200, (said(g), sets(g)))
+    def fifth(g): ok('the radio has the zone, its name and its channels', said(g) == 'SHTF' and sets(g).get('SHTF') == want['N'], (said(g), sets(g)))
     shutil.copy('fresh', 'mem'); session(fourth, 'four'); session(fifth, 'five')
 ok('no page errors', not errs, errs); log = open('emu.log').read(); ok('the firmware never crashed', 'FAULT' not in log and 'WATCHDOG' not in log); print('failed:', bad); sys.exit(bad > 0)
