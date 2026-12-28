@@ -3,6 +3,8 @@
 # ACK=late: its 06 after a block comes only with the next command, as CHIRP and the maker's program would both allow. GAP=ms: gives up on the seven
 # bytes at the start when they come further apart than that.
 # REBOOT=s: starts again when it is left alone for half a second after a write, and hears nothing for so long.
+# MENU=1: after a write it puts the step, power, width, tones, shift and band of the channel in use into its settings, which are numbered like its menu,
+# and marks 70 cm channels. KEEPS=n: byte n goes back to what it was after every write.
 # DROP=1: loses the byte at 0x1fcf when 64 bytes are read there, as newer ones do. LOSE=1: forgets one block. SHORT=n: the connection ends after n blocks, once.
 import os, pty, select, sys, termios, time, tty
 F, NAME = sys.argv[1:3]; d = bytearray(open(F, 'rb').read()[:0x1948]); E = lambda k, v='0': os.environ.get(k, v)
@@ -13,12 +15,20 @@ HI = bytes.fromhex('50bbff20120725'); m, s = pty.openpty(); tty.setraw(s); log =
 deaf, cut, lose, short = (int(E(x)) for x in ('DEAF', 'CUT', 'LOSE', 'SHORT')); open(NAME, 'w').write(os.ttyname(s))
 owed = b''; came = told = 0; gap = int(E('GAP')) / 1000; late = E('ACK', '') == 'late'
 def say(t): log.write(t + '\n'); log.flush()
+was = {int(k, 0): mem[int(k, 0)] for k in E('KEEPS', '').split(',') if k}
+def own():
+    if E('MENU') == '1':
+        for k in (1, 2, 5, 10, 11, 12, 13, 15, 17, 25, 26, 27, 28, 33, 40, 41): mem[0xe20 + k] = (mem[0xe20 + k] + 1) & 15
+        for i in range(128):
+            if mem[16 * i] != 255 and mem[16 * i + 3] >= 0x40: mem[16 * i + 12] |= 16
+    for k, v in was.items(): mem[k] = v
+    out()
 def out(): open(F + '.out', 'wb').write(bytes(d[:8]) + mem[:0x1800] + mem[0x1ec0:])
 while True:
-    wrote = E('REBOOT') != '0' and n > told
+    wrote = (E('REBOOT') != '0' or E('MENU') == '1' or was) and n > told
     if not select.select([m], [], [], .5 if wrote else 3)[0]:
         on = 0; buf = b''
-        if wrote: told = n; say('starts again'); time.sleep(int(E('REBOOT'))); termios.tcflush(m, termios.TCIOFLUSH); termios.tcflush(s, termios.TCIFLUSH)
+        if wrote: own(); told = n; say('starts again'); time.sleep(int(E('REBOOT'))); termios.tcflush(m, termios.TCIOFLUSH); termios.tcflush(s, termios.TCIFLUSH)
         continue  # left alone, it goes back to being a radio
     if gap and on == 0 and buf and time.time() - came > gap: say('too slow'); buf = b''
     came = time.time()

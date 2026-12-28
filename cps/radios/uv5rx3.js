@@ -110,11 +110,18 @@ async function put(d,B,f0,f1){for(let k=0;k<B.length;k++){const a=there(B[k]);if
 // Some radios restart after a write. Then nothing is sent for a while, so that it isn't disturbed, and it is called with long pauses
 async function back(){if(await one(0x1e80,64))return;for(let t=0;t<5;t++){if(stop)throw new Err('');await nap(t?3000:4000);if(await knock(t)&&await one(0x1e80,64))return}
  throw new Err('Everything was sent, but the radio didn’t answer afterwards, so it couldn’t be checked. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.'+seen())}
-// What the radio changes by itself when it starts again: the mode in use, the key lock and the VFOs, and the side in use, which is the highest bit at 42
-const LIVE=[...Array(5).keys()].map(k=>SET+43+k).concat([...Array(0x40).keys()].map(k=>0xf10+k));
+/* The check after a write covers what the pages set, and nothing else. The settings are numbered like the radio's menu, and the menus in between, which belong to the channel or VFO in use
+   (1 step, 2 power, 5 width, 10 to 13 tones, 25 shift, 33 band and others), are filled in by the radio itself. So are the VFOs, the mode in use and the key lock when it starts again */
+const OWN=a=>a>=SET+43&&a<SET+48||a>=VFO[0]&&a<VFO[1]+0x20,HEX=(d,a,n)=>[...d.subarray(a,a+n)].map(x=>x.toString(16).padStart(2,'0')).join(' ');
+function differs(want,now){const L=[],bits=(a,n,m)=>{for(let k=0;k<n;k++)if((want[a+k]^now[a+k])&(m?m[k]:255))return true;return false},add=(t,a,n)=>L.push(`${t}: sent ${HEX(want,a,n)}, came back ${HEX(now,a,n)}`);
+ const M=[255,255,255,255,255,255,255,255,255,255,255,255,15,0,3,79];
+ for(let i=0;i<NCH;i++){const a=o(i),e=want[a]===255;if(e?now[a]!==255:bits(a,16,M))add(`Channel ${i+1}`,a,16);if(!e&&name7(nm(i),want)!==name7(nm(i),now))L.push(`Name of channel ${i+1}: sent “${name7(nm(i),want)}”, came back “${name7(nm(i),now)}”`)}
+ for(const r of ROWS){const[t,a,k,x]=r,n={text:7,code:x,freq:8,offs:6,tone:2,vhf:4}[k];if(OWN(a))continue;if(n){if(bits(a,n))add(t,a,n)}else{const w=at(r),v=gbit(w,want),q=gbit(w,now),f=v=>k?k.find(([c])=>c===v)?.[1]??v:v?'on':'off';if(v!==q)L.push(`${t}: sent ${f(v)}, came back ${f(q)}`)}}
+ return L}
 function plan(old){const want=old.slice(),range=(a,n)=>want.set(img.subarray(a,a+n),a);range(8,16*NCH);range(nm(0),16*NCH);
+ for(let i=0;i<NCH;i++){const a=o(i);if(want[a]!==255&&[0,1,2,3].every(k=>want[a+k]===old[a+k])){want[a+12]=want[a+12]&15|old[a+12]&0xf0;want[a+13]=old[a+13]}}	// marks of the radio itself
  if(hasSet()){const lim=limits(img),txt=!blank(UP,64);if(lim){range(LIM,11);if(STD.every((x,i)=>i<11||x===img[LIM+i]))range(LIM+11,5)}for(const r of ROWS){if(inLim(r)&&!lim||inTxt(r)&&!txt)continue;const[,a,k,x]=r,n={text:7,code:x,freq:8,offs:6,tone:2,vhf:4}[k];if(n){range(a,n);if(k==='freq')want[a+18]=want[a+18]&0xfe|img[a+18]&1}else{const[b,l,q]=at(r),m=(1<<q)-1<<l;want[b]=want[b]&~m|img[b]&m}}}
- const B=diff(want,old),live=new Set(LIVE);return B.length?[{name:'Channels and settings',size:B.length*16,write:(a,b)=>put(want,B,a,b),good:now=>want.every((x,i)=>i<8||x===now[i]||live.has(i)||i===SET+42&&!((x^now[i])&127))}]:[]}
+ const B=diff(want,old);return B.length?[{name:'Channels and settings',size:B.length*16,write:(a,b)=>put(want,B,a,b),good:now=>!differs(want,now).length,tell:now=>differs(want,now)}]:[]}
 addRadio({id:'uv5rx3',name:'Baofeng UV-5RX3',short:'UV-5RX3',nch:NCH,nameLen:7,noMid:true,ext:'.img',accept:'.img,.bin',setWord:'',modes:[['FM','FM']],tabs:{Settings:settings},
  startText:'For the UV-5R with 2 m, 1.25 m and 70 cm that Radioddity sells, with the firmware it came with. Opens the .img files CHIRP saves for it. Files saved here open in CHIRP too.',
  startNote:'Switch the radio on normally and plug in the cable. No keys to hold.',fileHint:'A UV-5RX3 .img file starts at 6,472 bytes. Files of a UV-5R with 2 m and 70 cm only aren’t opened here.',

@@ -1,11 +1,10 @@
 KITSUNE-CPS-UPDATE 1
-version 2.81
-bundle KITSUNE-CPS-2.81.bundle 1336998 bf5ae3e313e5fb6f93da2f768b6bb3e84d6c6b96545956e0dd1f73b4766a165f
-fw rt4d KITSUNE v2.27
+version 2.82
+bundle KITSUNE-CPS-2.82.bundle 1338423 737de033741fe4f7ac166c83bfeead567f38d3c446944ca934b9eb9a55489d9b
+fw rt4d KITSUNE v2.28
 fw rt752 MIKA v2.7
 fw rt890 MIKA v3.14
 fw uv60d KITSUNE v2.22
-note TD-M8S: writing no longer stops at the name "WGRA7". That is the radio's normal name with its first letters garbled, most likely because the program greeted it too soon after the end of a session. The program now waits a second before it greets the radio again, and a garbled name doesn't stop it: the memory shows which radio it is
-note TD-M8S: a BF-888 is still left alone, also with a garbled name
-note TD-M8S: if a write stops, the message lists the last exchanges on the cable. Send them along, and the cause can be found
-note Tried with a simulated radio that garbles its name in the same way. Writing isn't confirmed on a real TD-M8S yet
+note UV-5RX3: the check after a write no longer finds a difference where there is none. On a real one, 2.77 read and wrote, but then said "The check found a difference". It also compared places the radio is expected to fill in by itself after a write, such as step, power and shift of the channel in use. Now it compares everything the pages show, and leaves out what the radio keeps for itself
+note UV-5RX3: a real difference is named, with what was sent and what came back, for example "Squelch: sent 5, came back 3"
+note Tried with a simulated radio that behaves like this, which gave the same message with 2.80. Not yet confirmed on a real UV-5RX3

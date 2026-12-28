@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.81
+# KITSUNE CPS 2.82
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -25,7 +25,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
   Reading and writing are confirmed on a real one
 - The **KG-UV980P**, a mobile radio for 10 m, 6 m, 2 m and 70 cm, the same way: channels and all settings, 20 FM stations, keys, scan groups and VFO
 - The **UV-5RX3** for 2 m, 1.25 m and 70 cm, with its maker's firmware: channels, all settings, DTMF codes, band limits and VFO.
-  Reading failed on a real one up to 2.76; since 2.78 it should work, but that isn't confirmed yet
+  Reading works on a real one. The check after a write is corrected in 2.82, and that isn't confirmed yet
 - The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key.
   Reading is confirmed on a real one, writing not yet
 - The **QRZ-1** with its maker's firmware: its 200 channels, settings, 24 FM stations and VFO, and files from RT Systems.
@@ -43,13 +43,12 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.81
+## New in CPS 2.82
 
-- **TD-M8S: writing no longer stops at the name "WGRA7".** That is the radio's normal name with its first letters garbled, most likely because the program greeted it
-  too soon after the end of a session. The program now waits a second before it greets the radio again, and a garbled name doesn't stop it: the memory shows which radio it is
-- **TD-M8S:** a BF-888 is still left alone, also with a garbled name
-- **TD-M8S:** if a write stops, the message lists the last exchanges on the cable. Send them along, and the cause can be found
-- Tried with a simulated radio that garbles its name in the same way. Writing isn't confirmed on a real TD-M8S yet
+- **UV-5RX3: the check after a write no longer finds a difference where there is none.** On a real one, 2.77 read and wrote, but then said "The check found a difference". It also compared places
+  the radio is expected to fill in by itself after a write, such as step, power and shift of the channel in use. Now it compares everything the pages show, and leaves out what the radio keeps for itself
+- **UV-5RX3: a real difference is named**, with what was sent and what came back, for example "Squelch: sent 5, came back 3"
+- Tried with a simulated radio that behaves like this, which gave the same message with 2.80. Not yet confirmed on a real UV-5RX3
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -57,8 +56,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.81.dmg](downloads/KITSUNE-CPS-2.81.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.81-mac.zip](downloads/KITSUNE-CPS-2.81-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.82.dmg](downloads/KITSUNE-CPS-2.82.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.82-mac.zip](downloads/KITSUNE-CPS-2.82-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).

@@ -3,6 +3,13 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.82
+
+- **UV-5RX3: the check after a write no longer finds a difference where there is none.** On a real one, 2.77 read and wrote, but then said "The check found a difference". It also compared places
+  the radio is expected to fill in by itself after a write, such as step, power and shift of the channel in use. Now it compares everything the pages show, and leaves out what the radio keeps for itself
+- **UV-5RX3: a real difference is named**, with what was sent and what came back, for example "Squelch: sent 5, came back 3"
+- Tried with a simulated radio that behaves like this, which gave the same message with 2.80. Not yet confirmed on a real UV-5RX3
+
 ## CPS 2.81
 
 - **TD-M8S: writing no longer stops at the name "WGRA7".** That is the radio's normal name with its first letters garbled, most likely because the program greeted it
