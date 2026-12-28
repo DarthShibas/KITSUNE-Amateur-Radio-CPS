@@ -72,7 +72,7 @@ function settings(m){if(!hasSet())return page(m,el('h2',{textContent:'Settings'}
   el('p',{className:'note',textContent:'Not here: the squelch steps of each band. They are calibration, not a setting, and the backup has them.'}),el('p',{className:'note',textContent:'Write radio sends the settings together with the channels.'}))}
 /* ---------- cable ---------- */
 const HI=[0x50,0xbb,0xff,0x20,0x12,0x07,0x25],LOST='No answer from the radio. Switch it off, push the plug all the way in, switch it on, turn the volume up and wait until it shows its frequencies. No station should be on the air on the frequency it is on.';
-let head8=null,other='',owed=false,trace='';const text=b=>String.fromCharCode(...b).replace(/[^ -~]+/g,' ').trim(),hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ')||'nothing';
+let PORT='',head8=null,other='',owed=false,trace='';const text=b=>String.fromCharCode(...b).replace(/[^ -~]+/g,' ').trim(),hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ')||'nothing';
 // How far it came and what the radio sent, for the messages: without that nobody can tell why a radio wasn't read
 const seen=()=>trace&&`\n\nWhat the radio sent last: ${trace}`;
 // The seven bytes go in one piece, 10 ms apart, as CHIRP sends them; every other try without a pause, as the maker's program does. Its first answer is
@@ -93,35 +93,42 @@ const low=()=>rd(0x1e80);
 async function version(){await low();return text((await rd(0x1ec0)).slice(48,62))}
 const open=p=>api('/open?baud=9600&port='+encodeURIComponent(p)),bye=async()=>{try{await api('/close')}catch(e){}};
 async function mine(){const v=await version();if(!/^HN5RV/.test(v))other=v||'?';return!other}
-async function hello(p){await open(p);for(let t=0;t<8;t++){if(stop)throw new Err('');if(await knock(t)){if(await mine())return;throw new Err(`This radio answers like a UV-5R, but its firmware calls itself “${other}”, and not HN5RV as the UV-5RX3 does. Its memory may be laid out in another way, so it is left alone. Nothing was changed.`)}await nap(t%3===2?2500:700)}throw new Err(LOST+seen())}
+async function hello(p){PORT=p;went=[];await open(p);for(let t=0;t<8;t++){if(stop)throw new Err('');if(await knock(t)){if(await mine())return;throw new Err(`This radio answers like a UV-5R, but its firmware calls itself “${other}”, and not HN5RV as the UV-5RX3 does. Its memory may be laid out in another way, so it is left alone. Nothing was changed.`)}await nap(t%3===2?2500:700)}throw new Err(LOST+seen())}
 async function who(p){await open(p);for(let t=0;t<2;t++){if(stop)throw new Err('');if(await knock(t)){const m=await mine();await bye();return m?{fw:''}:null}await nap(500)}return null}
 // Newer ones lose the byte at 0x1fcf when 64 bytes are read there, and everything behind it moves: then the last 64 are read in steps of 16
 async function part(a){if(a<0x1fc0)return rd(a);const d=await rd(a);if(d[15]!==255)return d;const r=new Uint8Array(64);for(let k=0;k<64;k+=16)r.set(await rd(a+k,16),k);return r}
 const BLOCKS=[...Array(0x60).keys()].map(k=>k*64).concat([0,1,2,3,4].map(k=>0x1ec0+k*64));
 async function readAll(name,f0,f1){const d=new Uint8Array(SIZE);for(let k=0;k<BLOCKS.length;k++){if(stop)throw new Err('');if(!(k&3))step(name,f0+(f1-f0)*k/BLOCKS.length);if(BLOCKS[k]===0x1ec0)await low();d.set(await part(BLOCKS[k]),8+64*k)}d.set(head8);
  if(!looks(d))throw new Err('What the radio sent doesn’t look like a UV-5RX3’s memory, so it is left alone.');return d}
-// Only the blocks of 16 bytes that differ. In the upper block that can be two: start text and limits, each alone, as its maker's program sends them
 const diff=(a,b)=>{const r=[];for(let k=8;k<SIZE;k+=16)if(a.subarray(k,k+16).some((x,i)=>x!==b[k+i]))r.push(k);return r};
-async function put(d,B,f0,f1){for(let k=0;k<B.length;k++){const a=there(B[k]);if(!(k&3))step('Writing… Don’t touch the cable.',f0+(f1-f0)*k/B.length);
-  const b=[0x58,a>>8,a&255,16,...d.slice(B[k],B[k]+16)],send=async()=>{const n=owed?2:1,r=await xf(b,n,1500);owed=false;return r.length===n&&r.every(x=>x===6)};
-  let good=await send();if(!good&&!k){await nap(2000);if(await knock())good=await send()}
-  if(!good)throw new Err('The radio didn’t confirm a block, so only some of the changes are on it now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.')}
- step('Asking the radio again…',f1);await nap(1000);await back()}
-// Some radios restart after a write. Then nothing is sent for a while, so that it isn't disturbed, and it is called with long pauses
-async function back(){if(await one(0x1e80,64))return;for(let t=0;t<5;t++){if(stop)throw new Err('');await nap(t?3000:4000);if(await knock(t)&&await one(0x1e80,64))return}
- throw new Err('Everything was sent, but the radio didn’t answer afterwards, so it couldn’t be checked. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.'+seen())}
+/* Writing. Newer ones store what they are sent only when the session ends, and only when all of it came: up to 2.89 just the blocks that differ were sent and read again at once, and a real
+   radio confirmed them all and kept none. A part of the upper block even wipes its neighbours (CHIRP's issue 10505). So it goes as CHIRP and uv5rtool do it: the radio is left alone after the
+   read until it has started again, then the whole main block goes out in order, in a session of its own, and nothing is read before the radio has started again after that.
+   The upper block, which has the calibration, goes with it only when something in it changes, or on the second try, and then always as a whole, with what was read from this radio */
+const range16=(a,b)=>[...Array((b-a)/16).keys()].map(k=>a+16*k),MAIN=range16(8,UP).filter(a=>a!==0xcf8&&a!==0xdf8),UPPER=range16(UP,SIZE);let went=[];
+async function anew(f,text,n){try{await api('/close')}catch(e){}for(let k=n;k>0;k--){if(stop)throw new Err('');step(`${text} Waiting ${k} s…`,f);await nap(1000)}
+ await open(PORT);const t0=Date.now();for(let t=0;t<6;t++){if(stop)throw new Err('');step('Asking the radio again…',f);if(await knock(t)){went.push(`answered after ${n+Math.round((Date.now()-t0)/1000)} s`);return true}await nap(3000)}return false}
+async function put(d,upper,f0,f1){if(upper&&!/^HN5RV/.test(tag(d)))throw new Err('The block with calibration and band limits wasn’t read properly, so nothing was written. Switch the radio off and on and choose Write radio again.');
+ const B=upper?[...MAIN,...UPPER]:MAIN,part=(f1-f0)/10,first='The radio starts again before it is written.';
+ for(let t=0;;t++){if(!await anew(f0,first,6))throw new Err('The radio didn’t answer again after it was read. Nothing was changed. Switch it off and on and choose Write radio again.'+seen());
+  let k=0;for(;k<B.length;k++){const a=there(B[k]);if(!(k&7))step('Writing… Don’t touch the cable.',f0+part+(f1-f0-2*part)*k/B.length);
+   const[r]=await Promise.all([xf([0x58,a>>8,a&255,16,...d.slice(B[k],B[k]+16)],1,1500),nap(50)]);if(r[0]!==6){trace=`block ${a.toString(16)}: ${hex(r)}`;break}}
+  went.push(`${k} of ${B.length} blocks confirmed`);if(k===B.length)break;if(!k&&t<2)continue;
+  throw new Err(k?`The radio stopped confirming after ${k} of ${B.length} blocks, so its memory may be incomplete now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.${seen()}`:'The radio didn’t take the first block. Nothing was changed. Switch it off and on and choose Write radio again.'+seen())}
+ if(!await anew(f1-part,'Everything is sent. The radio stores it and starts again.',8))throw new Err('Everything was sent, but the radio didn’t answer afterwards, so it couldn’t be checked. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.'+seen())}
 /* The check after a write covers what the pages set, and nothing else. The settings are numbered like the radio's menu, and the menus in between, which belong to the channel or VFO in use
    (1 step, 2 power, 5 width, 10 to 13 tones, 25 shift, 33 band and others), are filled in by the radio itself. So are the VFOs, the mode in use and the key lock when it starts again */
 const OWN=a=>a>=SET+43&&a<SET+48||a>=VFO[0]&&a<VFO[1]+0x20,HEX=(d,a,n)=>[...d.subarray(a,a+n)].map(x=>x.toString(16).padStart(2,'0')).join(' ');
-function differs(want,now){const L=[],bits=(a,n,m)=>{for(let k=0;k<n;k++)if((want[a+k]^now[a+k])&(m?m[k]:255))return true;return false},add=(t,a,n)=>L.push(`${t}: sent ${HEX(want,a,n)}, came back ${HEX(now,a,n)}`);
+function differs(want,now){const L=[],up=[...Array(SIZE-UP).keys()].filter(k=>want[UP+k]!==now[UP+k]).length,bits=(a,n,m)=>{for(let k=0;k<n;k++)if((want[a+k]^now[a+k])&(m?m[k]:255))return true;return false},add=(t,a,n)=>L.push(`${t}: sent ${HEX(want,a,n)}, came back ${HEX(now,a,n)}`);
  const M=[255,255,255,255,255,255,255,255,255,255,255,255,15,0,3,79];
  for(let i=0;i<NCH;i++){const a=o(i),e=want[a]===255;if(e?now[a]!==255:bits(a,16,M))add(`Channel ${i+1}`,a,16);if(!e&&name7(nm(i),want)!==name7(nm(i),now))L.push(`Name of channel ${i+1}: sent “${name7(nm(i),want)}”, came back “${name7(nm(i),now)}”`)}
  for(const r of ROWS){const[t,a,k,x]=r,n={text:7,code:x,freq:8,offs:6,tone:2,vhf:4}[k];if(OWN(a))continue;if(n){if(bits(a,n))add(t,a,n)}else{const w=at(r),v=gbit(w,want),q=gbit(w,now),f=v=>k?k.find(([c])=>c===v)?.[1]??v:v?'on':'off';if(v!==q)L.push(`${t}: sent ${f(v)}, came back ${f(q)}`)}}
- return L}
+ if(up)L.push(`The block with calibration, start text and band limits: ${up} bytes differ`);return L}
 function plan(old){const want=old.slice(),range=(a,n)=>want.set(img.subarray(a,a+n),a);range(8,16*NCH);range(nm(0),16*NCH);
  for(let i=0;i<NCH;i++){const a=o(i);if(want[a]!==255&&[0,1,2,3].every(k=>want[a+k]===old[a+k])){want[a+12]=want[a+12]&15|old[a+12]&0xf0;want[a+13]=old[a+13]}}	// marks of the radio itself
  if(hasSet()){const lim=limits(img),txt=!blank(UP,64);if(lim){range(LIM,11);if(STD.every((x,i)=>i<11||x===img[LIM+i]))range(LIM+11,5)}for(const r of ROWS){if(inLim(r)&&!lim||inTxt(r)&&!txt)continue;const[,a,k,x]=r,n={text:7,code:x,freq:8,offs:6,tone:2,vhf:4}[k];if(n){range(a,n);if(k==='freq')want[a+18]=want[a+18]&0xfe|img[a+18]&1}else{const[b,l,q]=at(r),m=(1<<q)-1<<l;want[b]=want[b]&~m|img[b]&m}}}
- const B=diff(want,old);return B.length?[{name:'Channels and settings',size:B.length*16,write:(a,b)=>put(want,B,a,b),good:now=>!differs(want,now).length,tell:now=>differs(want,now)}]:[]}
+ let cur=old,round=0;if(!diff(want,old).length)return[];return[{name:'Channels and settings',size:MAIN.length*16,write:(a,b)=>put(want,round++>0||diff(want,cur).some(k=>k>=UP),a,b),good:now=>{cur=now;return!differs(want,now).length},
+  tell:now=>[`How it went: ${went.join(', ')}.`,...differs(want,now)]}]}
 addRadio({id:'uv5rx3',name:'Baofeng UV-5RX3',short:'UV-5RX3',nch:NCH,nameLen:7,noMid:true,ext:'.img',accept:'.img,.bin',setWord:'',modes:[['FM','FM']],tabs:{Settings:settings},
  startText:'For the UV-5R with 2 m, 1.25 m and 70 cm that Radioddity sells, with the firmware it came with. Opens the .img files CHIRP saves for it. Files saved here open in CHIRP too.',
  startNote:'Switch the radio on normally and plug in the cable. No keys to hold.',fileHint:'A UV-5RX3 .img file starts at 6,472 bytes. Files of a UV-5R with 2 m and 70 cm only aren’t opened here.',
@@ -137,8 +144,8 @@ addRadio({id:'uv5rx3',name:'Baofeng UV-5RX3',short:'UV-5RX3',nch:NCH,nameLen:7,n
  problems:()=>[],askWrite:async()=>'all',who,hello,bye,readAll,plan,
  memory:{size:0x1940,unit:64,read:async i=>{if(BLOCKS[i]===0x1ec0)await low();return part(BLOCKS[i])},why:'Do this once, before you change anything.',say:'This reads channels, settings, DTMF codes, band limits and squelch steps. The firmware isn’t in it: the radio doesn’t give it away.'},
  noFw:'There is no KITSUNE firmware for this radio, and none can be installed: the processor in the UV-5R family can be programmed only once, in the factory. No update mode is known for the UV-5RX3, and its maker’s program only reads and writes channels and settings. It keeps the firmware it came with. What can be changed is on the Settings page.',
- help:[['Changing channels on a UV-5RX3','Switch the radio on normally, then Read radio, edit, Write radio. Only what differs is sent.','The program asks the radio for its firmware first and leaves one alone that isn’t HN5RV. A UV-5R without 1.25 m can have that firmware too: its memory is laid out alike, but it can’t use the 1.25 m channels.','It has two powers. High is 5 W on 2 m and 4 W on 1.25 m and 70 cm, Low is 1 W, as its manual gives them.','Its buttons are fixed: CALL is FM broadcast, held the alarm. MONI is the lamp, held the monitor.','If the radio was unlocked by holding keys while switching it on, writing from here leaves that alone: only what the pages show is sent. A reset on the radio may undo it.','The radio keeps its maker’s firmware, so the buttons and menus of MIKA and KITSUNE are not on it.'],
-  ['1.25 m doesn’t transmit','CHIRP’s users found that writing to this radio with it can damage the block with the band limits. After that 222 to 225 MHz no longer transmits, while 2 m and 70 cm still do. On the Settings page, under Band limits, choose “with 1.25 m”, or put the standard limits back if it says that they are damaged, and write.','This program reads that block in the way the radio needs, and writes only the start text and the limits there, and only when you change them.'],
+ help:[['Changing channels on a UV-5RX3','Switch the radio on normally, then Read radio, edit, Write radio. A write takes about a minute: the whole memory is sent, and the radio starts again before and after it. That is normal. Leave the cable in until the program says that it is done.','The program asks the radio for its firmware first and leaves one alone that isn’t HN5RV. A UV-5R without 1.25 m can have that firmware too: its memory is laid out alike, but it can’t use the 1.25 m channels.','It has two powers. High is 5 W on 2 m and 4 W on 1.25 m and 70 cm, Low is 1 W, as its manual gives them.','Its buttons are fixed: CALL is FM broadcast, held the alarm. MONI is the lamp, held the monitor.','If the radio was unlocked by holding keys while switching it on, writing from here leaves that alone: only what the pages show is sent. A reset on the radio may undo it.','The radio keeps its maker’s firmware, so the buttons and menus of MIKA and KITSUNE are not on it.'],
+  ['1.25 m doesn’t transmit','CHIRP’s users found that writing to this radio with it can damage the block with the band limits. After that 222 to 225 MHz no longer transmits, while 2 m and 70 cm still do. On the Settings page, under Band limits, choose “with 1.25 m”, or put the standard limits back if it says that they are damaged, and write.','This program sends that block only when you change the start text or the limits, and then as a whole, as this radio needs it.'],
   ['Files','.img files are CHIRP’s: open them here, and open files saved here in CHIRP as Radioddity UV-5RX3. The full backup from the Firmware page opens here as well.']],
 });
 })();

@@ -1,12 +1,12 @@
 KITSUNE-CPS-UPDATE 1
-version 2.89
-bundle KITSUNE-CPS-2.89.bundle 1567723 74459b5bb3a9af59289069ff8949d802c4db379eecc8617cff7771078f7a62df
+version 2.90
+bundle KITSUNE-CPS-2.90.bundle 1569682 f12421afba935d82e0aafd1c55844289c56a3e8063fd0db4ed0ec04e567d523f
 fw rt4d KITSUNE v2.28
 fw rt752 MIKA v2.7
 fw rt890 MIKA v3.15
 fw uv60d KITSUNE v2.22
-note A list that doesn't fit can make room. When a radio has too few free slots, such as the UV60D with its 200 channels, Add channels has the line Make room: keep all your channels and add only what fits, or replace as many of them as the list needs. Channels in no zone go first, from the last slot up, and never one that is in the list
-note It names the channels that would go and asks once more. Undo brings them back, and Write radio saves a backup of the radio first
-note Why a zone stayed small: on a full radio, a list could only add what fitted, so every zone got the same few channels. A zone itself can hold every channel of the UV60D. The dialog, the message after adding and the Zones page say so now
-note 2.87 was on GitHub for a few seconds with a mistake that kept the program from starting, and was taken back. This is the corrected one
-note Tried in the program with full made-up radios, the UV60D and the QRZ-1
+note UV-5RX3: writing is done in another way. A real one confirmed every block, but kept none of the changes: this radio stores what it is sent only if the whole memory comes in one go, and nothing is read before it has started again. That is how CHIRP does it, and now this program too. Up to 2.89 it sent only what differed, and read it back at once
+note UV-5RX3: a write takes about a minute, and the radio starts again before and after it. That is normal. Leave the cable in until the program says that it is done
+note UV-5RX3: the block with calibration, start text and band limits is sent only when you change something in it, or on a second try, and then as a whole. Changing the start text or the band limits with 2.77 to 2.89 could have damaged it. The check now watches it too
+note UV-5RX3: if a difference is found, the message also says how the write went
+note Compared with CHIRP's own code: the same blocks in the same order. Tried with a simulated radio that loses changes as the real one did. Not yet confirmed on a real UV-5RX3

@@ -3,6 +3,16 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.90
+
+- **UV-5RX3: writing is done in another way.** A real one confirmed every block, but kept none of the changes: this radio stores what it is sent only if the whole memory comes in one go, and
+  nothing is read before it has started again. That is how CHIRP does it, and now this program too. Up to 2.89 it sent only what differed, and read it back at once
+- **UV-5RX3:** a write takes about a minute, and the radio starts again before and after it. That is normal. Leave the cable in until the program says that it is done
+- **UV-5RX3:** the block with calibration, start text and band limits is sent only when you change something in it, or on a second try, and then as a whole. Changing the start text or the band limits with
+  2.77 to 2.89 could have damaged it. The check now watches it too
+- **UV-5RX3:** if a difference is found, the message also says how the write went
+- Compared with CHIRP's own code: the same blocks in the same order. Tried with a simulated radio that loses changes as the real one did. Not yet confirmed on a real UV-5RX3
+
 ## CPS 2.89
 
 - **A list that doesn't fit can make room.** When a radio has too few free slots, such as the UV60D with its 200 channels, Add channels has the line **Make room**: keep all your

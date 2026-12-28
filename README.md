@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.89
+# KITSUNE CPS 2.90
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -29,7 +29,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
   On both Wouxun radios, a list such as SHTF 200 can become a scan group of its own.
   Reading, writing and the backup are confirmed on a real one
 - The **UV-5RX3** for 2 m, 1.25 m and 70 cm, with its maker's firmware: channels, all settings, DTMF codes, band limits and VFO.
-  Reading works on a real one. The check after a write is corrected in 2.82, and that isn't confirmed yet
+  Reading works on a real one. Writing is done in another way since 2.90, and that isn't confirmed yet
 - The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key.
   Reading and writing are confirmed on a real one
 - The **QRZ-1** with its maker's firmware: its 200 channels, settings, 24 FM stations and VFO, and files from RT Systems.
@@ -48,15 +48,15 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.89
+## New in CPS 2.90
 
-- **A list that doesn't fit can make room.** When a radio has too few free slots, such as the UV60D with its 200 channels, Add channels has the line **Make room**: keep all your
-  channels and add only what fits, or replace as many of them as the list needs. Channels in no zone go first, from the last slot up, and never one that is in the list
-- It names the channels that would go and asks once more. Undo brings them back, and Write radio saves a backup of the radio first
-- **Why a zone stayed small:** on a full radio, a list could only add what fitted, so every zone got the same few channels. A zone itself can hold every channel of the UV60D.
-  The dialog, the message after adding and the Zones page say so now
-- 2.87 was on GitHub for a few seconds with a mistake that kept the program from starting, and was taken back. This is the corrected one
-- **Confirmed on a real radio:** the UV60D has a zone SHTF with 200 channels. The QRZ-1 was tried with a made-up memory
+- **UV-5RX3: writing is done in another way.** A real one confirmed every block, but kept none of the changes: this radio stores what it is sent only if the whole memory comes in one go, and
+  nothing is read before it has started again. That is how CHIRP does it, and now this program too. Up to 2.89 it sent only what differed, and read it back at once
+- **UV-5RX3:** a write takes about a minute, and the radio starts again before and after it. That is normal. Leave the cable in until the program says that it is done
+- **UV-5RX3:** the block with calibration, start text and band limits is sent only when you change something in it, or on a second try, and then as a whole. Changing the start text or the band limits with
+  2.77 to 2.89 could have damaged it. The check now watches it too
+- **UV-5RX3:** if a difference is found, the message also says how the write went
+- Compared with CHIRP's own code: the same blocks in the same order. Tried with a simulated radio that loses changes as the real one did. Not yet confirmed on a real UV-5RX3
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -64,8 +64,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.89.dmg](downloads/KITSUNE-CPS-2.89.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.89-mac.zip](downloads/KITSUNE-CPS-2.89-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.90.dmg](downloads/KITSUNE-CPS-2.90.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.90-mac.zip](downloads/KITSUNE-CPS-2.90-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).

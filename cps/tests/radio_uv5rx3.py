@@ -5,6 +5,8 @@
 # REBOOT=s: starts again when it is left alone for half a second after a write, and hears nothing for so long.
 # MENU=1: after a write it puts the step, power, width, tones, shift and band of the channel in use into its settings, which are numbered like its menu,
 # and marks 70 cm channels. KEEPS=n: byte n goes back to what it was after every write.
+# FLASH=1: as the newer ones behave (seen on a real one, and by others in CHIRP's issue 10505): what is written is stored only when the session ends, and only if the
+# whole main block came in order. A read in the same session loses it, a part of the upper block wipes the rest of that, and after a long read nothing is taken.
 # DROP=1: loses the byte at 0x1fcf when 64 bytes are read there, as newer ones do. LOSE=1: forgets one block. SHORT=n: the connection ends after n blocks, once.
 import os, pty, select, sys, termios, time, tty
 F, NAME = sys.argv[1:3]; d = bytearray(open(F, 'rb').read()[:0x1948]); E = lambda k, v='0': os.environ.get(k, v)
@@ -23,11 +25,22 @@ def own():
             if mem[16 * i] != 255 and mem[16 * i + 3] >= 0x40: mem[16 * i + 12] |= 16
     for k, v in was.items(): mem[k] = v
     out()
+FL = E('FLASH') == '1'; stage = []; reads = 0; MAIN = [x for x in range(0, 0x1800, 16) if x not in (0xcf0, 0xdf0)]; UPPER = list(range(0x1ec0, 0x2000, 16))
+def store():
+    global stage
+    if not stage: return
+    a = [x for x, _ in stage]; m1 = [x for x in a if x < 0x1800]; u = [x for x in a if x >= 0x1800]
+    if u and u != UPPER: say('upper block wiped'); mem[0x1f00:0x1fc0] = b'\xff' * 0xc0
+    if m1 != MAIN: say('not stored: only a part came')
+    else:
+        for x, y in stage: mem[x:x + 16] = y
+        say('stored %d' % len(stage))
+    stage = []; out()
 def out(): open(F + '.out', 'wb').write(bytes(d[:8]) + mem[:0x1800] + mem[0x1ec0:])
 while True:
     wrote = (E('REBOOT') != '0' or E('MENU') == '1' or was) and n > told
-    if not select.select([m], [], [], .5 if wrote else 3)[0]:
-        on = 0; buf = b''
+    if not select.select([m], [], [], 2.2 if FL else .5 if wrote else 3)[0]:
+        store(); reads = 0; on = 0; buf = b''
         if wrote: own(); told = n; say('starts again'); time.sleep(int(E('REBOOT'))); termios.tcflush(m, termios.TCIOFLUSH); termios.tcflush(s, termios.TCIFLUSH)
         continue  # left alone, it goes back to being a radio
     if gap and on == 0 and buf and time.time() - came > gap: say('too slow'); buf = b''
@@ -55,7 +68,8 @@ while True:
             a, q = buf[1] << 8 | buf[2], buf[3]; h = buf[1:4]; buf = buf[4:]; k += 1
             if short and k == short: short = 0; on = 0; say('gone'); continue
             if a + q > 0x2000 or q not in (16, 64) or a % q: say('bad read %x %x' % (a, q)); continue
-            r = bytearray(mem[a:a + q])
+            if stage: say('read before it was stored: lost'); stage = []
+            reads += 1; r = bytearray(mem[a:a + q])
             if a >= 0x1ec0 and not before: say('upper block read first'); r = bytearray(b'\x55' * q)
             if a < 0x1ec0: before = True
             if E('DROP') == '1' and a == 0x1fc0 and q == 64: r = r[:15] + b'\xff' + r[16:63] + b'\x80'
@@ -63,9 +77,11 @@ while True:
         elif on == 3 and buf[:1] == b'X':
             if len(buf) < 20: break
             a = buf[1] << 8 | buf[2]; q = buf[3]; x = buf[4:20]; buf = buf[20:]; n += 1
-            if q != 16 or a % 16 or not (a < 0x1800 and a not in (0xcf0, 0xdf0) or a in (0x1ee0, 0x1fc0)): say('bad write %x' % a); continue
+            if FL and reads > 8: say('takes nothing after a long read'); continue
+            if q != 16 or a % 16 or not (a < 0x1800 and a not in (0xcf0, 0xdf0) or a in UPPER): say('bad write %x' % a); continue
             if cut and n == cut: cut = 0; say('cut'); on = 0; continue
             if lose and n == 2: lose = 0
+            elif FL: stage.append((a, x))
             else: mem[a:a + 16] = x
             say('wrote %x' % a); os.write(m, owed + b'\x06'); owed = b''; out()
         else: say('unexpected ' + buf[:4].hex() + ' in state %d' % on); buf = b''
