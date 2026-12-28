@@ -33,7 +33,8 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
   Reading and writing are confirmed on a real one
 - The **QRZ-1** with its maker's firmware: its 200 channels, settings, 24 FM stations and VFO, and files from RT Systems.
   Reading and writing are confirmed on a real one
-- The **FT5DR** through its SD card: channels, banks, home channels, scan limits, APRS, WIRES-X and most settings
+- The **FT5DR** through its SD card: channels, banks, home channels, scan limits, APRS, WIRES-X and most settings.
+  Reading and writing are confirmed with the card of a real one
 - Channels, zones with names, the zone the radio starts in, 40 FM stations with names, and for DMR the talkgroups and contacts
 - **Add channels:** ready-made lists from GMRS to satellites, SHTF 200 for a disaster (all of it or the top 20, also as a PDF to print), and repeaters and services near you from RepeaterBook and RadioReference
 - **CSV files** for channels, also from CHIRP, and for FM stations, to take a list from one radio to the others

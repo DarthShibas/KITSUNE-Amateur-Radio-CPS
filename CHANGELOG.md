@@ -59,8 +59,7 @@ Newest first. What the current version does as a whole is on the [front page](RE
 - The small app opens only the file FT5D/BACKUP/BACKUP.dat on a card, and leaves network drives alone. It stays the same in later versions, so that macOS can remember the answer
 - If the card is refused, the program says why and where to allow it. **Choose the file…** still works without any permission
 - Tried on test Macs with macOS 26, Intel and Apple Silicon, with a made-up card in a disk image: listed, read, written and read back, and macOS accepts the signature.
-  Not with a real card yet, and
-  a disk image doesn't bring the question up
+  A disk image doesn't bring the question up. Reading and writing were confirmed with the card of a real FT5DR the same day
 
 ## CPS 2.82
 
