@@ -105,14 +105,14 @@ function firmware(file){const no=t=>{throw new Err(t)},WRONG='This isn’t an up
 // The radio asks and this program answers: AA 55, the length, a command with its data, a checksum. 1 is a call and the speed, 2 a piece of the file, 4 how much
 // it will be, 5 still there, 3 the end with an error number. 6 wakes the update mode
 const pack=p=>{const n=p.length,b=new Uint8Array(n+6);b.set([0xaa,0x55,n&255,n>>8]);b.set(p,4);const c=crc(b.subarray(0,n+4));b[n+4]=c&255;b[n+5]=c>>8;return b};
-let rest=[];
+let rest=[],most=32;	// most: the longest message that makes sense
 async function get(ms,out){for(const end=Date.now()+ms;;){let need=7;while(rest.length){const i=rest.indexOf(0xaa);if(i){rest=i<0?[]:rest.slice(i);continue}if(rest.length>1&&rest[1]!==0x55){rest=rest.slice(1);continue}if(rest.length<4){need=7-rest.length;break}
-   const n=rest[2]|rest[3]<<8;if(!n||n>32){rest=rest.slice(1);continue}if(rest.length<n+6){need=n+6-rest.length;break}const p=rest.slice(4,n+4),good=crc(rest.slice(0,n+4))===(rest[n+4]|rest[n+5]<<8);rest=rest.slice(good?n+6:1);if(good)return p}
+   const n=rest[2]|rest[3]<<8;if(!n||n>most){rest=rest.slice(1);continue}if(rest.length<n+6){need=n+6-rest.length;break}const p=rest.slice(4,n+4),good=crc(rest.slice(0,n+4))===(rest[n+4]|rest[n+5]<<8);rest=rest.slice(good?n+6:1);if(good)return p}
   const left=end-Date.now();if(left<=0&&!out)return null;rest.push(...await xf(out||[],need,Math.max(1,left)));out=null}}
 // 57600 as for the channels. Each time the loader has to start again, it gets a slower speed; it always calls at 9600
 const FASTER=[57600,57600,38400,19200,9600,9600],PASSES=[131,135,136,141];
 const AGAIN='The radio can be repaired, as often as needed. Pull the plug out, and switch the radio off and on without holding a key. If it starts, it still has a firmware that works, and you can begin again. If the screen stays empty, its update loader is waiting for the file: choose Radtel’s file again, and “The radio doesn’t start…” when the program wants to check the radio.';
-async function install(f,p){const at=b=>{rest=[];return api(`/open?baud=${b}&port=`+encodeURIComponent(p))},piece=m=>{const a=le(m,1),n=Math.min(le(m,5),4096),r=new Uint8Array(n+9);r.set(m.slice(0,9));r.set(f.d.subarray(a,a+n),9);return pack(r)},KB=n=>Math.round(n/1024).toLocaleString();
+async function install(f,p){const at=b=>{rest=[];most=32;return api(`/open?baud=${b}&port=`+encodeURIComponent(p))},piece=m=>{const a=le(m,1),n=Math.min(le(m,5),4096),r=new Uint8Array(n+9);r.set(m.slice(0,9));r.set(f.d.subarray(a,a+n),9);return pack(r)},KB=n=>Math.round(n/1024).toLocaleString();
  step('Looking for the radio in its update mode…',0);await at(9600);
  // The loader of an update that broke off calls by itself, about once a second. The update mode waits until it hears something
  let m=await get(3000),loader=!!m;for(let t=0;t<30&&!m;t++){if(stop)throw new Err('');m=await get(700,pack([6]))}
@@ -133,6 +133,24 @@ async function install(f,p){const at=b=>{rest=[];return api(`/open?baud=${b}&por
    if(r===1)throw new Err('The radio refused this file: it is locked with another key than this radio has.');if(r!==null&&!PASSES.includes(r))throw new Err(`The radio’s update loader refused this file (number ${r}).`);
    m=null;await at(9600)}
   throw new Err('The radio’s update loader started again and again.')}catch(e){throw new Err((e instanceof Err?e.message:'Something unexpected happened: '+e.message)+'\n\n'+AGAIN)}}
+/* ---------- test programs ---------- */
+// The update mode starts whatever program a file has where the loader of an update would be, from the memory. A test program is such a file with nothing else in it:
+// no image of a firmware, so nothing on the radio can be replaced by it. Made by source/pack.py of MIKA-RT-900-BT
+function testFile(d){const no=()=>{throw new Err('This isn’t a test program for the RT-900 BT, or it is damaged.')};if(d.length<0x420||d.length>40000)no();const h=clear(d.slice(0,64),0xffff,64),P={};if(crc(h.subarray(2))!==le(h,0,2)||txt(h,16)!=='AC695X'||le(h,4)!==d.length||le(h,8,2)!==2)no();
+ for(let i=0;i<2;i++){const e=clear(d.slice(64+80*i,144+80*i),0xffff,80),a=le(e,8),l=le(e,12);if(crc(e.subarray(2))!==le(e,0,2)||a+l>d.length||crc(d.subarray(a,a+l))!==le(e,4))no();P[txt(e,64)]=[a,l]}
+ const O=P['ota.bin'],T=P['mika.txt'];if(!O||!T||O[1]<70)no();const e=d.subarray(O[0],O[0]+32),a=O[0]+le(e,4),l=le(e,8),t=new TextDecoder().decode(d.subarray(T[0],T[0]+T[1])).trim();if(crc(e.subarray(2))!==le(e,0,2)||txt(e,16)!=='uart_user.bin'||a+l>O[0]+O[1]||crc(d.subarray(a,a+l))!==le(e,2,2)||!/^MIKA .* RT-900 BT$/.test(t))no();
+ return{d,name:t,loader:[a,l]}}
+// Hands the program to the update mode, then gives every line the radio sends to line(text). ends() says when to stop listening
+async function tryOut(f,p,line,ends){rest=[];await api('/open?baud=9600&port='+encodeURIComponent(p));most=32;step('Looking for the radio in its update mode…',0);
+ let m=await get(3000);if(m&&m[0]===1)throw new Err('This radio is waiting for the rest of an update. Put Radtel’s firmware on it first, with “The radio doesn’t start…”. Nothing was changed.');
+ for(let t=0;t<30&&!m;t++){if(stop)throw new Err('');m=await get(700,pack([6]))}
+ if(!m)throw new Err('No radio in its update mode. Nothing was changed.\n\nPull the plug out of the radio and switch it off. Hold both keys under PTT, the orange one and the one below it, and switch it on. When the screen shows UPDATE…, push the plug in, all the way, and try again.');
+ let out=pack([1,...four(9600)]),asked=false,lost=0;most=90;
+ for(;;){if(stop&&!asked)throw new Err('');m=await get(asked?8000:2500,out);out=null;
+  if(!m){if(asked)throw new Err('The radio took the program, but nothing was heard from it. Look at its screen, and tell what it shows.\n\nSwitch the radio off and on: Radtel’s firmware is still there.');if(++lost>8)throw new Err('The radio didn’t ask for the program. Nothing was changed: switch it off and on.');out=pack([1,...four(9600)]);continue}
+  if(m[0]===77)break;if(m[0]===3)throw new Err(`The radio refused this program (number ${m[1]}). Nothing was changed. Switch it off and on.`);
+  if(m[0]===2){asked=true;$('#db').replaceChildren();const a=le(m,1),n=Math.min(le(m,5),4096),r=new Uint8Array(n+9);r.set(m.slice(0,9));r.set(f.d.subarray(a,a+n),9);step('Sending the program…',.05+.9*Math.min(1,Math.max(0,(a-f.loader[0])/f.loader[1])));out=pack(r)}}
+ const told=m=>{if(m&&m[0]===77&&m.length>2)line(new TextDecoder().decode(new Uint8Array(m.slice(1))))};told(m);for(let next=0;!ends();){const ping=Date.now()>next;if(ping)next=Date.now()+2000;told(await get(400,ping?pack([77,80]):null))}}
 addRadio({id:'rt900bt',name:'Radtel RT-900 BT',short:'RT-900 BT',nch:NCH,nameLen:12,ext:'.img',accept:'.img,.bin',setWord:'',modes:[['FM','FM'],['AM','AM']],tabs:{Settings:settings,Buttons:buttons},
  startText:'For the model with Bluetooth and its maker’s firmware V1.20P. Opens the .img files CHIRP saves for it. Files saved here open in CHIRP too.',
  startNote:'Switch the radio on normally and plug in the cable. No keys to hold.',fileHint:'An RT-900 BT .img file starts at 62,080 bytes. The .dat files of Radtel’s own program can’t be opened.',
@@ -152,11 +170,16 @@ addRadio({id:'rt900bt',name:'Radtel RT-900 BT',short:'RT-900 BT',nch:NCH,nameLen
  mk:{by:'Radtel',read:firmware,write:install,
   about:['This puts the firmware that Radtel made on the radio, from the file you have from them: to repair it, or to go back to it one day. The program has no copy, because the file belongs to Radtel. It is on their page for the RT-900 BT, and its name ends with .anc. If the download is packed, unpack it first.',
    'It is for radios with hardware V1.1B; menu 49 shows it. Channels, settings and calibration are in another chip, which this doesn’t write to. Make the backup in step 1 all the same.',
-   'Tried with Radtel’s own update programs, run on a computer, also with the power cut off in the middle, 76 times at different moments. Not on a real radio yet.'],
+   'Tried with Radtel’s own update programs, run on a computer, also with the power cut off in the middle, 76 times at different moments. On a real radio that had this version already the whole way worked, and nothing had to be written.'],
   steps:['Charge the battery. Switch the radio on normally, push the plug in and choose Radtel’s file. The program checks the file, then the radio.','When it says so, pull the plug out of the radio and switch it off. Hold both keys under PTT, the orange one and the one below it, and switch it on. Let go when the screen shows UPDATE…','Only now push the plug in, all the way, and choose Continue. Don’t touch the radio or the cable until the program says that it is finished: after about half a minute if the radio has this version already, after about three minutes if not.'],
   how:'1. Pull the plug out of the radio and switch it off.\n2. Hold both keys under PTT, the orange one and the one below it, and switch it on. Let go when the screen shows UPDATE…\n3. Push the plug in, all the way, and choose Continue.\n\nThen don’t touch the radio or the cable until it says that it is finished.',
   dark:'1. Pull the plug out of the radio. Switch it off, and on again without holding a key. The screen stays empty.\n2. Push the plug in, all the way, and choose Continue.\n\nThen don’t touch the radio or the cable until it says that it is finished.',
   back:'The radio can be repaired. It writes the first part of its firmware last. Until then it starts its update loader when it is switched on: the screen stays empty, and the loader waits for the file. Choose Radtel’s file again, and when the program wants to check the radio, “The radio doesn’t start…”. One moment isn’t covered: if the power fails in the last thousandth of a second or so, while that first part is written, the cable can’t repair it. Pulling the plug can’t do that, an empty battery could. So charge it first.'},
+ lab:{id:'rt900bttest',read:testFile,run:tryOut,
+  about:['MIKA for this radio is only beginning. Small test programs find out how the radio is built. Whoever has an RT-900 BT can try them; nobody has to.',
+   'A test program runs from the radio’s memory. It never transmits, and it replaces nothing: switch the radio off and on, and Radtel’s firmware is back as it was. The radio gets it through its update mode.',
+   'What the radio finds appears here, as lines of text. There is nothing personal in them: no channels, no settings and no frequencies.'],
+  how:'1. Pull the plug out of the radio and switch it off.\n2. Hold both keys under PTT, the orange one and the one below it, and switch it on. Let go when the screen shows UPDATE…\n3. Push the plug in, all the way, and choose Continue.'},
  help:[['Changing channels on an RT-900 BT','Switch the radio on normally, then Read radio, edit, Write radio. The whole memory is sent each time, so don’t touch the cable until it is finished.','This is for the model with Bluetooth and firmware V1.20P with 999 channels; menu 49 shows the version. The program asks the radio which bands it covers and leaves radios with other bands alone.','The RT-900 without Bluetooth, the RT-910 BT and the Radioddity GS-10B give the same answer, so the program can’t tell them from yours. Don’t use this page for them: their channels and side keys are laid out differently in places.','It works through the cable, not through Bluetooth.','The calibration is in the backup, but it is never written. The radio keeps its maker’s firmware, so the buttons and menus of MIKA and KITSUNE are not on it.'],['Radtel’s firmware','The Firmware page can put Radtel’s firmware back on the radio, from Radtel’s own file. If that breaks off, the screen stays empty, but the radio waits for the file and can be repaired in the same way.'],['Files','.img files are CHIRP’s: open them here, and open files saved here in CHIRP as Radtel RT-900_BT.']],
 });
 })();

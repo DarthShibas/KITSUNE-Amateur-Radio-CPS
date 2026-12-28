@@ -1,11 +1,9 @@
 KITSUNE-CPS-UPDATE 1
-version 2.95
-bundle KITSUNE-CPS-2.95.bundle 1585646 e3d1a84e54b3f481f3d69b909a13cdfde3be514206e16d1ac37d21aedeb3164f
+version 2.96
+bundle KITSUNE-CPS-2.96.bundle 1592534 1ae5e3df082c9b15a1d302b1c2ebc6d346b8811a3f92da5f003790bdf66fcc7e
 fw rt4d KITSUNE v2.28
 fw rt752 MIKA v2.9
 fw rt890 MIKA v3.15
 fw uv60d KITSUNE v2.22
-note RT-752: the recordings on your Mac. The new page Recordings gets the calls that MIKA has recorded, with the channel's name, the frequency and the length. Listen to them there, and save them as .wav files, one at a time or all in a .zip. It works with every MIKA that records, since v1.4
-note Getting them only reads: nothing on the radio is changed. A full recorder takes about three minutes. The newest come first, and Cancel keeps the ones that are here already
-note The radio has no clock, so a recording has no date or time
-note Tried with MIKA v2.9 in an emulator, not with a real radio yet
+note RT-900 BT: test programs for MIKA. The Firmware page can start a small program on the radio that finds out how the radio is built. It runs from the radio's memory, never transmits and replaces nothing: switched off and on, the radio has Radtel's firmware again, as it was. What the radio finds appears in a window, ready to copy. Tried with Radtel's own update mode, run on a computer, but not on a real radio yet
+note RT-900 BT: putting Radtel's firmware back is confirmed on a real radio that had this version already. The whole way worked, and nothing had to be written

@@ -3,6 +3,13 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.96
+
+- **RT-900 BT: test programs for MIKA.** The Firmware page can start a small program on the radio that finds out how the radio is built. It runs from the radio's memory, never
+  transmits and replaces nothing: switched off and on, the radio has Radtel's firmware again, as it was. What the radio finds appears in a window, ready to copy.
+  Tried with Radtel's own update mode, run on a computer, but not on a real radio yet
+- **RT-900 BT: putting Radtel's firmware back is confirmed on a real radio** that had this version already. The whole way worked, and nothing had to be written
+
 ## CPS 2.95
 
 - **RT-752: the recordings on your Mac.** The new page **Recordings** gets the calls that MIKA has recorded, with the channel's name, the frequency and the length. Listen to them there,

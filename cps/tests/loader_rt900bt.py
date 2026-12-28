@@ -2,6 +2,7 @@
 # It starts normally and answers what it is. "update" in the file namefile.do switches it off and on with both keys held, "on" without a key.
 # The start of the firmware goes first and comes last: without it, the radio starts its loader, which calls and waits for the file.
 # SAME=1: has this firmware already. NOISE=n: every n-th packet is damaged. FAST=n: understands nothing above that speed. OFF=n: power off at the n-th piece written.
+# LAB=1: the file is a test program, which then reports. LAB=2: it stays silent
 # PULL=n: the plug is out for 9 s from the n-th piece. REFUSE=n / NO=n: the loader / the update mode refuses the file with that number. LATE=n: the first n calls get lost
 import json, os, pty, random, select, struct, sys, termios, time, tty
 from made_anc import crc, keyed
@@ -67,7 +68,7 @@ def update():  # UPDATE... on the screen
             if v != speed: speed = v; time.sleep(.5); send(p); continue
             if E('NO'): send(bytes([3, E('NO')])); continue
             for a in (0, 512, 1024): piece(a, 512, 5000)
-            e = keyed(U[64 + 160:64 + 240], 0xffff, 80); o = struct.unpack_from('<I', e, 8)[0]; l = U[o + 32:o + 64]; at, n = struct.unpack_from('<II', l, 4); d = b''
+            k, j = (0, 0) if E('LAB') else (160, 32); e = keyed(U[64 + k:144 + k], 0xffff, 80); o = struct.unpack_from('<I', e, 8)[0]; l = U[o + j:o + j + 32]; at, n = struct.unpack_from('<II', l, 4); d = b''
             while len(d) < n:
                 q = piece(o + at + len(d), min(512, n - len(d)), 5000)
                 if q is None: break
@@ -106,10 +107,19 @@ def loader():  # calls at 9600, takes the speed it is told, calls again, writes 
         send(bytes([3, err])); p = get(ms)
         if p and p[0] == 3: ends.append(err); break
     speed = 9600; time.sleep(.3); return not err
+def program():  # a test program at work: lines of text, and an answer to each ping
+    global speed; speed = 9600; heard = 0; time.sleep(.3)
+    if E('LAB') == 2:
+        while True: get(500)
+    for t in ('MIKA test 7', 'memory chip EF4018'): send(b'M' + t.encode())
+    while True:
+        p = get(1000)
+        if p == b'MP': heard += 1; send(b'M' + f'Computer heard: {heard}'.encode())
 open(NAME, 'w').write(os.ttyname(s)); save()
 while True:
     try:
-        if what == 'update': update(); what = 'loader'
+        if what == 'update': update(); what = 'program' if E('LAB') else 'loader'
+        elif what == 'program': program()
         elif what == 'loader' or not good:
             what = 'loader'
             if loader(): what = 'normal'

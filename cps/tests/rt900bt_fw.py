@@ -1,6 +1,6 @@
 # Radtel's firmware on an RT-900 BT, from the Firmware page: what files it takes, the whole way with the check, and faults on the way. rt900bt_fw.py
 # With a made-up file (made_anc.py) and a simulated radio (loader_rt900bt.py)
-import atexit, json, os, shutil, subprocess, sys, time
+import atexit, glob, json, os, shutil, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 H = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(H); T = '/tmp/t900fw'; shutil.rmtree(T, ignore_errors=True); os.makedirs(T); os.chdir(T); sys.path.insert(0, H); bad = 0
 import made_anc as M
@@ -31,7 +31,7 @@ with sync_playwright() as P:
         c.value.set_files(f); pg.wait_for_selector('#db button.go', timeout=20000); return msg()
     def cont(n): pg.locator('#dx select').select_option(R[n]); btn('Continue')
     def fin(): until(lambda: any(t in ('Done', 'OK') for t in pg.locator('#db button').all_inner_texts()), 300); r = msg(); pg.click('#db button.go'); return r
-    for f, t in {'damaged.anc': 'damaged or not complete', 'short.anc': 'damaged or not complete', 'other_hw.anc': 'for the hardware V1.0A', 'other_key.anc': 'another key', 'other_radio.anc': 'isn’t an update file', 'other_chip.anc': 'isn’t an update file', 'long.anc': 'isn’t an update file', C + '/firmware/MIKA_v2.7_RT-752.bin': 'isn’t an update file'}.items(): r = pick(f); ok('refuses ' + os.path.basename(f), t in r, r); btn('OK')
+    for f, t in {'damaged.anc': 'damaged or not complete', 'short.anc': 'damaged or not complete', 'other_hw.anc': 'for the hardware V1.0A', 'other_key.anc': 'another key', 'other_radio.anc': 'isn’t an update file', 'other_chip.anc': 'isn’t an update file', 'long.anc': 'isn’t an update file', glob.glob(C + '/firmware/*_RT-752.bin')[0]: 'isn’t an update file'}.items(): r = pick(f); ok('refuses ' + os.path.basename(f), t in r, r); btn('OK')
     r = pick('newer.anc'); ok('another version of the same hardware is taken, with a word about it', 'V1.31P' in r and 'made for V1.20P' in r, r); btn('Cancel')
     def whole(n, keys=True):
         r = pick('fw.anc'); assert 'Radtel V1.20P' in r and 'complete' in r, r; btn('Go on')

@@ -12,6 +12,8 @@
 - New firmware for a radio comes **without** a new CPS version: `cps/release_firmware.py` puts it on the list in `update/firmware/`, and the
   Firmware page offers it. A new CPS version only when something in the program changes. If the firmware needs that change, release the
   program first, then the firmware with `--cps`
+- Test programs for a radio we are still finding out about (RT-900 BT) come with `release_firmware.py --test`. They are only on the list on GitHub, never in the program. Its points say what
+  to do, and show while the test runs
 - `release_firmware.py` writes what is new into the radio's file in `cps/radios/`. The other texts there ("about") say what the firmware is now, without
   a history. What several radios need is in `cps/index.html`, once
 - The pages FCC rules, Band plan and the ready-made lists of Add channels come from `rules.txt`, `bands.txt` and `channels.txt` in `update/`, without a new CPS version: change the list there, set its

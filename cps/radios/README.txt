@@ -26,6 +26,9 @@ page's menu lists what they register. The file calls addRadio({...}) once, with:
                          instead of the three standard ones. news is what is new in this version: ../release_firmware.py writes it.
                          shows says where the radio itself shows its version. about says what the firmware is, without a history: that is in its CHANGELOG.md
 
+  lab {id, read, run, about, how}   small test programs that run from the radio's memory, for a radio we are still finding out about. id is their name on the list
+                         of radio firmware (release_firmware.py --test), read(bytes) checks one and gives {name, ...}, run(that, port, line, ends) starts it and gives
+                         every line of text the radio sends to line, until ends() is true. rt900bt.js
   mk {by, read, write, about, steps, how, dark, back}   puts the maker's own firmware on the radio, from a file its owner has. That file never becomes
                          part of the program. read(bytes) checks it and gives {name, say, ...} or throws an Err; write(that, port) does the rest, with
                          the cable too, and gives the last sentence. how is for a radio that works, dark for one that doesn't start. rt900bt.js

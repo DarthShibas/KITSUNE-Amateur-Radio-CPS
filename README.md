@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.95
+# KITSUNE CPS 2.96
 
 A free, open-source Mac program for thirteen radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -51,13 +51,12 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.95
+## New in CPS 2.96
 
-- **RT-752: the recordings on your Mac.** The new page **Recordings** gets the calls that MIKA has recorded, with the channel's name, the frequency and the length. Listen to them there,
-  and save them as .wav files, one at a time or all in a .zip. It works with every MIKA that records, since v1.4
-- Getting them only reads: nothing on the radio is changed. A full recorder takes about three minutes. The newest come first, and Cancel keeps the ones that are here already
-- The radio has no clock, so a recording has no date or time
-- Tried with MIKA v2.9 in an emulator, not with a real radio yet
+- **RT-900 BT: test programs for MIKA.** The Firmware page can start a small program on the radio that finds out how the radio is built. It runs from the radio's memory, never
+  transmits and replaces nothing: switched off and on, the radio has Radtel's firmware again, as it was. What the radio finds appears in a window, ready to copy.
+  Tried with Radtel's own update mode, run on a computer, but not on a real radio yet
+- **RT-900 BT: putting Radtel's firmware back is confirmed on a real radio** that had this version already. The whole way worked, and nothing had to be written
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -65,8 +64,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.95.dmg](downloads/KITSUNE-CPS-2.95.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.95-mac.zip](downloads/KITSUNE-CPS-2.95-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.96.dmg](downloads/KITSUNE-CPS-2.96.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.96-mac.zip](downloads/KITSUNE-CPS-2.96-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).
@@ -114,6 +113,8 @@ their channels, switch them on normally. Two of them have something of their own
 out of the radio and switch it off. Hold both keys under PTT, the orange one and the one below it, and switch it on until the screen shows UPDATE… Then push the plug in and choose Continue.
 It takes half a minute if the radio has this version already, and about three minutes if not. If it breaks off, the screen stays empty when the radio is switched on: choose the file
 again and **The radio doesn't start**. Charge the battery first: a power failure in one thousandth of a second near the end is the only thing the cable can't repair.
+
+A MIKA **test program** gets into this radio the same way, but it runs from the memory only and replaces nothing. Choose **Get the newest test program…**, and the page says what to do.
 
 **FT5DR:** hold F MENU, touch SD CARD, choose 1 BACKUP and Write to SD. Put the card into the Mac, choose Read SD card, edit, and Write SD card. Back in the
 radio, the same menu has Read from SD. The first time, macOS asks whether KITSUNE CPS SD Card

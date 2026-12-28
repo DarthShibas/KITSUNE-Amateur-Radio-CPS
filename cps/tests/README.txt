@@ -39,6 +39,7 @@ With a radio:
   uv13pro.py       UV-13 Pro (radio_uv13pro.py), with faults
   uv5rx3.py        UV-5RX3 (radio_uv5rx3.py), every setting, with faults, and damaged band limits
   rt900bt.py       RT-900 BT (radio_rt900bt.py), with faults
+  rt900bt_lab.py   RT-900 BT: a test program from the list on GitHub, started on a simulated radio (loader_rt900bt.py), and what can go wrong
   rt900bt_fw.py    RT-900 BT: Radtel's firmware from the Firmware page, with a made-up file (made_anc.py) and a simulated radio (loader_rt900bt.py), faults and repairs
   ft5d.py          FT5D: files, every setting, banks, and a simulated SD card, with faults
   card.py          the app that asks macOS for the SD card (sdcard/), with the program, on Linux, as root. mac_card.sh: the same on a real Mac
