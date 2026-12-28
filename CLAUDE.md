@@ -26,6 +26,8 @@
 - After a change in the program run `cps/tests/page.py` and `same.py`. They need no private files
 - A new radio needs `who(port)` in its file: it tells whether this radio is on the cable, without changing anything. One that works through its
   memory card needs `card` instead: `ft5d.js`
+- **Don't build `cps/sdcard/` again without need.** It is the small signed app that asks macOS for the SD card, because macOS refuses a script without asking. macOS remembers the
+  answer for exactly this file: any change, also to its `Info.plist` or to `cps/AppIcon.icns`, brings the question back. `cps/sdcard/build.py check` says whether its parts still belong together
 - **This page is the overview of the family.** The tables for buttons, settings, power and update mode cover all radios
 
 <!-- shared: the text below is the same in every MIKA and KITSUNE repository. Change it in all of them. -->

@@ -255,22 +255,93 @@ sub ports {
 
 # Memory cards of radios that keep a backup of themselves on one: the file, in its place on the card. Only these files are ever read or changed
 my $cardroot = $mac ? '/Volumes' : ($ENV{KITSUNE_CARDS} || '/tmp/kitsune-cards');
+my $blocked = 0;	# a card is there, but macOS doesn't let this program look into it
 sub cards {
 	opendir my $d, $cardroot or return ();
-	my @c = grep { -f $_ } map { "$cardroot/$_/FT5D/BACKUP/BACKUP.dat" } sort grep { !/^\./ && !-l "$cardroot/$_" } readdir $d;
+	my @v = sort grep { !/^\./ && !-l "$cardroot/$_" } readdir $d;
 	closedir $d;
+	my @c;
+	$blocked = 0;
+	for (map { "$cardroot/$_" } @v) {
+		if (-f "$_/FT5D/BACKUP/BACKUP.dat") { push @c, "$_/FT5D/BACKUP/BACKUP.dat" }
+		elsif ($!{EPERM} || $!{EACCES}) { $blocked = 1 }
+	}
 	return @c;
 }
-my $denied = "macOS didn't let KITSUNE CPS use the card. In System Settings, open Privacy & Security, Files and Folders, and allow Removable Volumes for KITSUNE CPS, or start again and choose the file yourself.";
+# This program is a script, run by the Perl of macOS. For its own programs macOS doesn't ask whether they may use a card, it refuses. So a small app asks:
+# sdcard/sdcard.c says how. It comes in parts, because an update only has plain files, and is put together here once. It stays the same in every version:
+# macOS remembers the answer for exactly this app
+my $cardwork = ($mac ? "$ENV{HOME}/Library/Application Support/KITSUNE CPS" : ($ENV{KITSUNE_CARDWORK} || '/tmp/kitsune-card')) . '/Card';
+my $cardapp = 'KITSUNE CPS SD Card';
+my $denied = "macOS didn't let KITSUNE CPS use the card.\n\nOpen System Settings, Privacy & Security, Files and Folders. Under $cardapp, switch on Removable Volumes. Then start again.\n\nIf it isn't in that list, start again and choose Allow when macOS asks. Or use Choose the file… instead of a card from the list.";
+sub cardhelper {	# the app, in its place. Undefined when it can't be put there
+	my %part = ('MacOS/sdcard' => 'sdcard', 'Info.plist' => 'sdcard.plist', '_CodeSignature/CodeResources' => 'sdcard.seal', 'Resources/AppIcon.icns' => 'AppIcon.icns');
+	my ($app, $new) = ("$cardwork/$cardapp.app", "$cardwork/new");
+	my %have = map { $_ => slurp("$dir/$part{$_}") } keys %part;
+	return undef if grep { !length($_ // '') } values %have;
+	return $app if !grep { (slurp("$app/Contents/$_") // '') ne $have{$_} } keys %have;
+	remove_tree($new);
+	for (keys %have) { eval { make_path(dirname("$new/Contents/$_")); 1 } && spew("$new/Contents/$_", $have{$_}) or return undef }
+	chmod 0755, "$new/Contents/MacOS/sdcard";
+	remove_tree($app);
+	return rename($new, $app) ? $app : undef;
+}
+sub cardjob {	# list, read or write. Gives back the lines of its answer, or an error first
+	my ($op, $name, $data) = @_;
+	my $no = "Couldn't start the app that uses the card ($cardapp). Use Choose the file… instead of a card from the list.";
+	eval { make_path($cardwork, { mode => 0700 }); 1 } or return ($no);
+	unlink "$cardwork/$_" for qw(job data answer answer.new);
+	my $app = $mac ? cardhelper() // return ($no) : $ENV{KITSUNE_CARDAPP} // return ($denied);
+	my $id = unpack 'H*', pack 'NN', time, rand 2**32;
+	(!defined $data || spew("$cardwork/data", $data)) && spew("$cardwork/job", "$id\n$op\n" . ($name // '') . "\n") or return ($no);
+	system($mac ? ('/usr/bin/open', '-g', '-n', $app) : $app) == 0 or return ($no);
+	my $end = time + ($ENV{KITSUNE_CARDWAIT} || 180);	# macOS may be asking, and the answer waits for a click
+	while (time < $end) {
+		my $t = slurp("$cardwork/answer") // '';
+		if ($t =~ s/\A$id\n//) { unlink "$cardwork/job"; return ('', split /\n/, $t) }
+		sleep 0.1;
+	}
+	unlink "$cardwork/job";
+	return ("The card didn't answer. If macOS is asking whether $cardapp may use files on a removable volume, choose Allow, then start again.");
+}
+sub cardread {	# what is in the file, or undefined and an error
+	my $f = shift;
+	my $b = slurp($f);
+	return $b if defined $b;
+	return (undef, "Couldn't read the file on the card: $!") unless $!{EPERM} || $!{EACCES};
+	my ($e, @l) = cardjob('read', cardname($f));
+	return (undef, $e) if length $e;
+	return (undef, cardsays($l[-1])) if ($l[-1] // '') ne 'ok';
+	$b = slurp("$cardwork/data");
+	unlink "$cardwork/data";
+	return defined $b ? ($b) : (undef, "Couldn't read the file from the card.");
+}
+sub cardname { return (split m{/}, substr $_[0], length $cardroot)[1] }
+my $spoiled = "BACKUP.dat on the card can't be used now. Make a new backup on the radio. The radio itself wasn't changed.";
+sub cardsays {	# an answer of the app, in words
+	my ($step, $n) = ($_[0] // '') =~ /^no (\w+) (\d+)$/ or return $denied;
+	local $! = $n;
+	return $denied if $!{EPERM} || $!{EACCES};
+	return 'The card is write protected. Slide the lock on its adapter back.' if $!{EROFS};
+	return "The card isn't there any more. Put it in again and start over." if $!{ENOENT} && $step eq 'open';
+	return 'The file on the card has another size than what should go there. Nothing was changed.' if $step eq 'size';
+	return "The card didn't take the file ($!). $spoiled" if $step eq 'write' || $step eq 'check';
+	return "Couldn't use the file on the card: $!";
+}
 sub cardput {	# over the old one, in its place, and read back. Gives back an error, or nothing
 	my ($f, $b) = @_;
-	open my $h, '+<:raw', $f or return $!{EROFS} ? 'The card is write protected. Slide the lock on its adapter back.' : $!{EPERM} || $!{EACCES} ? $denied : "Couldn't change the file on the card: $!";
-	return 'The file on the card has another size than what should go there. Nothing was changed.' if -s $h != length $b;
+	open my $h, '+<:raw', $f or do {
+		return cardsays('no open ' . ($! + 0)) unless $!{EPERM} || $!{EACCES};
+		my ($e, @l) = cardjob('write', cardname($f), $b);
+		unlink "$cardwork/data";
+		return length $e ? $e : ($l[-1] // '') eq 'ok' ? '' : cardsays($l[-1]);
+	};
+	return cardsays('no size 0') if -s $h != length $b;
 	my $ok = print {$h} $b;
 	$ok &&= $h->flush && $h->sync;
-	my $e = "$!";
+	my $e = $! + 0;
 	close $h or $ok = 0;
-	return $ok && (slurp($f) // '') eq $b ? '' : "The card didn't take the file ($e), so BACKUP.dat on it can't be used now. Make a new backup on the radio. The radio itself wasn't changed.";
+	return $ok && (slurp($f) // '') eq $b ? '' : cardsays("no write $e");
 }
 
 sub ser_close { if (defined $fd) { POSIX::close($fd); undef $fd; $openname = '' } }
@@ -403,14 +474,26 @@ sub handle {
 		exec { $^X } $^X, "$support/$n/server.pl";
 	}
 	if ($path eq '/ports') { return reply($c, '200 OK', 'text/plain', join("\n", ports())) }
-	if ($path eq '/cards') { return reply($c, '200 OK', 'text/plain; charset=utf-8', join("\n", cards())) }
+	if ($path eq '/cards') {
+		my @c = cards();
+		if (!@c && $blocked) {
+			my ($e, @l) = cardjob('list');
+			$last = time;
+			return fail($c, $e) if length $e;
+			@c = map { /^card (.+)/ ? "$cardroot/$1/FT5D/BACKUP/BACKUP.dat" : () } @l;
+			return fail($c, $denied) if !@c && grep { /^denied / } @l;
+		}
+		return reply($c, '200 OK', 'text/plain; charset=utf-8', join("\n", @c));
+	}
 	if ($path eq '/card' || $path eq '/cardput') {
 		my ($f) = grep { $_ eq arg($q, 'name') } cards();
+		if (!defined $f && $blocked && arg($q, 'name') =~ m{^\Q$cardroot\E/([^/.\n][^/\n]*)/FT5D/BACKUP/BACKUP\.dat\z}) { $f = arg($q, 'name') }	# the app looks itself
 		return fail($c, "The card isn't there any more. Put it in again and start over.") unless defined $f;
-		if ($path eq '/cardput') { my $e = cardput($f, $body); return $e ? fail($c, $e) : reply($c, '200 OK', 'text/plain', '') }
-		return fail($c, 'That file is too long.') if -s $f > 5_000_000;
-		my $b = slurp($f);
-		return defined $b ? reply($c, '200 OK', 'application/octet-stream', $b) : fail($c, $denied);
+		if ($path eq '/cardput') { my $e = cardput($f, $body); $last = time; return $e ? fail($c, $e) : reply($c, '200 OK', 'text/plain', '') }
+		return fail($c, 'That file is too long.') if (-s $f || 0) > 5_000_000;
+		my ($b, $e) = cardread($f);
+		$last = time;
+		return defined $b ? reply($c, '200 OK', 'application/octet-stream', $b) : fail($c, $e);
 	}
 	if ($path eq '/open') { my $b = arg($q, 'baud') =~ /^(9600|19200|38400|57600)$/ ? $1 : 115200; my $e = ser_open(arg($q, 'port'), $b, (arg($q, 'stop') // '') eq '2'); return $e ? fail($c, $e) : reply($c, '200 OK', 'text/plain', '') }
 	if ($path eq '/close') { ser_close(); return reply($c, '200 OK', 'text/plain', '') }

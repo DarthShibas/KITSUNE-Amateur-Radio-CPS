@@ -21,13 +21,14 @@ sec = re.search(rf"## New in CPS {re.escape(V)}\n(.*?)(?=\n## |\Z)", readme, re.
 if not sec: sys.exit(f"README.md has no section New in CPS {V}")
 notes = [re.sub(r"[*`]", "", " ".join(x.split())) for x in re.split(r"^- ", sec[1].split("\n\nAll versions are in")[0], flags=re.M)[1:]]
 subprocess.run(["perl", "-c", "server.pl"], check=True)
+subprocess.run([sys.executable, "sdcard/build.py", "check"], check=True)  # the app for the SD card is signed: its files belong together
 if shutil.which("node"):
     for f in glob.glob("radios/*.js"): subprocess.run(["node", "--check", f], check=True)  # a broken one would be missing from the menu
 # the bundle: a line for each file (checksum, size, name), an empty line, then the files one after another
-files = ["index.html", "server.pl", "rules.txt", "bands.txt", "channels.txt", "zips.txt", "weather.txt"] + sorted(glob.glob("radios/*") + glob.glob("firmware/*.bin") + ["firmware/published.txt"]) + sorted(glob.glob("licenses/*"))
+files = ["index.html", "server.pl", "rules.txt", "bands.txt", "channels.txt", "zips.txt", "weather.txt", "AppIcon.icns", "sdcard/sdcard", "sdcard/Info.plist", "sdcard/CodeResources"] + sorted(glob.glob("radios/*") + glob.glob("firmware/*.bin") + ["firmware/published.txt"]) + sorted(glob.glob("licenses/*"))
 head, body = [], b""
 for f in files:
-    n = f.replace("licenses/", ""); d = rd(f)
+    n = {"sdcard/Info.plist": "sdcard.plist", "sdcard/CodeResources": "sdcard.seal"}.get(f, re.sub("^(licenses|sdcard)/", "", f)); d = rd(f)
     assert re.fullmatch(r"(?:(?:radios|firmware)/)?[A-Za-z0-9][A-Za-z0-9 ._-]*", n), n
     head.append(f"{sha(d)} {len(d)} {n}"); body += d
 b = "\n".join(head).encode() + b"\n\n" + body

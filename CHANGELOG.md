@@ -3,6 +3,17 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.83
+
+- **FT5DR: macOS can now be asked for the SD card.** The card was refused without a question, and KITSUNE CPS couldn't be added in System Settings either, because it is
+  a script and has no signature. A small app that comes with the program, **KITSUNE CPS SD Card**, now does that one step
+- **What to do:** choose Read SD card. When macOS asks whether KITSUNE CPS SD Card may use files on a removable volume, choose Allow. Full Disk Access isn't needed
+- The small app opens only the file FT5D/BACKUP/BACKUP.dat on a card, and leaves network drives alone. It stays the same in later versions, so that macOS can remember the answer
+- If the card is refused, the program says why and where to allow it. **Choose the file…** still works without any permission
+- Tried on test Macs with macOS 26, Intel and Apple Silicon, with a made-up card in a disk image: listed, read, written and read back, and macOS accepts the signature.
+  Not with a real card yet, and
+  a disk image doesn't bring the question up
+
 ## CPS 2.82
 
 - **UV-5RX3: the check after a write no longer finds a difference where there is none.** On a real one, 2.77 read and wrote, but then said "The check found a difference". It also compared places

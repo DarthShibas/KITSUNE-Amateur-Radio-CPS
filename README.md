@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.82
+# KITSUNE CPS 2.83
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -43,12 +43,16 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.82
+## New in CPS 2.83
 
-- **UV-5RX3: the check after a write no longer finds a difference where there is none.** On a real one, 2.77 read and wrote, but then said "The check found a difference". It also compared places
-  the radio is expected to fill in by itself after a write, such as step, power and shift of the channel in use. Now it compares everything the pages show, and leaves out what the radio keeps for itself
-- **UV-5RX3: a real difference is named**, with what was sent and what came back, for example "Squelch: sent 5, came back 3"
-- Tried with a simulated radio that behaves like this, which gave the same message with 2.80. Not yet confirmed on a real UV-5RX3
+- **FT5DR: macOS can now be asked for the SD card.** The card was refused without a question, and KITSUNE CPS couldn't be added in System Settings either, because it is
+  a script and has no signature. A small app that comes with the program, **KITSUNE CPS SD Card**, now does that one step
+- **What to do:** choose Read SD card. When macOS asks whether KITSUNE CPS SD Card may use files on a removable volume, choose Allow. Full Disk Access isn't needed
+- The small app opens only the file FT5D/BACKUP/BACKUP.dat on a card, and leaves network drives alone. It stays the same in later versions, so that macOS can remember the answer
+- If the card is refused, the program says why and where to allow it. **Choose the file…** still works without any permission
+- Tried on test Macs with macOS 26, Intel and Apple Silicon, with a made-up card in a disk image: listed, read, written and read back, and macOS accepts the signature.
+  Not with a real card yet, and
+  a disk image doesn't bring the question up
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -56,8 +60,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.82.dmg](downloads/KITSUNE-CPS-2.82.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.82-mac.zip](downloads/KITSUNE-CPS-2.82-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.83.dmg](downloads/KITSUNE-CPS-2.83.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.83-mac.zip](downloads/KITSUNE-CPS-2.83-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).
@@ -102,7 +106,8 @@ The UV-13 Pro V2, the UV-5RX3, the RT-900 BT, the KG-UV9PX+, the KG-UV980P, the 
 their channels, switch them on normally. The FT5DR goes another way:
 
 **FT5DR:** hold F MENU, touch SD CARD, choose 1 BACKUP and Write to SD. Put the card into the Mac, choose Read SD card, edit, and Write SD card. Back in the
-radio, the same menu has Read from SD. If macOS asks whether KITSUNE CPS may use a removable volume, allow it.
+radio, the same menu has Read from SD. The first time, macOS asks whether KITSUNE CPS SD Card
+may use files on a removable volume: choose Allow. That is a small app that comes with the program and opens only this one file.
 
 PTT is the rule for new versions and new radios too, and so is the lamp: it flashes green while a computer reads, red while it writes, and
 during an update wherever our firmware does the update itself.

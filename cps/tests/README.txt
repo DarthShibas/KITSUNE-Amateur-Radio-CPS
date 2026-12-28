@@ -37,6 +37,7 @@ With a radio:
   uv5rx3.py        UV-5RX3 (radio_uv5rx3.py), every setting, with faults, and damaged band limits
   rt900bt.py       RT-900 BT (radio_rt900bt.py), with faults
   ft5d.py          FT5D: files, every setting, banks, and a simulated SD card, with faults
+  card.py          the app that asks macOS for the SD card (sdcard/), with the program, on Linux, as root. mac_card.sh: the same on a real Mac
   uv9px.py         KG-UV9PX+ (radio_uv9px.py), every setting, with faults
   uv980p.py        KG-UV980P (radio_uv980p.py), every setting, with faults
   tdm8s.py         TD-M8S (radio_tdm8s.py), with faults, and a BF-888 that has to be refused
