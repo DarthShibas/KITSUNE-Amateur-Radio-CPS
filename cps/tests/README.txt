@@ -29,6 +29,7 @@ With a radio:
   radiocheck.py    Check radio: every radio against every radio's page. Nothing may be written
   zones.py         RT-4D and RT-752: the zone the radio starts in, two zones for a channel, and all of SHTF 200, against the firmware
   set752.py        RT-752: every setting, button, station and zone against MIKA
+  recordings.py    RT-752: calls recorded by MIKA, read, played and saved; the tone in every .wav file is measured
   cable752.py      RT-752 with Radtel's two channel lists (loader752.py is the radio)
   ptt.py           the update mode with PTT on the RT-890 and RT-752, through the Install button (mcu752.py makes the program memory). RT-752: "normal" is without PTT
   fm.py            the FM memory page

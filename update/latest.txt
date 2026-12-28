@@ -1,10 +1,11 @@
 KITSUNE-CPS-UPDATE 1
-version 2.94
-bundle KITSUNE-CPS-2.94.bundle 1577410 3959634e8924baf913ca06ca684d97f167ad07e37b5eadfc9c854516c2223552
+version 2.95
+bundle KITSUNE-CPS-2.95.bundle 1585646 e3d1a84e54b3f481f3d69b909a13cdfde3be514206e16d1ac37d21aedeb3164f
 fw rt4d KITSUNE v2.28
 fw rt752 MIKA v2.9
 fw rt890 MIKA v3.15
 fw uv60d KITSUNE v2.22
-note RT-752, MIKA v2.9: the vibration has a length. On the Settings page, Vibrate when a signal comes is Off, Half a second, 1 second or 2 seconds. Up to v2.8 it is on or off. A saved file works for both: On becomes 1 second, and any length becomes On
-note MIKA v2.9 for the RT-752 is on the Firmware page: it vibrates at every stop of the scan, and longer, and the recordings and other lists don't flicker any more
-note UV-5RX3: its note on GMRS 8 to 14 has the power measured on a real radio
+note RT-752: the recordings on your Mac. The new page Recordings gets the calls that MIKA has recorded, with the channel's name, the frequency and the length. Listen to them there, and save them as .wav files, one at a time or all in a .zip. It works with every MIKA that records, since v1.4
+note Getting them only reads: nothing on the radio is changed. A full recorder takes about three minutes. The newest come first, and Cancel keeps the ones that are here already
+note The radio has no clock, so a recording has no date or time
+note Tried with MIKA v2.9 in an emulator, not with a real radio yet

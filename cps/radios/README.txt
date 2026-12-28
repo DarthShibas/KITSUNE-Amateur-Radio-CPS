@@ -6,7 +6,7 @@ page's menu lists what they register. The file calls addRadio({...}) once, with:
   id, name, short        for the program, the menu and sentences
   nch, nameLen, modes    channel slots, name length, [[mode, label], ...]
   ext, accept            file extension it saves, extensions it opens
-  setWord, tabs          what it calls groups of channels ("Zones"); extra pages as {title: draw(main)}
+  setWord, tabs          what it calls groups of channels ("Zones"); extra pages as {title: draw(main)}. A page with .free = true opens without a file too
   startText, startNote, fileHint, how, after, help      texts
   blank() parse(bytes) build(image, fromRadio) summary() a new image; a file to {img, extra} or null; and back
   hasCh getCh setCh delCh swapCh dupCh                  one channel, by slot, from the open image "img"

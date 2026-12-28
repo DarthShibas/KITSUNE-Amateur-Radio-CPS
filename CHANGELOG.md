@@ -3,6 +3,14 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.95
+
+- **RT-752: the recordings on your Mac.** The new page **Recordings** gets the calls that MIKA has recorded, with the channel's name, the frequency and the length. Listen to them there,
+  and save them as .wav files, one at a time or all in a .zip. It works with every MIKA that records, since v1.4
+- Getting them only reads: nothing on the radio is changed. A full recorder takes about three minutes. The newest come first, and Cancel keeps the ones that are here already
+- The radio has no clock, so a recording has no date or time
+- Tried with MIKA v2.9 in an emulator, not with a real radio yet
+
 ## CPS 2.94
 
 - **RT-752, MIKA v2.9: the vibration has a length.** On the Settings page, **Vibrate when a signal comes** is Off, Half a second, 1 second or 2 seconds.

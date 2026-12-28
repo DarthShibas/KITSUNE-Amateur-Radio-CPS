@@ -8,7 +8,7 @@ note rt752 Vibrates at every stop of the scan, and for every other channel a sig
 note rt752 Vibrates longer, and you choose how long: half a second, 1 or 2 seconds, in menu 33 or on the Settings page. If it was on, it is 1 second after the update
 note rt752 The list of recordings doesn't flicker any more while one plays
 note rt752 Every other screen was checked for flicker: the lists, weather radio, copy frequency, DTMF code, channel name and the spectrum's change of band are steady now
-note rt752 Tested in an emulator, not on a real radio yet
+note rt752 Runs on a real radio: the vibration, and recordings without flicker, are confirmed there
 fw rt890 MIKA_v3.15_RT-890.bin 60416 ee884319841dd7a9ce578d608d5c68f5340ed5af6a823e34812e5aad4193a676 2.85 MIKA v3.15
 note rt890 A and B have a zone each, such as Local on A and SHTF on B. Hold the star key for the zone of the side in use: the screen says Zone A or Zone B
 note rt890 When you choose All, that side says ALL CHANNELS. Before, it still showed the name of a zone

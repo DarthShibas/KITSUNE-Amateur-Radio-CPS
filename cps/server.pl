@@ -404,7 +404,7 @@ sub reply {
 	my ($c, $code, $type, $body) = @_;
 	my $h = "HTTP/1.1 $code\r\nContent-Type: $type\r\nContent-Length: " . length($body) .
 		"\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\n" .
-		"Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; frame-ancestors 'none'\r\nConnection: keep-alive\r\n\r\n";
+		"Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; connect-src 'self'; frame-ancestors 'none'\r\nConnection: keep-alive\r\n\r\n";
 	my $d = $h . $body;
 	while (length $d) { my $k = syswrite $c, $d; last unless defined $k; substr($d, 0, $k) = '' }
 }

@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.94
+# KITSUNE CPS 2.95
 
 A free, open-source Mac program for thirteen radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -41,6 +41,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - Channels, zones with names, the zone the radio starts in, 40 FM stations with names, and for DMR the talkgroups and contacts
 - **Add channels:** ready-made lists from GMRS to satellites, SHTF 200 for a disaster (all of it or the top 20, also as a PDF to print), and repeaters and services near you from RepeaterBook and RadioReference
 - **CSV files** for channels, also from CHIRP, and for FM stations, to take a list from one radio to the others
+- **Recordings from the RT-752:** listen to the calls it has recorded, and save them as sound files
 - **Backups… at the top:** every write saves what was on the radio first, and one click brings it back
 - **Full backup and firmware install**, with the steps for the radio you chose, and the date of the last full backup. Before it installs, it asks the radio which one it is, and
   stops when it is another one. A firmware file from elsewhere is compared with every version we published
@@ -50,12 +51,13 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.94
+## New in CPS 2.95
 
-- **RT-752, MIKA v2.9: the vibration has a length.** On the Settings page, **Vibrate when a signal comes** is Off, Half a second, 1 second or 2 seconds.
-  Up to v2.8 it is on or off. A saved file works for both: On becomes 1 second, and any length becomes On
-- **MIKA v2.9 for the RT-752 is on the Firmware page:** it vibrates at every stop of the scan, and longer, and the recordings and other lists don't flicker any more
-- **UV-5RX3:** its note on GMRS 8 to 14 has the power measured on a real radio
+- **RT-752: the recordings on your Mac.** The new page **Recordings** gets the calls that MIKA has recorded, with the channel's name, the frequency and the length. Listen to them there,
+  and save them as .wav files, one at a time or all in a .zip. It works with every MIKA that records, since v1.4
+- Getting them only reads: nothing on the radio is changed. A full recorder takes about three minutes. The newest come first, and Cancel keeps the ones that are here already
+- The radio has no clock, so a recording has no date or time
+- Tried with MIKA v2.9 in an emulator, not with a real radio yet
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -63,8 +65,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.94.dmg](downloads/KITSUNE-CPS-2.94.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.94-mac.zip](downloads/KITSUNE-CPS-2.94-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.95.dmg](downloads/KITSUNE-CPS-2.95.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.95-mac.zip](downloads/KITSUNE-CPS-2.95-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).
@@ -158,12 +160,12 @@ the radio has. This is the rule for new versions and new radios too.
 
 | 2 m / 70 cm | Low | Medium | High |
 |---|---|---|---|
-| RT-752 | 1 / 1 W | 5.75 / 4.25 W | **11.5 / 8.5 W** |
+| RT-752 | **1.1 / 2.95 W** | **6.95 / 6.65 W** | **12.5 / 10.92 W** |
 | RT-890 | **1.1 / 1.1 W** | **2.5 / 1.88 W** | **4.5 / 3.7 W** |
 | UV60D | **1.08 / 1.01 W** | 2.4 / 2.1 W | **4.85 / 4.2 W** |
 | RT-4D, FM | **0.86 / 1.05 W** | **3.0 / 1.88 W** | **5.8 / 3.6 W** |
 
-Bold: measured on one radio. The others are calculated. Two exceptions: DMR on the RT-4D has only Low and High,
+Bold: measured on one radio. The others are calculated. Low of the RT-752 on 70 cm is higher than it should be, and is being checked. Two exceptions: DMR on the RT-4D has only Low and High,
 because its DMR module knows only these: 1.65 and 5.4 W, measured on one radio. GMRS channels 8 to 14 always get half a watt at most, narrow (FCC 95.1767).
 
 The FT5DR keeps its maker's four powers. The program uses three of them: Low 1 W (its L2), Medium 2.5 W (L3) and High 5 W, as Yaesu gives them.
