@@ -29,7 +29,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
   On both Wouxun radios, a list such as SHTF 200 can become a scan group of its own.
   Reading, writing and the backup are confirmed on a real one
 - The **UV-5RX3** for 2 m, 1.25 m and 70 cm, with its maker's firmware: channels, all settings, DTMF codes, band limits and VFO.
-  Reading works on a real one. Writing is done in another way since 2.90, and that isn't confirmed yet
+  Reading and writing are confirmed on a real one, and it transmits on all three bands
 - The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key.
   Reading and writing are confirmed on a real one
 - The **TD-V2** with its maker's firmware: its 16 channels, all settings and its side key.
@@ -173,7 +173,8 @@ because its DMR module knows only these: 1.65 and 5.4 W, measured on one radio. 
 The FT5DR keeps its maker's four powers. The program uses three of them: Low 1 W (its L2), Medium 2.5 W (L3) and High 5 W, as Yaesu gives them.
 The QRZ-1 keeps its maker's powers: 1, 2 and 5 W by its manual.
 The TD-V2 has High and Low only: 2 W and half a watt, by its maker's guide.
-The UV-5RX3 has High and Low only: 5 W on 2 m, 4 W on 1.25 m and 70 cm, and 1 W, by its manual.
+The UV-5RX3 has High and Low only. Measured on one radio: **3.9 and 0.72 W** on 2 m, **5.08 and 0.73 W** on 70 cm, and **5.5 W** on 1.25 m, on Low as well as on High. The program stores Low there as
+on the other bands, so this comes from the radio. Its manual says 5 W on 2 m, 4 W on the other two, and 1 W on Low.
 The KG-UV980P keeps its maker's powers. Its Medium is 20 or 10 W, on the Settings page.
 
 The powers of our firmware are fixed, there is nothing to set. Radios of one kind differ, though: a second RT-4D made 2.9 W on 2 m on Low and

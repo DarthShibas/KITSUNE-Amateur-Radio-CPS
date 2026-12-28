@@ -39,7 +39,7 @@ Newest first. What the current version does as a whole is on the [front page](RE
 - **UV-5RX3:** the block with calibration, start text and band limits is sent only when you change something in it, or on a second try, and then as a whole. Changing the start text or the band limits with
   2.77 to 2.89 could have damaged it. The check now watches it too
 - **UV-5RX3:** if a difference is found, the message also says how the write went
-- Compared with CHIRP's own code: the same blocks in the same order. Tried with a simulated radio that loses changes as the real one did. Not yet confirmed on a real UV-5RX3
+- Compared with CHIRP's own code: the same blocks in the same order. Tried with a simulated radio that loses changes as the real one did. Reading and writing were confirmed on a real UV-5RX3 the same day
 
 ## CPS 2.89
 
