@@ -99,10 +99,10 @@ const HEAD=[0xfe,0xfe,0xef,0xee],cmd=c=>[0xfe,0xfe,0xee,0xef,c,0x55,0x56,0x37,0x
 const LOST='No answer from the radio. Switch it off, push the plug all the way in, switch it on, wait until it shows its frequencies, and try again.';
 let other='',mode=0;const text=b=>String.fromCharCode(...b).replace(/[^ -~]+/g,' ').trim();
 const leave=async()=>{try{await xf(cmd(0xe5),0,1)}catch(e){}mode=0;await nap(150)};
-async function enter(m,n=4){other='';for(let t=0;t<n;t++){if(stop)throw new Err('');const r=await xf(cmd(0xe0),36,900,true);
-  if(r.length>=9&&same(r,[...HEAD,0xe1])){const who=text(r.slice(5,9));if(who!=='UV78'){other=who||'?';await leave();throw new Err(`This radio calls itself “${other}”, and not UV78 as the QRZ-1 does. It is left alone. Nothing was changed.`)}
-   const q=await xf(cmd(m),7,2000,true);if(q.length===7&&same(q,OK)){mode=m;return true}}
-  await leave();await nap(400)}return false}
+async function once(m){const r=await xf(cmd(0xe0),36,900,true);if(!(r.length>=9&&same(r,[...HEAD,0xe1])))return false;
+ const who=text(r.slice(5,9));if(who!=='UV78'){other=who||'?';await leave();throw new Err(`This radio calls itself “${other}”, and not UV78 as the QRZ-1 does. It is left alone. Nothing was changed.`)}
+ const q=await xf(cmd(m),7,2000,true);if(!(q.length===7&&same(q,OK)))return false;mode=m;return true}
+async function enter(m,n=4){other='';for(let t=0;t<n;t++){if(stop)throw new Err('');if(await once(m))return true;await leave();await nap(400)}return false}
 const open=p=>api('/open?baud=57600&port='+encodeURIComponent(p)),RD=0xe2,WR=0xe3;
 const bye=async()=>{await leave();try{await api('/close')}catch(e){}};
 async function hello(p){await open(p);mode=0;if(!await enter(RD,8))throw new Err(LOST)}
@@ -119,7 +119,14 @@ const OUT=[...Array(SIZE/BL).keys()].map(k=>k*BL).filter(a=>a<LIM||a>=TXT);
 async function put(d,f0,f1){await leave();if(!await enter(WR,8))throw new Err('The radio didn’t take the write command. Nothing was changed. Switch it off and on and try again.');
  for(let k=0;k<OUT.length;k++){const a=OUT[k],b=[...where(a),...d.slice(a,a+BL)];if(!(k&7))step('Writing… Don’t touch the cable.',f0+(f1-f0)*k/OUT.length);
   const r=await xf([0xfe,0xfe,0xee,0xef,0xe4,...b,chk(b),0xfd],7,2500,true);if(!(r.length===7&&same(r,OK))){mode=0;throw new Err('The radio didn’t confirm a block, so only a part is changed now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.')}}
- step('Asking the radio again…',f1);await leave();await nap(1000);if(!await enter(RD,12))throw new Err('Everything was sent, but the radio didn’t answer afterwards, so it couldn’t be checked. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.')}
+ await back(f1)}
+/* When a session that wrote ends, the radio restarts (seen on a real one). Up to 2.72 it was asked all the while, each time with the command that ends a session, and never answered.
+   So nothing at all is sent while it starts, and that command not before it has answered. If it stays silent, its owner switches it off and on, and the check goes on from there */
+const START=7,quiet=async(n,f)=>{for(let k=n;k>0;k--){step(`Everything is sent. The radio restarts now. Waiting ${k} s before the check…`,f);await nap(1000)}};
+async function back(f){const title=$('#dt').textContent;await leave();await quiet(START,f);for(let t=0;t<3;t++){step('Asking the radio again…',f);if(await once(RD))return;await quiet(4,f)}
+ for(let still='';;still=' still'){const go=await ask('Switch the radio off and on',`Everything was sent, but the radio${still} doesn’t answer after its restart.\n\nSwitch it off and on, wait until it shows its frequencies, then choose Check now. Leave the cable in.`,[['Skip the check',0],['Check now',1,'go']]);
+  busy(title,false);if(!go)throw new Err('Everything was sent, but it wasn’t checked. To check it later, choose Write radio once more: if all is well, it says that there is nothing to write.');
+  step('Asking the radio again…',f);for(let t=0;t<2;t++){if(await once(RD))return;await nap(1500)}}}
 // Channels and what the pages show come from the file; everything else stays as it is on the radio
 const ROWS=SETS.flatMap(([,R])=>R).filter(r=>r[1]!==null&&typeof r[2]!=='string'),CHANS=[[0,21*NCH],[AV,25],[SK,25],[NX,10*NCH]],TEXTS=[[TXT,32],[0x1160,12]],LIVE=[...VFO.map(v=>[v[1],19]),[FMCUR,4],[0x1140,4]];
 function plan(old){const want=old.slice(),src=fmFix(img.slice()),take=[...CHANS];if(hasSet()){take.push(...TEXTS,...VFO.map(v=>[v[1],19]),[FMCUR,4],...USE.map(a=>[a,1]))}
@@ -143,7 +150,7 @@ addRadio({id:'qrz1',name:'Explorer QRZ-1',short:'QRZ-1',nch:NCH,nameLen:10,ext:'
  problems:()=>[],askWrite:async()=>'all',who,hello,bye,readAll,plan,
  memory:{size:SIZE,unit:BL,read:i=>rd(i*BL),why:'Do this once, before you change anything. It holds what looks like the calibration, which is unique to your radio.',say:'This reads channels, all settings, the frequency limits and the tables that look like the calibration. The firmware isn’t in it.'},
  noFw:'There is no KITSUNE firmware for this radio, and nothing here installs one. No firmware file of its maker for the QRZ-1 is known, and none that others have written. The files for its relative, the TYT TH-UV88, are for another radio, and that family was made with more than one processor. It keeps the firmware it came with. Menu 27 on the radio shows which version that is.',
- help:[['Changing channels and settings on a QRZ-1','Switch the radio on normally, then Read radio, edit, Write radio. Everything is read back and compared afterwards.','The radio keeps its maker’s firmware, so the menus and buttons of MIKA and KITSUNE are not on it.','The frequency limits and the tables that look like the calibration are in the backup, but they are never written.'],
+ help:[['Changing channels and settings on a QRZ-1','Switch the radio on normally, then Read radio, edit, Write radio. The radio restarts after a write. The program waits for that, then reads everything back and compares it.','The radio keeps its maker’s firmware, so the menus and buttons of MIKA and KITSUNE are not on it.','The frequency limits and the tables that look like the calibration are in the backup, but they are never written.'],
   ['On the radio','Its powers are 5, 2 and 1 W, as its manual gives them.','Three widths: 25 kHz, 20 kHz and 12.5 kHz. The radio calls them Wide, Medium and Narrow, in menu 21.','A channel that is receive only has no transmit frequency.','Two settings sound alike. Dual watch here is menu 5, Dual RX: the radio listens on both sides. “A signal interrupts FM broadcast” is menu 25, which the radio calls Dual Watch.','It also has places for DTMF, 2-tone and 5-tone calls. Its menu has nothing for them, so they aren’t shown here. They stay as they are.'],
   ['Files','.img files are CHIRP’s: open them here, and open files saved here in CHIRP as Explorer QRZ-1.','.QRZ1 files are RT Systems’: they can be opened, and are saved as .img. Such a file has the channels you edited and, besides, what was on the radio before. This program takes what you edited.']],
 });

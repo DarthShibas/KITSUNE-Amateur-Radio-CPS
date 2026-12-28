@@ -1,6 +1,6 @@
 # The QRZ-1 in the program: files, every setting, FM, cable, faults. qrz1.py radio.img [another.img ...]   (made.py qrz1 radio.img)
 # RT=file.QRZ1: a file of RT Systems. CHIRP=folder: a copy of CHIRP, whose driver has to read the same out of an edited file
-import atexit, base64, json, os, re, shutil, struct, subprocess, sys, time
+import atexit, base64, json, os, re, shutil, signal, struct, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 H = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(H); IMGS = [os.path.abspath(x) for x in sys.argv[1:]]; T = '/tmp/tqrz'; shutil.rmtree(T, ignore_errors=True); os.makedirs(T); RT = os.environ.get('RT'); os.chdir(T); bad = 0
 rd = lambda f: open(f, 'rb').read(); N = 0x22a0; a = rd(IMGS[0])[:N]; meta = lambda b: json.loads(base64.b64decode(b[N + 13:]))
@@ -9,7 +9,7 @@ def radio(n, mem, **env):
     open(n, 'wb').write(mem); L = subprocess.Popen([sys.executable, H + '/radio_qrz1.py', n, n + '.pty'], env={**os.environ, **env})
     while not os.path.exists(n + '.pty') or not rd(n + '.pty'): time.sleep(.05)
     return L, open(n + '.pty').read()
-R = {k: radio(k, a, **e) for k, e in [('good', {'DEAF': '1'}), ('noisy', {'BAD': '20'}), ('nosum', {'NOSUM': '1'}), ('slow', {'SLOW': '3'}), ('other', {'NAME': 'UV88'}), ('cut', {'CUT': '30'}), ('dead', {'DEAF': '999'})]}
+R = {k: radio(k, a, **e) for k, e in [('good', {'DEAF': '1'}), ('noisy', {'BAD': '20'}), ('nosum', {'NOSUM': '1'}), ('slow', {'SLOW': '3'}), ('again', {'BOOT': '1.3', 'AGAIN': '1'}), ('jam', {'BOOT': '3', 'JAM': '1'}), ('mute', {'BOOT': '2', 'MUTE': '1'}), ('other', {'NAME': 'UV88'}), ('cut', {'CUT': '30'}), ('dead', {'DEAF': '999'})]}
 S = subprocess.Popen(['perl', C + '/server.pl'], env={**os.environ, 'KITSUNE_NO_OPEN': '1', 'KITSUNE_PORTS': ':'.join(p for _, p in R.values()), 'KITSUNE_STORE': T + '/store', 'KITSUNE_UPDATES': T + '/upd', 'KITSUNE_FROM': 'http://127.0.0.1:9/'}, stdout=subprocess.PIPE, text=True); url = S.stdout.readline().strip()
 atexit.register(lambda: (S.kill(), [L.kill() for L, _ in R.values()]))
 with sync_playwright() as P:
@@ -68,6 +68,10 @@ with sync_playwright() as P:
     has = lambda b, i: b[0x1180 + i // 8] >> i % 8 & 1; ok('both sides are on a channel that exists', all(has(g, g[x]) for x in (0x1141, 0x1142)), g[0x1141:0x1143]); W = re.findall(r'write (\w+)', open('good.log').read()); W = [int(x, 16) for x in W]; ok(f'{len(W)} blocks, limits and calibration never sent', W and not any(0x1680 <= x < 0x1940 for x in W) and g[0x1680:0x1940] == a[0x1680:0x1940] and 'wrong sum' not in open('good.log').read())
     cable('Write radio', 'good'); r = fin(); ok('a second time there is nothing to write', 'Nothing to write' in r, r)
     cable('Write radio', 'other'); r = fin(); ok('a TH-UV88 is left alone', 'write' not in open('other.log').read() and ('UV88' in r or 'No answer' in r), r); cable('Write radio', 'slow'); r = fin(); ok('one that takes its time after a write', 'without a difference' in r, r)
+    for k, w in (('again', 'one that restarts after a write, and again whenever a session ends'), ('jam', 'one that goes deaf when it is talked to while it starts')): t = time.time(); cable('Write radio', k); r = fin(); L = open(k + '.log').read(); ok(w + ', %.0f s' % (time.time() - t), 'without a difference' in r and 'jammed' not in L and L.count('restart') == 1, (r, L[-200:]))
+    cable('Write radio', 'mute'); pg.wait_for_selector('dialog >> text="Check now"', timeout=60000); r = pg.inner_text('#dlg'); ok('one that stays silent: it asks to switch it off and on', 'Switch the radio off and on' in r and 'was sent' in r, r); pg.click('dialog >> text="Check now"'); pg.wait_for_selector('dialog >> text="Check now"', timeout=60000); ok('and asks again while it is silent', 'still' in pg.inner_text('#dlg'), pg.inner_text('#dlg'))
+    pg.screenshot(path='offon.png'); R['mute'][0].send_signal(signal.SIGUSR1); time.sleep(1.5); pg.click('dialog >> text="Check now"'); r = fin(); ok('and then it is checked', 'without a difference' in r, r)
+    pg.evaluate("()=>{img[0x116c]^=1;touch();draw()}"); cable('Write radio', 'mute'); pg.wait_for_selector('dialog >> text="Check now"', timeout=60000); pg.click('dialog >> text="Skip the check"'); r = fin(); ok('the check can be skipped, and it says so', 'wasn’t checked' in r, r); pg.evaluate("()=>{img[0x116c]^=1;draw()}")
     cable('Write radio', 'cut'); r = fin(); ok('a write that breaks off is said', 'only a part is changed' in r, r); cable('Write radio', 'cut'); r = fin(); ok('and it ends well', 'without a difference' in r and rd('cut.out')[:0x1068] == g[:0x1068], r)
     cable('Read radio', 'dead'); r = fin(); ok('no answer', 'No answer' in r, r); ok('backups are exact', any(rd('store/' + f)[:N] == a for f in os.listdir('store')))
     pg.evaluate("()=>{empty();setCh(4,{...newCh(),name:'ONE'});touch();draw()}"); tab('Settings'); ok('no settings in an empty file', 'no radio settings' in pg.inner_text('.page')); cable('Write radio', 'good'); r = fin(); e = rd('good.out')

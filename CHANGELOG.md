@@ -3,6 +3,14 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.73
+
+- **QRZ-1:** the check after Write radio works through the radio's restart. The QRZ-1 restarts when it has been written, and the program talked to it while it did. So it ended with
+  "Write radio didn't finish", although everything had been written
+- **QRZ-1:** if it still doesn't answer after its restart, the program asks you to switch it off and on, and then goes on with the check. Before, you had to start again
+- The new check was tried with a simulated QRZ-1 that restarts in the same way, and not with a real one yet
+- Nothing changed for the other radios
+
 ## CPS 2.72
 
 - **KITSUNE CPS has a home of its own on GitHub:** github.com/DarthShibas/KITSUNE-Amateur-Radio-CPS. From this version on, the program looks for updates and for radio

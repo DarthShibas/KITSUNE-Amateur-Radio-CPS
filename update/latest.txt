@@ -1,10 +1,11 @@
 KITSUNE-CPS-UPDATE 1
-version 2.72
-bundle KITSUNE-CPS-2.72.bundle 1327001 8819f4058842b1f26af4dbfc47bb0abeccb01fb211473b232562b26cc70865a1
+version 2.73
+bundle KITSUNE-CPS-2.73.bundle 1328169 8a1f9ac715d3ca48d09b681e4f8dd3e9d584e7c9a77583601cdb0b517aee1ae1
 fw rt4d KITSUNE v2.26
 fw rt752 MIKA v2.7
 fw rt890 MIKA v3.13
 fw uv60d KITSUNE v2.21
-note KITSUNE CPS has a home of its own on GitHub: github.com/DarthShibas/KITSUNE-Amateur-Radio-CPS. From this version on, the program looks for updates and for radio firmware there. Nothing has to be done: this is an ordinary update, and backups, files and settings stay where they are
-note The Help page says what this is: a personal project. Anyone is welcome to use the program and the custom firmware, at their own risk. Only radios the author owns are added
-note Everything else is the same as in 2.71
+note QRZ-1: the check after Write radio works through the radio's restart. The QRZ-1 restarts when it has been written, and the program talked to it while it did. So it ended with "Write radio didn't finish", although everything had been written
+note QRZ-1: if it still doesn't answer after its restart, the program asks you to switch it off and on, and then goes on with the check. Before, you had to start again
+note The new check was tried with a simulated QRZ-1 that restarts in the same way, and not with a real one yet
+note Nothing changed for the other radios

@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.72
+# KITSUNE CPS 2.73
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -14,7 +14,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 > **The program and its Update button are in use on a real Mac, with real radios. Our firmware runs on one or two real radios of each kind; new versions
 > are tried in emulators first, and not everything has been tried on the air yet.** Use at your own risk and make the full backup first.
 
-![The Channels page of KITSUNE CPS, with a channel in two zones](images/cps.png)
+![The Channels page of KITSUNE CPS](images/cps.png)
 
 ## Highlights
 
@@ -40,12 +40,13 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.72
+## New in CPS 2.73
 
-- **KITSUNE CPS has a home of its own on GitHub:** github.com/DarthShibas/KITSUNE-Amateur-Radio-CPS. From this version on, the program looks for updates and for radio
-  firmware there. Nothing has to be done: this is an ordinary update, and backups, files and settings stay where they are
-- The Help page says what this is: a personal project. Anyone is welcome to use the program and the custom firmware, at their own risk. Only radios the author owns are added
-- Everything else is the same as in 2.71
+- **QRZ-1:** the check after Write radio works through the radio's restart. The QRZ-1 restarts when it has been written, and the program talked to it while it did. So it ended with
+  "Write radio didn't finish", although everything had been written
+- **QRZ-1:** if it still doesn't answer after its restart, the program asks you to switch it off and on, and then goes on with the check. Before, you had to start again
+- The new check was tried with a simulated QRZ-1 that restarts in the same way, and not with a real one yet
+- Nothing changed for the other radios
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -53,8 +54,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.72.dmg](downloads/KITSUNE-CPS-2.72.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.72-mac.zip](downloads/KITSUNE-CPS-2.72-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.73.dmg](downloads/KITSUNE-CPS-2.73.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.73-mac.zip](downloads/KITSUNE-CPS-2.73-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).
