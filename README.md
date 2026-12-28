@@ -27,7 +27,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - The **UV-5RX3** for 2 m, 1.25 m and 70 cm, with its maker's firmware: channels, all settings, DTMF codes, band limits and VFO.
   Reading works on a real one. The check after a write is corrected in 2.82, and that isn't confirmed yet
 - The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key.
-  Reading is confirmed on a real one, and it takes what is written; the check afterwards isn't confirmed yet
+  Reading and writing are confirmed on a real one
 - The **QRZ-1** with its maker's firmware: its 200 channels, settings, 24 FM stations and VFO, and files from RT Systems.
   Reading and writing are confirmed on a real one
 - The **FT5DR** through its SD card: channels, banks, home channels, scan limits, APRS, WIRES-X and most settings

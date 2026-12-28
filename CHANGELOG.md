@@ -18,7 +18,7 @@ Newest first. What the current version does as a whole is on the [front page](RE
 - **TD-M8S:** only a clean answer counts now. When the radio garbles its name, nothing is written or checked until it answers properly
 - **TD-M8S:** when something stops, the message lists what happened on the cable, step by step with the time
 - **TD-M8S:** the check compares what was written and the calibration, and lists each difference with its channel. What the radio keeps for itself is left out
-- Tried with a simulated radio that behaves like the real one. The check after a write isn't confirmed on a real TD-M8S yet
+- Tried with a simulated radio that behaves like the real one. Reading, writing and the check afterwards were confirmed on a real TD-M8S the same day
 
 ## CPS 2.83
 
