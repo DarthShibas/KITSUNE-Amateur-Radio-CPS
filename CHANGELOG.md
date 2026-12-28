@@ -3,6 +3,13 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.94
+
+- **RT-752, MIKA v2.9: the vibration has a length.** On the Settings page, **Vibrate when a signal comes** is Off, Half a second, 1 second or 2 seconds.
+  Up to v2.8 it is on or off. A saved file works for both: On becomes 1 second, and any length becomes On
+- **MIKA v2.9 for the RT-752 is on the Firmware page:** it vibrates at every stop of the scan, and longer, and the recordings and other lists don't flicker any more
+- **UV-5RX3:** its note on GMRS 8 to 14 has the power measured on a real radio
+
 ## CPS 2.93
 
 - **New radio: TIDRADIO TD-V2** (TID TD-V2), with the firmware it came with: all 16 channels, all settings of its maker's program and its side key, CSV files, a backup before every write,

@@ -17,10 +17,10 @@ with sync_playwright() as P:
     rows = lambda: [x.split('\t') for x in pg.locator('tbody').inner_text().split('\n') if x.strip()]
     def stations(tag):
         pg.click('nav >> text=FM memory'); n = len(rows())
-        for nm, mhz in (('Rock 101', '101.3'), ('WAMC', '90.3')):
+        for nm, mhz in (('Rock 101', '101.3'), ('JAZZ', '90.3')):
             pg.click('text=New station'); g = lambda k: pg.locator('aside fieldset input').nth(k); g(0).fill(nm); g(0).press('Tab')
             g(1).fill('120'); g(1).press('Tab'); ok(tag + ': out of range is refused', 'bad' in (g(1).get_attribute('class') or '')); g(1).fill(mhz); g(1).press('Tab')
-        pg.click('text=Sort by frequency'); r = [x[1:] for x in rows()]; ok(tag + ': two more, sorted', len(r) == n + 2 and ['WAMC', '90.3'] in r and ['Rock 101', '101.3'] in r and [float(x[1]) for x in r] == sorted(float(x[1]) for x in r))
+        pg.click('text=Sort by frequency'); r = [x[1:] for x in rows()]; ok(tag + ': two more, sorted', len(r) == n + 2 and ['JAZZ', '90.3'] in r and ['Rock 101', '101.3'] in r and [float(x[1]) for x in r] == sorted(float(x[1]) for x in r))
         pg.locator('tbody tr').first.click(); pg.wait_for_timeout(100); pg.screenshot(path=f'/tmp/fm-{tag}.png')
         pg.click('text=Delete'); ok(tag + ': one deleted', len(rows()) == n + 1); pg.click('text=New station'); g(0).fill('Again'); g(0).press('Tab')
         f = pg.evaluate("(async()=>Array.from(new Uint8Array(await new Blob(R.build(img)).arrayBuffer())))()"); ok(tag + ': a saved file keeps them', pg.evaluate(FILE, f)); return rows()

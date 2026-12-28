@@ -36,8 +36,8 @@ lim = [9, 9, 1, 11, 6, 1, 6, 1, 14, 14, 1, 1, 4, 1, 1, 4, 3, 1, 1, 4]; want = {}
 BUT = [9, 3, 5, 20, 17, 6, 1, 2, 15, 12, 14, 7, 10, 14, 1, 8, 12, 2, 9, 3, 16, 7, 1, 1]
 def change(pg):
     read(pg); pg.click('nav >> text=Settings'); pg.wait_for_selector('.set'); pg.screenshot(path='set.png')
-    sel, box = pg.locator('.set select'), pg.locator('.set input[type=checkbox]'); ok('27 settings and the DTMF code', sel.count() + box.count() == 27 and pg.locator('.set input:not([type=checkbox])').count() == 1)
-    counts = sorted(sel.nth(i).locator('option').count() for i in range(sel.count())); more = [10, 2, 5, 4, 1]	# zone, scan resumes, VOX, VOX ends after, channels show
+    sel, box = pg.locator('.set select'), pg.locator('.set input[type=checkbox]'); ok('28 settings and the DTMF code', sel.count() + box.count() == 28 and pg.locator('.set input:not([type=checkbox])').count() == 1, (sel.count(), box.count()))
+    counts = sorted(sel.nth(i).locator('option').count() for i in range(sel.count())); more = [10, 10, 2, 3, 5, 4, 1]	# zones of A and B, scan resumes, vibration, VOX, VOX ends after, channels show
     ok('as many choices as the firmware has', counts == sorted(x + 1 for x in [y for i, y in enumerate(lim) if i not in (8, 9) and y > 1] + more), counts)
     before = pg.evaluate('Array.from(img.slice(33126,33146))'); want['before'] = before
     for i in range(sel.count()):
@@ -47,7 +47,7 @@ def change(pg):
     want['v'] = pg.evaluate(f'Array.from(img.slice({33126},{33146}))'); ok('every setting changed on the page', all(a != b for i, (a, b) in enumerate(zip(before, want['v'])) if i not in (8, 9)))
     f = pg.evaluate("(async()=>Array.from(new Uint8Array(await new Blob(R.build(img)).arrayBuffer())))()"); ok('a saved file keeps the settings', pg.evaluate("f=>{const p=R.parse(new Uint8Array(f));return [...p.img.slice(33126,33146)].join()===[...img.slice(33126,33146)].join()}", f))
     pg.click('nav >> text=FM memory'); g = lambda k: pg.locator('aside input').nth(k)
-    for nm, mhz in (('Rock 101', '101.3'), ('WAMC', '98.1')): pg.click('text=New station'); g(0).fill(nm); g(0).press('Tab'); g(1).fill('120'); g(1).press('Tab'); ok('FM out of range is refused', 'bad' in (g(1).get_attribute('class') or '')); g(1).fill(mhz); g(1).press('Tab')
+    for nm, mhz in (('Rock 101', '101.3'), ('JAZZ', '98.1')): pg.click('text=New station'); g(0).fill(nm); g(0).press('Tab'); g(1).fill('120'); g(1).press('Tab'); ok('FM out of range is refused', 'bad' in (g(1).get_attribute('class') or '')); g(1).fill(mhz); g(1).press('Tab')
     pg.click('text=Sort by frequency'); pg.screenshot(path='fm.png'); f = pg.evaluate("(async()=>Array.from(new Uint8Array(await new Blob(R.build(img)).arrayBuffer())))()"); ok('a saved file keeps the stations', pg.evaluate("f=>{const p=R.parse(new Uint8Array(f));return p.img.length===img.length&&[...p.img.slice(33272)].join()===[...img.slice(33272)].join()}", f))
     pg.click('nav >> text=Buttons'); pg.wait_for_selector('.set'); pg.screenshot(path='btn.png'); bs = pg.locator('.set select'); ok('press and hold of every button, two directions', bs.count() == 4 + 1 + 4 + 1 + 2 + 10 + 2)
     get = lambda: pg.evaluate('Array.from(img.slice(33120,33272))')
@@ -60,9 +60,18 @@ def change(pg):
     write(pg)
 def again(pg): read(pg); ok('read again: the radio has them', pg.evaluate('Array.from(img.slice(33126,33146))') == want['v'] and pg.evaluate("gname(33120+84,16)") == '12AB*#90'); write(pg)
 session(MCU, SPI, 's1', change); a, b = rd(SPI), rd('s1.spi'); n = newest(b)
-ok('the radio kept its settings block, valid', n is not None); ok('MIKA accepted and runs with every value', list(n[6:26]) == want['v']); ok('VOX and the recorder', list(n[122:125]) == [5, 4, 1]); ok('FM stations', b[0x3E8080:0x3E8098] == b'\xd5\x03WAMC      ' + b'\xf5\x03Rock 101  '); ok('MIKA kept every button', list(n[102:122]) == want['b'] and list(n[26:28]) == [1, 1]); ok('DTMF code', n[84:102].rstrip(b'\0') == b'12AB*#90')
+ok('the radio kept its settings block, valid', n is not None); ok('MIKA accepted and runs with every value', list(n[6:26]) == want['v']); ok('VOX and the recorder', list(n[122:125]) == [5, 4, 1]); ok('vibration of 2 seconds, and a zone without channels becomes All channels', [n[28], n[42], n[30]] == [0, 0, 3], [n[28], n[42], n[30]]); ok('FM stations', b[0x3E8080:0x3E8098] == b'\xd5\x03JAZZ      ' + b'\xf5\x03Rock 101  '); ok('MIKA kept every button', list(n[102:122]) == want['b'] and list(n[26:28]) == [1, 1]); ok('DTMF code', n[84:102].rstrip(b'\0') == b'12AB*#90')
 ok('only the settings and the stations changed', b[0x1000:0x3E0000] == a[0x1000:0x3E0000] and b[0x3F2000:] == a[0x3F2000:])
 session('s1.mcu', 's1.spi', 's2', again); ok('writing the same again changes nothing', rd('s2.spi')[0x1000:0x3F2000] == b[0x1000:0x3F2000])
+# vibration: on or off up to v2.8, a time since v2.9. A file of one and a radio with the other
+def vib(pg):
+    read(pg); S = 33120	# where the settings are in the program's memory
+    say = pg.evaluate('''S=>{const keep=img.slice(),out=[];for(const [file,radio] of [[10,11],[11,10],[11,11],[10,10]])for(const v of file>10?[0,1,2,3]:[0,1]){
+      const old=keep.slice();old[S+41]=radio;old[S+30]=v?0:1;img=keep.slice();img[S+41]=file;img[S+30]=v;	// the radio has something else, so there is something to write
+      const sum=d=>{let c=0x5AA5;for(let i=0;i<148;i++)c=((c<<1|c>>15)&0xffff)+d[S+i]&0xffff;return c};const x=sum(old);old[S+148]=x&255;old[S+149]=x>>8;
+      const p=R.plan(old).find(t=>t.name==='Settings and buttons');out.push([file,radio,v,[0,1,2,3].find(k=>{const now=old.slice();now[S+30]=k;return p.good(now)})])}img=keep;return out}''', S)
+    ok('vibration goes from a file to a radio with the other version', say == [[10, 11, 0, 0], [10, 11, 1, 2], [11, 10, 0, 0], [11, 10, 1, 1], [11, 10, 2, 1], [11, 10, 3, 1], [11, 11, 0, 0], [11, 11, 1, 1], [11, 11, 2, 2], [11, 11, 3, 3], [10, 10, 0, 0], [10, 10, 1, 1]], say)
+session(MCU, SPI, 's3', vib)
 # channels and zones
 def big(pg):
     read(pg); ok('room for 999', pg.evaluate('R.nch') == 999); want['n'] = pg.evaluate('all(R.nch,i=>hasCh(i)&&![2,511,512,700,998].includes(i)).length')

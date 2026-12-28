@@ -47,14 +47,14 @@ with sync_playwright() as P:
     pg.click('nav >> text=FM memory'); n = pg.locator('tbody tr').count()
     while n < 40 and pg.locator('dialog[open]').count() == 0: pg.click('text=New station'); m = pg.locator('tbody tr').count(); assert m == n + 1, m; n = m
     pg.click('text=New station'); pg.wait_for_timeout(100); ok('40 stations, and no 41st', pg.locator('tbody tr').count() == 40)
-    pg.locator('tbody tr').nth(39).click(); g = lambda k: pg.locator('aside fieldset input').nth(k); g(0).fill('WAMC'); g(0).press('Tab'); g(1).fill('90.3'); g(1).press('Tab'); pg.screenshot(path='fm.png')
+    pg.locator('tbody tr').nth(39).click(); g = lambda k: pg.locator('aside fieldset input').nth(k); g(0).fill('JAZZ'); g(0).press('Tab'); g(1).fill('90.3'); g(1).press('Tab'); pg.screenshot(path='fm.png')
     want = img(); fl = pg.evaluate("(async()=>Array.from(new Uint8Array(await new Blob(R.build(img)).arrayBuffer())))()"); ok('a saved file keeps everything', pg.evaluate("f=>{const p=R.parse(new Uint8Array(f));return p.img.length===img.length&&p.img.every((x,i)=>x===img[i]||R.id==='rt752'&&(i===33268||i===33269))}", fl))	# the RT-752's checksum is made when it is saved
     os.remove('pty.name')
     pg.click('header >> text=Write radio'); pg.click('dialog >> text=Continue'); r = fin(); ok('written, read back the same', 'without a difference' in r, r); print(r.replace('\n', ' | '))
     ok('no page errors', not errs, errs); S.kill(); pg.evaluate('dirty=false'); pg.close(); S, url = serve(); pg = page(url); read(); got = img()
     df = [(hex(k), want[k], got[k]) for k in range(len(want)) if want[k] != got[k]]; ok('after a restart the radio still has all of it', K == 'rt4d' and all(int(x[0], 16) < 0x43500 for x in df) or len(df) < 12, df[:30]); print('differs:', len(df), df[:12])
     pg.click('nav >> text=Settings'); ok('the scan lamp stays off', not pg.get_by_label(pg.locator('.set label', has_text='Scan lamp').inner_text()).is_checked())
-    pg.click('nav >> text=FM memory'); ok('station 40', pg.locator('tbody tr').nth(39).inner_text().split('\t') == ['40', 'WAMC', '90.3']); ok('no page errors', not errs, errs); pg.evaluate('dirty=false'); b.close()
+    pg.click('nav >> text=FM memory'); ok('station 40', pg.locator('tbody tr').nth(39).inner_text().split('\t') == ['40', 'JAZZ', '90.3']); ok('no page errors', not errs, errs); pg.evaluate('dirty=false'); b.close()
 S.kill()
 L.wait(); print(open('emu.log').read()[-300:])
 print('failed:', bad); sys.exit(bad > 0)

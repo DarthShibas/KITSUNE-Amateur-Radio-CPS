@@ -1,13 +1,10 @@
 KITSUNE-CPS-UPDATE 1
-version 2.93
-bundle KITSUNE-CPS-2.93.bundle 1576897 4b5baedfa20a9dc8a069eb60d68b462aeae4a740837da15c37de6b4297f06216
+version 2.94
+bundle KITSUNE-CPS-2.94.bundle 1577410 3959634e8924baf913ca06ca684d97f167ad07e37b5eadfc9c854516c2223552
 fw rt4d KITSUNE v2.28
-fw rt752 MIKA v2.8
+fw rt752 MIKA v2.9
 fw rt890 MIKA v3.15
 fw uv60d KITSUNE v2.22
-note New radio: TIDRADIO TD-V2 (TID TD-V2), with the firmware it came with: all 16 channels, all settings of its maker's program and its side key, CSV files, a backup before every write, and the full backup
-note TD-V2: opens and saves the .img files of CHIRP, where it is a Baofeng BF-888
-note TD-V2: its calibration is in the backup and is never written. Its maker's own program overwrites a part of that area with every write; this one leaves it alone
-note TD-V2: the frequencies can be changed, from 400 to 480 MHz. Its maker's program shows them but doesn't let you. How well the radio works outside FRS isn't known
-note The TD-V2 and the TD-M8S give the same answer on the cable. The program looks at the memory to tell them apart, and leaves the other one alone. Check radio says which of the two it is. A real BF-888 looks like a TD-V2
-note Tried with a simulated radio and against its maker's program. Reading, writing and the full backup were confirmed on a real TD-V2 the same day
+note RT-752, MIKA v2.9: the vibration has a length. On the Settings page, Vibrate when a signal comes is Off, Half a second, 1 second or 2 seconds. Up to v2.8 it is on or off. A saved file works for both: On becomes 1 second, and any length becomes On
+note MIKA v2.9 for the RT-752 is on the Firmware page: it vibrates at every stop of the scan, and longer, and the recordings and other lists don't flicker any more
+note UV-5RX3: its note on GMRS 8 to 14 has the power measured on a real radio

@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.93
+# KITSUNE CPS 2.94
 
 A free, open-source Mac program for thirteen radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -50,16 +50,12 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.93
+## New in CPS 2.94
 
-- **New radio: TIDRADIO TD-V2** (TID TD-V2), with the firmware it came with: all 16 channels, all settings of its maker's program and its side key, CSV files, a backup before every write,
-  and the full backup
-- **TD-V2:** opens and saves the .img files of CHIRP, where it is a Baofeng BF-888
-- **TD-V2:** its calibration is in the backup and is never written. Its maker's own program overwrites a part of that area with every write; this one leaves it alone
-- **TD-V2:** the frequencies can be changed, from 400 to 480 MHz. Its maker's program shows them but doesn't let you. How well the radio works outside FRS isn't known
-- **The TD-V2 and the TD-M8S give the same answer on the cable.** The program looks at the memory to tell them apart, and leaves the other one alone. Check radio says which of the two it is.
-  A real BF-888 looks like a TD-V2
-- Tried with a simulated radio and against its maker's program. Reading, writing and the full backup were confirmed on a real TD-V2 the same day
+- **RT-752, MIKA v2.9: the vibration has a length.** On the Settings page, **Vibrate when a signal comes** is Off, Half a second, 1 second or 2 seconds.
+  Up to v2.8 it is on or off. A saved file works for both: On becomes 1 second, and any length becomes On
+- **MIKA v2.9 for the RT-752 is on the Firmware page:** it vibrates at every stop of the scan, and longer, and the recordings and other lists don't flicker any more
+- **UV-5RX3:** its note on GMRS 8 to 14 has the power measured on a real radio
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -67,8 +63,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.93.dmg](downloads/KITSUNE-CPS-2.93.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.93-mac.zip](downloads/KITSUNE-CPS-2.93-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.94.dmg](downloads/KITSUNE-CPS-2.94.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.94-mac.zip](downloads/KITSUNE-CPS-2.94-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).
