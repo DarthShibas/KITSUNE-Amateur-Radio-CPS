@@ -33,7 +33,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key.
   Reading and writing are confirmed on a real one
 - The **QRZ-1** with its maker's firmware: its 200 channels, settings, 24 FM stations and VFO, and files from RT Systems.
-  Reading, writing with the check after it, and the full backup are confirmed on a real one
+  Reading, writing with the check after it, and the full backup are confirmed on a real one with firmware BS1.66
 - The **FT5DR** through its SD card: channels, banks, home channels, scan limits, APRS, WIRES-X and most settings.
   Reading and writing are confirmed with the card of a real one
 - Channels, zones with names, the zone the radio starts in, 40 FM stations with names, and for DMR the talkgroups and contacts
