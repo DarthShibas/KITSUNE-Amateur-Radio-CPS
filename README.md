@@ -25,7 +25,8 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - The **KG-UV980P**, a mobile radio for 10 m, 6 m, 2 m and 70 cm, the same way: channels and all settings, 20 FM stations, keys, scan groups and VFO
 - The **UV-5RX3** for 2 m, 1.25 m and 70 cm, with its maker's firmware: channels, all settings, DTMF codes, band limits and VFO
 - The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key
-- The **QRZ-1** with its maker's firmware: its 200 channels, settings, 24 FM stations and VFO, and files from RT Systems
+- The **QRZ-1** with its maker's firmware: its 200 channels, settings, 24 FM stations and VFO, and files from RT Systems.
+  Reading and writing are confirmed on a real one
 - The **FT5DR** through its SD card: channels, banks, home channels, scan limits, APRS, WIRES-X and most settings
 - Channels, zones, the zone the radio starts in, 40 FM stations with names, and for DMR the talkgroups and contacts
 - **Add channels:** ready-made lists from GMRS to satellites, SHTF 200 for a disaster (all of it or the top 20, also as a PDF to print), and repeaters and services near you from RepeaterBook and RadioReference

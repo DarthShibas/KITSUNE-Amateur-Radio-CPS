@@ -118,7 +118,7 @@ Newest first. What the current version does as a whole is on the [front page](RE
 - **QRZ-1:** a page for the VFO of each side and band, and one that shows what its buttons do. They are fixed in its maker's firmware
 - **QRZ-1:** the area with the transmit limits and the calibration is never written. A radio that was unlocked for MARS and CAP stays unlocked
 - **QRZ-1:** a TYT TH-UV88, its relative, is left alone
-- Tried with a simulated QRZ-1, files of a real one, and compared with CHIRP. Not on a real one through the cable yet
+- Tried with a simulated QRZ-1, files of a real one, and compared with CHIRP. Reading and writing through the cable were confirmed on a real one later, with 2.72
 
 ## CPS 2.61
 
