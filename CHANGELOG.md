@@ -12,7 +12,7 @@ Newest first. What the current version does as a whole is on the [front page](RE
 - **TD-V2:** the frequencies can be changed, from 400 to 480 MHz. Its maker's program shows them but doesn't let you. How well the radio works outside FRS isn't known
 - **The TD-V2 and the TD-M8S give the same answer on the cable.** The program looks at the memory to tell them apart, and leaves the other one alone. Check radio says which of the two it is.
   A real BF-888 looks like a TD-V2
-- Reading and writing work as on the TD-M8S, where they are confirmed on a real one. The TD-V2 was tried with a simulated radio and against its maker's program, **not on a real one yet**
+- Tried with a simulated radio and against its maker's program. Reading, writing and the full backup were confirmed on a real TD-V2 the same day
 
 ## CPS 2.92
 
