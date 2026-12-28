@@ -1,11 +1,11 @@
 KITSUNE-CPS-UPDATE 1
-version 2.86
-bundle KITSUNE-CPS-2.86.bundle 1552683 3411bfccd24569883c4f1253c682919b0da5c1f9326d96e818c155df11804db4
+version 2.87
+bundle KITSUNE-CPS-2.87.bundle 1556178 f6611f32d2c21ace2b5a973a0c386f61264dbfc357c1e1a5b3fc9a9541d418f9
 fw rt4d KITSUNE v2.28
 fw rt752 MIKA v2.7
 fw rt890 MIKA v3.15
 fw uv60d KITSUNE v2.22
-note KG-UV9PX+ and KG-UV980P: a list as a scan group. These radios have no zones, and a scan group is all channels from one number to another. When you add a list such as SHTF 200, choose one of the 10 groups and its name. The program puts the list into one block, and the radio can scan it alone
-note The other scan groups keep their channels. A channel that another group has too is copied, or moved if you prefer that. If channels have to make room, they get new numbers and their groups follow. The window says all of it before anything changes, and Undo takes it back
-note A list you add again goes into its group again, without anything twice. With None, the channels go into free slots as before
-note Tried with simulated radios, written and read back. Not on a real one yet
+note A list that doesn't fit can make room. When a radio has too few free slots, such as the UV60D with its 200 channels, Add channels has the line Make room: keep all your channels and add only what fits, or replace as many of them as the list needs. Channels in no zone go first, from the last slot up, and never one that is in the list
+note It names the channels that would go and asks once more. Undo brings them back, and Write radio saves a backup of the radio first
+note Why a zone stayed small: on a full radio, a list could only add what fitted, so every zone got the same few channels. A zone itself can hold every channel of the UV60D. The dialog, the message after adding and the Zones page say so now
+note Tried in the program with full made-up radios, the UV60D and the QRZ-1

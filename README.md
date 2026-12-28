@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.86
+# KITSUNE CPS 2.87
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -44,14 +44,14 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.86
+## New in CPS 2.87
 
-- **KG-UV9PX+ and KG-UV980P: a list as a scan group.** These radios have no zones, and a scan group is all channels from one number to another. When you add a list such as
-  SHTF 200, choose one of the 10 groups and its name. The program puts the list into one block, and the radio can scan it alone
-- **The other scan groups keep their channels.** A channel that another group has too is copied, or moved if you prefer that. If channels have to make room, they get new numbers
-  and their groups follow. The window says all of it before anything changes, and Undo takes it back
-- A list you add again goes into its group again, without anything twice. With None, the channels go into free slots as before
-- Tried with simulated radios, written and read back. Not on a real one yet
+- **A list that doesn't fit can make room.** When a radio has too few free slots, such as the UV60D with its 200 channels, Add channels has the line **Make room**: keep all your
+  channels and add only what fits, or replace as many of them as the list needs. Channels in no zone go first, from the last slot up, and never one that is in the list
+- It names the channels that would go and asks once more. Undo brings them back, and Write radio saves a backup of the radio first
+- **Why a zone stayed small:** on a full radio, a list could only add what fitted, so every zone got the same few channels. A zone itself can hold every channel of the UV60D.
+  The dialog, the message after adding and the Zones page say so now
+- Tried in the program with full made-up radios, the UV60D and the QRZ-1
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -59,8 +59,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.86.dmg](downloads/KITSUNE-CPS-2.86.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.86-mac.zip](downloads/KITSUNE-CPS-2.86-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.87.dmg](downloads/KITSUNE-CPS-2.87.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.87-mac.zip](downloads/KITSUNE-CPS-2.87-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).
