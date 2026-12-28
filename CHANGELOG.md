@@ -3,6 +3,13 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.78
+
+- **KG-UV9PX+, side key PF1:** Scan, Stopwatch and Flashlight are gone from its choices. They came from a related radio, and on a real KG-UV9PX+ they don't work.
+  PF2 and PF3 held still have them. If PF1 is set to one of them now, it shows as "as on the radio": choose another one and write
+- **KG-UV9PX+:** reading and writing are confirmed on a real radio
+- Everything else is the same as in 2.77
+
 ## CPS 2.77
 
 - **UV-5RX3: reading and writing should work now.** On a real one, 2.72 got no further than the start: the light came on, and nothing was read. After each block the program waited for

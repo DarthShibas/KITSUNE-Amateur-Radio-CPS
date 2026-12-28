@@ -75,14 +75,13 @@ function settings(m){if(!hasSet())return none(m,'Settings');
   el('p',{className:'note',textContent:'Power, width, tones and mute belong to a channel. A side in VFO mode has them on the VFO page. The side keys are on the Buttons page.'}),
   el('p',{className:'note',textContent:`Write radio sends the settings together with the channels.${kind(img)?` The radio’s memory calls itself ${kind(img)}.`:''}`}))}
 /* ---------- buttons ---------- */
-const NEW=' (not tried on this model)',KEYS=[
- [0x88b,L(['Nothing','Call the number','Siren on the other radio','Alarm (SOS)','Transmit on the other side','Scan'+NEW,'Stopwatch'+NEW,'Flashlight'+NEW])],
+const KEYS=[	// PF1 takes no more than these: Scan, Stopwatch and Flashlight of the KG-UV9GX (5 to 7) do nothing on a KG-UV9PX+
+ [0x88b,L(['Nothing','Call the number','Siren on the other radio','Alarm (SOS)','Transmit on the other side'])],
  [0x88c,L(['Nothing','Scan','Stopwatch','Flashlight','Direction of the shift','Light of the keys'])],
  [0x88d,L(['Nothing','Call the number','Siren on the other radio','Alarm (SOS)','Transmit on the other side','Scan','Stopwatch','Flashlight'])]];
 function buttons(m){if(!hasSet())return none(m,'Buttons');
  page(m,el('h2',{textContent:'Buttons'}),keygrid([['Side key PF1',KEYS[0],'Transmit on the other side'],['Side key PF2','FM broadcast',KEYS[1]],['Side key PF3','Monitor',KEYS[2]]],([a,k])=>pickOf(img[a],k,v=>{img[a]=+v;done()}),'130px 1fr 1fr'),
-  el('p',{className:'note',textContent:'Each side key has one press that can be changed, and one that its maker’s firmware keeps. Power, Weather and Spectrum, as on MIKA and KITSUNE radios, aren’t among its functions.'}),
-  el('p',{className:'note',textContent:'Scan, Stopwatch and Flashlight on PF1 are known from the KG-UV9GX, a close relative. If the key does nothing or something odd, choose another one and write again.'}))}
+  el('p',{className:'note',textContent:'Each side key has one press that can be changed, and one that its maker’s firmware keeps. Power, Weather and Spectrum, as on MIKA and KITSUNE radios, aren’t among its functions.'}))}
 /* ---------- FM broadcast ---------- */
 const fmradio=m=>fmpage(m,{n:NFM,fa:i=>FM+2*i,na:()=>FM,nl:0,pad:255,once:true,get:i=>b16(FM+2*i),put:(i,f)=>p16(FM+2*i,f),ok:()=>true,first(){},
  how:'PF2 switches FM broadcast on and off. * looks for a station there. The radio has 20 places and keeps no names. It needs a frequency in each, so places you leave empty get the first station again; this list shows it once. How FM broadcast works on the radio is up to its maker’s firmware.'});

@@ -1,11 +1,10 @@
 KITSUNE-CPS-UPDATE 1
-version 2.77
-bundle KITSUNE-CPS-2.77.bundle 1333572 a7c30ad2c0aa791eaa7a9013a4caabecf9277a0991064aa0e4a1fbd0db791663
+version 2.78
+bundle KITSUNE-CPS-2.78.bundle 1333403 67e02d3de2aef2575e758be985571a1b88d649a778393bd8b63b81cb8d2e9ccc
 fw rt4d KITSUNE v2.26
 fw rt752 MIKA v2.7
 fw rt890 MIKA v3.13
 fw uv60d KITSUNE v2.22
-note UV-5RX3: reading and writing should work now. On a real one, 2.72 got no further than the start: the light came on, and nothing was read. After each block the program waited for a short OK from the radio, which CHIRP and its maker's program never wait for. A simulated radio that keeps its OK until the next request failed in the same way, and now works
-note UV-5RX3: the program calls the radio with the same timing as CHIRP, and every other try as its maker's program does
-note UV-5RX3: after a write the check gives the radio time to start again. If it still can't be read, the message says what the radio sent last. Nothing is written when reading fails
-note Tried with simulated radios, and compared with CHIRP's own code on the cable. Not yet confirmed on a real UV-5RX3
+note KG-UV9PX+, side key PF1: Scan, Stopwatch and Flashlight are gone from its choices. They came from a related radio, and on a real KG-UV9PX+ they don't work. PF2 and PF3 held still have them. If PF1 is set to one of them now, it shows as "as on the radio": choose another one and write
+note KG-UV9PX+: reading and writing are confirmed on a real radio
+note Everything else is the same as in 2.77

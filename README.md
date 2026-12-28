@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.77
+# KITSUNE CPS 2.78
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -21,10 +21,11 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - **Every setting and every button of the radio**, with the same names, groups and order for the four with our firmware
 - The **UV-13 Pro V2** and the **RT-900 BT** too, with their maker's firmware: channels and settings, and the side keys of the RT-900 BT, but not
   their FM stations
-- The **KG-UV9PX+** with its maker's firmware: channels and all settings, its 20 FM stations, side keys, scan groups, call list and VFO
+- The **KG-UV9PX+** with its maker's firmware: channels and all settings, its 20 FM stations, side keys, scan groups, call list and VFO.
+  Reading and writing are confirmed on a real one
 - The **KG-UV980P**, a mobile radio for 10 m, 6 m, 2 m and 70 cm, the same way: channels and all settings, 20 FM stations, keys, scan groups and VFO
 - The **UV-5RX3** for 2 m, 1.25 m and 70 cm, with its maker's firmware: channels, all settings, DTMF codes, band limits and VFO.
-  Reading failed on a real one up to 2.76; since 2.77 it should work, but that isn't confirmed yet
+  Reading failed on a real one up to 2.76; since 2.78 it should work, but that isn't confirmed yet
 - The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key.
   Reading is confirmed on a real one, writing not yet
 - The **QRZ-1** with its maker's firmware: its 200 channels, settings, 24 FM stations and VFO, and files from RT Systems.
@@ -42,13 +43,12 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.77
+## New in CPS 2.78
 
-- **UV-5RX3: reading and writing should work now.** On a real one, 2.72 got no further than the start: the light came on, and nothing was read. After each block the program waited for
-  a short OK from the radio, which CHIRP and its maker's program never wait for. A simulated radio that keeps its OK until the next request failed in the same way, and now works
-- **UV-5RX3:** the program calls the radio with the same timing as CHIRP, and every other try as its maker's program does
-- **UV-5RX3:** after a write the check gives the radio time to start again. If it still can't be read, the message says what the radio sent last. Nothing is written when reading fails
-- Tried with simulated radios, and compared with CHIRP's own code on the cable. Not yet confirmed on a real UV-5RX3
+- **KG-UV9PX+, side key PF1:** Scan, Stopwatch and Flashlight are gone from its choices. They came from a related radio, and on a real KG-UV9PX+ they don't work.
+  PF2 and PF3 held still have them. If PF1 is set to one of them now, it shows as "as on the radio": choose another one and write
+- **KG-UV9PX+:** reading and writing are confirmed on a real radio
+- Everything else is the same as in 2.77
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -56,8 +56,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.77.dmg](downloads/KITSUNE-CPS-2.77.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.77-mac.zip](downloads/KITSUNE-CPS-2.77-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.78.dmg](downloads/KITSUNE-CPS-2.78.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.78-mac.zip](downloads/KITSUNE-CPS-2.78-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).
