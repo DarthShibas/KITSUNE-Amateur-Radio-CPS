@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.90
+# KITSUNE CPS 2.91
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -40,7 +40,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - **Add channels:** ready-made lists from GMRS to satellites, SHTF 200 for a disaster (all of it or the top 20, also as a PDF to print), and repeaters and services near you from RepeaterBook and RadioReference
 - **CSV files** for channels, also from CHIRP, and for FM stations, to take a list from one radio to the others
 - **Backups… at the top:** every write saves what was on the radio first, and one click brings it back
-- **Full backup and firmware install**, with the steps for the radio you chose. Before it installs, it asks the radio which one it is, and
+- **Full backup and firmware install**, with the steps for the radio you chose, and the date of the last full backup. Before it installs, it asks the radio which one it is, and
   stops when it is another one. A firmware file from elsewhere is compared with every version we published
 - **Newer firmware for each radio** shows as soon as you choose the radio, with the version it has now, and installs with one button. The program has its own Update button
 - **Call Sign Lookup** for hams, from the free callbook HamDB.org
@@ -48,15 +48,14 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.90
+## New in CPS 2.91
 
-- **UV-5RX3: writing is done in another way.** A real one confirmed every block, but kept none of the changes: this radio stores what it is sent only if the whole memory comes in one go, and
-  nothing is read before it has started again. That is how CHIRP does it, and now this program too. Up to 2.89 it sent only what differed, and read it back at once
-- **UV-5RX3:** a write takes about a minute, and the radio starts again before and after it. That is normal. Leave the cable in until the program says that it is done
-- **UV-5RX3:** the block with calibration, start text and band limits is sent only when you change something in it, or on a second try, and then as a whole. Changing the start text or the band limits with
-  2.77 to 2.89 could have damaged it. The check now watches it too
-- **UV-5RX3:** if a difference is found, the message also says how the write went
-- Compared with CHIRP's own code: the same blocks in the same order. Tried with a simulated radio that loses changes as the real one did. Not yet confirmed on a real UV-5RX3
+- **The date and time of the last backup of the whole radio** are beside Backups… at the top, for the radio you chose, and on the Firmware page beside the button that makes one.
+  A click on the date opens that page
+- Backups you made before are found too: the date comes from the files in the backups folder. It is one date for each kind of radio, so two radios of the same kind share it. The copies
+  that Write radio makes by itself don't count
+- A backup is saved under its name only when it is complete, so a full disk can't leave half of one
+- Tried in the program with all twelve radios and made-up backups
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -64,8 +63,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.90.dmg](downloads/KITSUNE-CPS-2.90.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.90-mac.zip](downloads/KITSUNE-CPS-2.90-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.91.dmg](downloads/KITSUNE-CPS-2.91.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.91-mac.zip](downloads/KITSUNE-CPS-2.91-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).

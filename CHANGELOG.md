@@ -3,6 +3,15 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.91
+
+- **The date and time of the last backup of the whole radio** are beside Backups… at the top, for the radio you chose, and on the Firmware page beside the button that makes one.
+  A click on the date opens that page
+- Backups you made before are found too: the date comes from the files in the backups folder. It is one date for each kind of radio, so two radios of the same kind share it. The copies
+  that Write radio makes by itself don't count
+- A backup is saved under its name only when it is complete, so a full disk can't leave half of one
+- Tried in the program with all twelve radios and made-up backups
+
 ## CPS 2.90
 
 - **UV-5RX3: writing is done in another way.** A real one confirmed every block, but kept none of the changes: this radio stores what it is sent only if the whole memory comes in one go, and

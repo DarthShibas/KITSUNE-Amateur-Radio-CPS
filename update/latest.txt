@@ -1,12 +1,11 @@
 KITSUNE-CPS-UPDATE 1
-version 2.90
-bundle KITSUNE-CPS-2.90.bundle 1569682 f12421afba935d82e0aafd1c55844289c56a3e8063fd0db4ed0ec04e567d523f
+version 2.91
+bundle KITSUNE-CPS-2.91.bundle 1571514 2c105467e9a0a46c23ef25eb04faf757e5d2640ef1bef83a899dab7363f6fbca
 fw rt4d KITSUNE v2.28
 fw rt752 MIKA v2.7
 fw rt890 MIKA v3.15
 fw uv60d KITSUNE v2.22
-note UV-5RX3: writing is done in another way. A real one confirmed every block, but kept none of the changes: this radio stores what it is sent only if the whole memory comes in one go, and nothing is read before it has started again. That is how CHIRP does it, and now this program too. Up to 2.89 it sent only what differed, and read it back at once
-note UV-5RX3: a write takes about a minute, and the radio starts again before and after it. That is normal. Leave the cable in until the program says that it is done
-note UV-5RX3: the block with calibration, start text and band limits is sent only when you change something in it, or on a second try, and then as a whole. Changing the start text or the band limits with 2.77 to 2.89 could have damaged it. The check now watches it too
-note UV-5RX3: if a difference is found, the message also says how the write went
-note Compared with CHIRP's own code: the same blocks in the same order. Tried with a simulated radio that loses changes as the real one did. Not yet confirmed on a real UV-5RX3
+note The date and time of the last backup of the whole radio are beside Backups… at the top, for the radio you chose, and on the Firmware page beside the button that makes one. A click on the date opens that page
+note Backups you made before are found too: the date comes from the files in the backups folder. It is one date for each kind of radio, so two radios of the same kind share it. The copies that Write radio makes by itself don't count
+note A backup is saved under its name only when it is complete, so a full disk can't leave half of one
+note Tried in the program with all twelve radios and made-up backups

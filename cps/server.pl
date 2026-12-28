@@ -507,8 +507,9 @@ sub handle {
 		my $name = arg($q, 'name');
 		return fail($c, 'bad name') unless $name =~ /^[A-Za-z0-9 ._-]{1,80}$/ && $name !~ /^\./;
 		eval { make_path($store); 1 } or return fail($c, "Couldn't make the backup folder.");
-		open my $h, '>:raw', "$store/$name" or return fail($c, "Couldn't save the backup: $!");
-		print {$h} $body; close $h or return fail($c, "Couldn't save the backup: $!");
+		# under another name until it is complete: a disk that is full leaves no half backup behind
+		my $e = eval { open my $h, '>:raw', "$store/.part" or die "$!\n"; print {$h} $body or die "$!\n"; close $h or die "$!\n"; rename "$store/.part", "$store/$name" or die "$!\n"; 1 } ? '' : $@; chomp $e;
+		if ($e) { unlink "$store/.part"; return fail($c, "Couldn't save the backup: $e") }
 		return reply($c, '200 OK', 'text/plain', "$store/$name");
 	}
 	if ($path eq '/backups') {	# their names, the newest first

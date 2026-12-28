@@ -18,6 +18,7 @@ The program alone, no radio:
   shared_byte.py   settings that share a byte are all written: UV-13 Pro, UV-5RX3, RT-900 BT, TD-M8S, QRZ-1
   update.py        the Update button, with good and damaged updates
   adding.py        the page Add channels: every list into every radio, short lists of SHTF 200, weather by place, files, and stand-ins for RepeaterBook and RadioReference
+  whole.py         the date of the last backup of the whole radio
   callsign.py      Call Sign Lookup, with a stand-in for HamDB.org
   groups.py        KG-UV9PX+ and KG-UV980P: a list as a scan group, the other groups keep their channels; 400 made-up memories, and the simulated radios
   shtf.py          SHTF 200 against its sources, typed in a second time, its ranks and names
