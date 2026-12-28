@@ -24,7 +24,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - **RT-900 BT: puts Radtel's own firmware back on the radio**, from Radtel's file, and repairs it when an update broke off. Tried with Radtel's own update
   programs on a computer, not on a real radio yet
 - The **KG-UV9PX+** with its maker's firmware: channels and all settings, its 20 FM stations, side keys, scan groups, call list and VFO.
-  Reading and writing are confirmed on a real one
+  Reading, writing, the full backup and SHTF 200 as a scan group are confirmed on a real one
 - The **KG-UV980P**, a mobile radio for 10 m, 6 m, 2 m and 70 cm, the same way: channels and all settings, 20 FM stations, keys, scan groups and VFO.
   On both Wouxun radios, a list such as SHTF 200 can become a scan group of its own.
   Reading, writing and the backup are confirmed on a real one

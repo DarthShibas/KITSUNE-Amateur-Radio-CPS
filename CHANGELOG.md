@@ -32,7 +32,7 @@ Newest first. What the current version does as a whole is on the [front page](RE
 - **The other scan groups keep their channels.** A channel that another group has too is copied, or moved if you prefer that. If channels have to make room, they get new numbers
   and their groups follow. The window says all of it before anything changes, and Undo takes it back
 - A list you add again goes into its group again, without anything twice. With None, the channels go into free slots as before
-- Tried with simulated radios, written and read back. Not on a real one yet
+- Tried with simulated radios, written and read back. Confirmed on a real KG-UV9PX+ the same day
 
 ## CPS 2.85
 
