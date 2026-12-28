@@ -1,12 +1,12 @@
 KITSUNE-CPS-UPDATE 1
-version 2.88
-bundle KITSUNE-CPS-2.88.bundle 1566202 7b6e6b57f57d6c84e7f3a0e0ee973beb412f894fdf9aec9589907ec847ed77b0
+version 2.89
+bundle KITSUNE-CPS-2.89.bundle 1567723 74459b5bb3a9af59289069ff8949d802c4db379eecc8617cff7771078f7a62df
 fw rt4d KITSUNE v2.28
 fw rt752 MIKA v2.7
 fw rt890 MIKA v3.15
 fw uv60d KITSUNE v2.22
-note RT-900 BT: the Firmware page can put Radtel's own firmware on the radio, from Radtel's update file. Its name ends with .anc. Until now that took a Windows program from Radtel. It is for repairs, and for the way back once there is a MIKA for this radio
-note An update that broke off can be repaired. The radio then waits for the file with an empty screen, as often as needed. The program recognizes that and starts from there. One moment isn't covered: about a thousandth of a second near the end, and only if the battery fails right then. A pulled plug can't do it
-note The file is checked first, every part of it. A damaged file is refused, and so is one for another radio or for other hardware than V1.1B. Radtel's file isn't part of this program, because it belongs to Radtel: you choose your own copy
-note Tried with Radtel's own update programs, run on a computer: a whole update, the same version again, a cable with faults, the plug pulled out in the middle, and the power cut off at 76 different moments. In the end the right firmware was on the radio every time. It was not tried on a real radio yet
-note RT-900 BT: reading and writing channels and settings are confirmed on a real radio
+note A list that doesn't fit can make room. When a radio has too few free slots, such as the UV60D with its 200 channels, Add channels has the line Make room: keep all your channels and add only what fits, or replace as many of them as the list needs. Channels in no zone go first, from the last slot up, and never one that is in the list
+note It names the channels that would go and asks once more. Undo brings them back, and Write radio saves a backup of the radio first
+note Why a zone stayed small: on a full radio, a list could only add what fitted, so every zone got the same few channels. A zone itself can hold every channel of the UV60D. The dialog, the message after adding and the Zones page say so now
+note 2.87 was on GitHub for a few seconds with a mistake that kept the program from starting, and was taken back. This is the corrected one
+note Tried in the program with full made-up radios, the UV60D and the QRZ-1

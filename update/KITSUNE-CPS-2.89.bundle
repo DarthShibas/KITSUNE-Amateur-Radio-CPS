@@ -1,4 +1,4 @@
-8874b47ba5624fcaa251d556ce25efb51262c5dc7c95783372eccb175e6d7ea5 135067 index.html
+adb530203b1e2b251983833eaa3b34fe3b3055039338cdd97434f3255f02a2be 137902 index.html
 27141f1753eede73bca66096198d9037d2963ea951852931f04ef478bb3b610a 35244 server.pl
 a400719a70c4aea2fcea132f9a648c2683a33aa72971ddf2daee52ab5e6a33f3 7005 rules.txt
 1973d0ee1022461ea12182c0ca6ab6d84bcda4e7c4e99d7f19ddcb215072b8d5 7834 bands.txt
@@ -14,18 +14,18 @@ ad66c9d352ffc395923ba20aeb43b6f501fd6267d69e310bacb07b8cf422535f 60842 firmware/
 b27985cda3803ed6ca289229024d6ed843aff4408220980fb2a91b6f447555fe 122880 firmware/MIKA_v2.7_RT-752.bin
 ee884319841dd7a9ce578d608d5c68f5340ed5af6a823e34812e5aad4193a676 60416 firmware/MIKA_v3.15_RT-890.bin
 b06d726a893dec870d28aab63ec2c381ffe7b35dfab22fc70700f057009245a8 10253 firmware/published.txt
-39e4cada08c79124de48d941886aa87c0ef2408b038be5b77cef9036f0c911cc 3904 radios/README.txt
+59fdf19f4da58d2bbbea13af9512b8cc26a2a75f72c465f298cefb8ff6a7df32 4351 radios/README.txt
 dd4b3d6c35538973a07e6494df5390df030d20fb6a25765974b03f5933f55bb7 2968 radios/THEMES.txt
 1785587d600006bc9e3793d00a1329c2ea73f320e68e420b37ec2ff7d0200442 37329 radios/ft5d.js
 212f3ac6f33d6e493809e6949dd96e0147a6453193ba65e28334919234122b37 24974 radios/qrz1.js
 3fc0c61dff858b6bfa19bde9106f632e3b6a718c6cd06ca32d021b6a67ed0a6d 45547 radios/rt4d.js
 c4157afed9c5de43b3425652be9721ac9532bb13f0170dd8e8d2444bc587af34 36126 radios/rt752.js
 23c8d1cf0dd6bda3d3dd46f41e981f2030f9278e22e3c1a1615172654ef071e4 30065 radios/rt890.js
-6513415c8f0e65dd968dc6065498e25c7ed5fb46e9edb56fec8cc6d6607a0ddf 15898 radios/rt900bt.js
+bfbf7be77968e68155e7fba36f17e50e4105bcc709b6ff529b6636f960fcb268 27578 radios/rt900bt.js
 d1a4f2b45195ca0890bd859ab13c917ad601d0bc03f62f2c00885f1004f3e85f 17629 radios/tdm8s.js
 a5491b4c86d8fda4d50f9b690e94589f21f3ed1438cb30139fd8e63cfed93641 14014 radios/uv13pro.js
 a8b80fcdc4a0c7d9b29e752c2da99e072e6347848cdca66339a8bcbc43a16729 24518 radios/uv5rx3.js
-fdbb00ea87b93de12e9da602ca7580fe1ab5cad7e4e93d5b89e560c4b9517ee1 30908 radios/uv60d.js
+f9dfad9b5a87955567c6f3fcefeb83b0db2fc8fc061a87423ecc445b2b816889 30986 radios/uv60d.js
 1431f641919b09f37f5f5721036bfac0c8dbf06fa61b0cdb65478d7c0294ba2d 27438 radios/uv980p.js
 9cee3c6a568aed833392d4e424ad47e16b5f370f42abfd972954cf1774291a9d 26605 radios/uv9px.js
 c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4 11357 LICENSE MIKA.txt
@@ -92,7 +92,7 @@ p.yes{color:var(--ok);font-weight:600}.two{display:grid;grid-template-columns:re
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1d2422"/><g transform="translate(12 11) scale(.76)"><path fill="#fff" d="M50 26.5L57.1 26.9L63 28.4L63.5 28.6L67.8 22.5L71.9 17.5L76.4 13.1L80.9 9.6L83.9 9.4L85.7 11.4L87.4 22.6L88.5 33.5L89 41L93.3 49.8L95.4 55.1L96.5 59.7L96.8 62.5L96.7 65.6L96.2 68.6L95.2 71.5L93.9 74.2L92.3 76.9L90.4 79.4L88.1 81.7L85.6 83.9L81.4 86.9L76.8 89.5L70.7 92.1L63.9 94L57 95.1L50 95.5L43 95.1L36.1 94L29.3 92.1L24.8 90.3L20.1 87.8L15.7 85L13.1 82.9L10.7 80.6L8.6 78.1L6.8 75.6L5.4 72.9L4.3 70L3.5 67.1L3.2 64.1L3.5 59.7L4.6 55.1L7.1 48.9L11 41L11.8 29.8L13.5 15.7L14.3 11.4L16.4 9.3L19.1 9.6L23.6 13.1L28.1 17.5L32.9 23.3L36.5 28.6L42.3 27L50 26.5z"/><path fill="#1d2422" d="M70 28.6L75.7 21.1L80.6 16L82.1 30.7L82.4 36.5L77.8 32.6L72.4 29.6L70 28.6zM30 28.6L24.3 21.1L19.4 16L17.9 30.7L17.6 36.5L22.2 32.6L27.6 29.6L30 28.6zM50 67.5L55 68L57.5 69.6L57.6 72.1L55.8 74.7L52.6 76.7L49.2 77.1L45.7 75.8L43.2 73.6L42.2 71.2L43.1 68.9L46.6 67.7L50 67.5z"/><path fill="none" stroke="#1d2422" stroke-width="2.4" stroke-linecap="round" d="M95.6 54.5L91.4 59.1L88 62.1L84.5 64.5L80.9 66.1L77.3 66.9L73.6 66.9L70.4 65.8L67.2 63.6M4.4 54.5L8.6 59.1L12 62.1L15.5 64.5L19.1 66.1L22.7 66.9L26.4 66.9L29.6 65.8L32.8 63.6M50 79.5L51.7 82.1L54.1 83.4L56.7 83.5L59.3 82.6L61 81M50 79.5L48.3 82.1L45.9 83.4L43.3 83.5L40.7 82.6L39 81M50 76v3.5"/><circle cx="68" cy="52.5" r="4.1" fill="#1d2422"/><circle cx="32" cy="52.5" r="4.1" fill="#1d2422"/></g></svg>
-<h1>KITSUNE CPS</h1><span id="ver">Version 2.86</span><button id="bupd">Check for updates</button><select id="radio" aria-label="Radio"></select><span id="file"></span><a id="coffee" href="https://buymeacoffee.com/hYv08Ux8lV" target="_blank" rel="noopener noreferrer">☕ Buy me a Coffee</a>
+<h1>KITSUNE CPS</h1><span id="ver">Version 2.89</span><button id="bupd">Check for updates</button><select id="radio" aria-label="Radio"></select><span id="file"></span><a id="coffee" href="https://buymeacoffee.com/hYv08Ux8lV" target="_blank" rel="noopener noreferrer">☕ Buy me a Coffee</a>
 <div id="acts"><button id="bopen">Open…</button><button id="bback">Backups…</button><button id="bsave">Save</button><button id="bread">Read radio</button><button id="bwrite" class="go">Write radio</button><button id="bcall">Call Sign Lookup</button></div></header>
 <nav role="tablist" id="tabs"></nav><div id="fwbar" role="status" hidden></div><main id="main"></main>
 <dialog id="dlg"><h2 id="dt"></h2><div id="dmsg"></div><div id="dx"></div><progress id="dp" max="1" value="0" hidden></progress><div class="row" id="db"></div></dialog>
@@ -325,11 +325,16 @@ function groupPicker(G,name,E){const cut='Names are cut to 8 characters.';if(!G.
 async function place(list,name,said){const ok=[],why={};for(const c of list){const w=takes(c);if(typeof w==='string')why[w]=(why[w]||0)+1;else ok.push({...w,slot:c.slot,rank:c.rank})}
  // A channel that is there already keeps its slot. If it may transmit and the list has a transmit frequency too, that stays allowed
  const same=ok.filter(c=>c.slot!=null),fresh=ok.filter(c=>c.slot==null),names=R.nameLen?same.map(c=>[getCh(c.slot).name.trim(),c.name.trim()]).filter(([a,b])=>a!==b):[],mute=same.filter(c=>!c.tx&&!rxOnly(getCh(c.slot))).length;
- let ro=0;for(const c of ok){const may=c.slot!=null&&c.tx&&!rxOnly(getCh(c.slot));if(hamRule(c)){if(may)c.perm=0;else if(c.slot==null)ro++}}const room=R.nch-all(R.nch,hasCh).length,over=new Set(fresh.some(c=>c.rank)?[...fresh].sort((a,b)=>a.rank-b.rank).slice(room):[]);
- let left=room;const p=R.picker(name,ok.filter(c=>c.slot!=null||!over.has(c)&&left-->0).map(c=>c.slot??null));
- const a=await ask('Add channels',`${said}${Object.entries(why).map(([w,n])=>`\n${n} left out: ${w}.`).join('')}${ro?`\n${ro} transmit outside the US ham bands and GMRS: they are added as receive only.`:''}${fresh.length>room?room?`\nThe ${R.short} holds ${R.nch.toLocaleString()} channels in all, and ${(R.nch-room).toLocaleString()} are used. Only ${room} free slots are left, so the ${over.size?`${room} most important`:`first ${room}`}${same.length?' new ones':''} are taken.`:same.length?`\nThere is no free slot, so ${fresh.length} new ones are left out.`:'\nThere is no free slot.':''}${same.length?`\n${same.length} are in the radio already. They keep their ${p.keeps||'slot, zone, scan and power'}, and get the rest from the list${names.length?': '+names.slice(0,8).map(([a,b])=>`${a||'(no name)'} becomes ${b}`).join(', ')+(names.length>8?', …':''):''}.${mute&&!R.fixed?` ${mute} of them can transmit now and become receive only.`:''}`:''}${fresh.length&&room&&!p.keeps?`\n${same.length?'The others':'They'} go into free slots.`:''}${p.keeps?'\n':' '}${p.say}`,[['Cancel',0],['Add',1,'go']],p.el);if(!a||!ok.length)return;
+ let ro=0;for(const c of ok){const may=c.slot!=null&&c.tx&&!rxOnly(getCh(c.slot));if(hamRule(c)){if(may)c.perm=0;else if(c.slot==null)ro++}}const room=R.nch-all(R.nch,hasCh).length,beyond=n=>new Set(fresh.some(c=>c.rank)?[...fresh].sort((a,b)=>a.rank-b.rank).slice(n):fresh.slice(n));let over=beyond(room),left=room;
+ const p=R.picker(name,ok.filter(c=>c.slot!=null||!over.has(c)&&left-->0).map(c=>c.slot??null));
+ // Not enough free slots: what isn't in the list can go, first what is in no zone, from the last slot up. Not with scan groups: they are planned for the slots that are free now
+ const kept=new Set(same.map(c=>c.slot)),zoned=new Set(R.sets().flatMap(z=>z.m)),drop=fresh.length>room&&!p.keeps?all(R.nch,hasCh).filter(i=>!kept.has(i)).sort((a,b)=>zoned.has(a)-zoned.has(b)||b-a).slice(0,fresh.length-room):[],N=R.nch.toLocaleString(),
+  make=drop.length?sl('',[['',room?`Keep all my channels, add only ${room}`:'Keep all my channels, add no new ones'],['1',`Replace ${drop.length} of my channels, add ${Math.min(fresh.length,room+drop.length)}`]],()=>{}):null;
+ const a=await ask('Add channels',`${said}${Object.entries(why).map(([w,n])=>`\n${n} left out: ${w}.`).join('')}${ro?`\n${ro} transmit outside the US ham bands and GMRS: they are added as receive only.`:''}${fresh.length>room?room?`\nThe ${R.short} holds ${N} channels in all, and ${(R.nch-room).toLocaleString()} are used. Only ${room} free slots are left, so the ${fresh.some(c=>c.rank)?`${room} most important`:`first ${room}`}${same.length?' new ones':''} are taken${make?', unless you make room':''}.`:`\nThe ${R.short} holds ${N} channels in all, and every slot is used, so ${fresh.length} new ones are left out${make?', unless you make room':''}.`:''}${same.length?`\n${same.length} are in the radio already. They keep their ${p.keeps||'slot, zone, scan and power'}, and get the rest from the list${names.length?': '+names.slice(0,8).map(([a,b])=>`${a||'(no name)'} becomes ${b}`).join(', ')+(names.length>8?', …':''):''}.${mute&&!R.fixed?` ${mute} of them can transmit now and become receive only.`:''}`:''}${fresh.length&&room&&!p.keeps?`\n${same.length?'The others':'They'} go into free slots.`:''}${p.keeps?'\n':' '}${p.say}`,[['Cancel',0],['Add',1,'go']],make?el('div',{},p.el||'',el('fieldset',{},...field('Make room',make))):p.el);if(!a||!ok.length)return;
+ if(make?.value){const L=[...drop].sort((a,b)=>a-b),n=L.filter(i=>zoned.has(i)).length;if(!await ask('Replace channels',`${L.length} of your channels are deleted to make room: ${L.slice(0,12).map(i=>getCh(i).name.trim()||'slot '+(i+1)).join(', ')}${L.length>12?', …':''}.${n?`\n${n} of them ${n>1?'are':'is'} in a zone.`:''}\nUndo brings them back. The radio itself changes only with Write radio, which saves a backup first.`,[['Cancel',0],[`Replace ${L.length}`,1,'del']]))return;
+  for(const i of L)R.delCh(i);over=beyond(room+L.length)}
  const put=[];let n=0;for(const x of ok){const{slot,rank,...c}=x,i=over.has(x)?-1:slot??free(R.nch,hasCh);if(i<0)continue;if(slot==null){n++;setCh(i,{...newCh(),...c})}else{const was=getCh(i),{high,mid}=gmrs(c.rx)?c:was;setCh(i,{...was,name:c.name,rx:c.rx,tx:c.tx,mode:c.mode,narrow:c.mode==='AM'?was.narrow:c.narrow,txt:c.txt,rxt:c.rxt,perm:c.perm,high,mid})}	// GMRS has its own power, and some radios a width of their own for AM
-  put.push(i)}const more=p.done(put,new Set(same.map(c=>c.slot)));touch();sel=-1;draw();say((same.length?`${n} channels added, ${same.length} brought in line with the list.`:`${put.length} channels added.`)+(typeof more==='string'&&more?' '+more:''));return put.length}
+  put.push(i)}const more=p.done(put,new Set(same.map(c=>c.slot)));touch();sel=-1;draw();say((same.length?`${n} channels added, ${same.length} brought in line with the list.`:`${put.length} channels added.`)+(over.size?` ${over.size} didn’t fit: the ${R.short} holds ${N}.`:'')+(typeof more==='string'&&more?' '+more:''));return put.length}
 /* ---------- CSV ---------- */
 const COLS=['Slot','Name','Receive','Transmit','Mode','Width','TX tone','RX tone','Power','Allow','Scan','Color code','Timeslot','Contact','RX group'];
 const q=s=>/[",\n]/.test(s=String(s))?'"'+s.replace(/"/g,'""')+'"':s;
@@ -404,7 +409,12 @@ async function firmware(m){const f=R.fw,n=R.fwNew,ok=f&&knows(R);m.replaceChildr
  el('h2',{textContent:'2. Look for newer firmware'}),el('p',{id:'fwis',textContent:n?`${n.name} is out for the ${R.short}. This program has ${f.name} now.`:`This program has ${f.name} for the ${R.short}. Newer firmware comes by itself, without a new version of the program.`}),btn(n?`Get ${n.name}`:'Check for newer firmware',()=>fwUpdate(),n?'go':''),
  el('h2',{textContent:'3. Check the radio'}),el('p',{textContent:`Makes sure that the radio on the cable is ${an(R.short)} ${R.short}, before anything is installed. It only asks the radio, and writes nothing. ${R.how}`}),el('p',{id:'fwsaw',className:ok?'yes':'note',textContent:ok?`✓ ${sawText(R)}`:'Not checked yet. Install asks for it too.'}),btn(ok?'Check again':'Check radio',()=>checkRadio()),
  el('h2',{textContent:`4. Install ${f.name}`}),...((f.news||[]).length&&fwState(R)==='ok'?[el('p',{textContent:`New in ${f.name}:`}),el('ul',{},...f.news.map(t=>el('li',{textContent:t})))]:[]),...f.about.map(t=>el('p',{textContent:t})),el('ol',{},...(f.steps||['Switch the radio off and plug in the cable. Charge the battery first.',f.enter,'Choose Install, then don’t touch the cable until it says it is finished.']).map(t=>el('li',{textContent:t}))),el('div',{className:'lnk'},btn(`Install ${f.name}`,()=>flash(true),'go'),btn('Install another .bin…',()=>flash(false))),
- el('p',{className:'note',textContent:'Another .bin is compared with every MIKA and KITSUNE version that was published, and you see whether it is one of them, unchanged.'}),el('h2',{textContent:'Going back'}),el('p',{textContent:f.back})]:[...(R.who?[el('h2',{textContent:'2. Check the radio'}),el('p',{textContent:`Asks the radio on the cable whether it is ${an(R.short)} ${R.short}. Nothing is written. ${R.how}`}),btn('Check radio',()=>checkRadio())]:[]),el('h2',{textContent:'Firmware'}),el('p',{textContent:R.noFw})]))))}
+ el('p',{className:'note',textContent:'Another .bin is compared with every MIKA and KITSUNE version that was published, and you see whether it is one of them, unchanged.'}),el('h2',{textContent:'Going back'}),el('p',{textContent:f.back})]:[...(R.who?[el('h2',{textContent:'2. Check the radio'}),el('p',{textContent:`Asks the radio on the cable whether it is ${an(R.short)} ${R.short}. Nothing is written. ${R.how}`}),btn('Check radio',()=>checkRadio())]:[]),...(R.mk?[el('h2',{textContent:`3. Put ${R.mk.by}’s firmware on it`}),...R.mk.about.map(t=>el('p',{textContent:t})),el('ol',{},...R.mk.steps.map(t=>el('li',{textContent:t}))),btn(`Choose ${R.mk.by}’s file…`,makerFw),el('h2',{textContent:'If that broke off'}),el('p',{textContent:R.mk.back})]:[]),el('h2',{textContent:R.mk?'MIKA and KITSUNE':'Firmware'}),el('p',{textContent:R.noFw})]))))}
+// The maker's own firmware, from a file its owner has: mk in the radio's file reads that file and installs it
+async function makerFw(){const M=R.mk,f=await choose('');if(!f)return;let d;busy('Checking the file',false);step('Looking at every part of it…',.4);await nap(30);try{d=M.read(new Uint8Array(await f.arrayBuffer()))}catch(e){return ask('Can’t install this file',e instanceof Err?e.message:'The file can’t be read: '+e.message,[['OK',1,'go']])}
+ if(!await ask(d.name,d.say+'\n\nNext the program checks the radio.',[['Cancel',0],['Go on',1,'go']]))return;const c=knows(R)?saw.port:await checkRadio(true);if(!c)return;
+ const p=await port('Install '+d.name,c===OUT?M.dark:M.how);if(!p)return;if(c!==OUT&&p!==c){saw=null;draw();return ask('Another cable','The radio that was checked is on the other cable. Check the one on this cable first. Nothing was installed.',[['OK',1,'go']])}
+ await run('Install '+d.name,async()=>{const t=await M.write(d,p);await api('/close');saw=null;if(tab==='Firmware')draw();await ask('Finished',t,[['Done',1,'go']])},true)}
 /* Which radio is on the cable? Each radio's who(port) asks in its own way, while the radio runs normally, and answers
    {fw: name or ''} for its own radio, 'update' for one that waits in an update mode, the id of a radio that answers like this, or null. In the update mode the radios are too much alike. */
 let saw=null;const knows=r=>!!saw&&saw.id===r.id&&Date.now()-saw.at<15*60000;
@@ -7477,6 +7487,10 @@ page's menu lists what they register. The file calls addRadio({...}) once, with:
                          instead of the three standard ones. news is what is new in this version: ../release_firmware.py writes it.
                          shows says where the radio itself shows its version. about says what the firmware is, without a history: that is in its CHANGELOG.md
 
+  mk {by, read, write, about, steps, how, dark, back}   puts the maker's own firmware on the radio, from a file its owner has. That file never becomes
+                         part of the program. read(bytes) checks it and gives {name, say, ...} or throws an Err; write(that, port) does the rest, with
+                         the cable too, and gives the last sentence. how is for a radio that works, dark for one that doesn't start. rt900bt.js
+
 A radio with a memory card instead of a cable has card {pick, none, saved}: hello() then gets the file's path on the card, or pick when it is
 chosen by hand, readAll() and write() go through /card and /cardput (which files: cards() in ../server.pl), and who isn't needed. ft5d.js is
 the example. fixed(c) is for a radio that has no receive only: what to say in its place. low is the lowest frequency if it is under 10 MHz, backExt
@@ -8433,7 +8447,7 @@ addRadio({id:'rt890',name:'Radtel RT-890',short:'RT-890',nch:NCH,nameLen:10,ext:
 // Copyright (c) 2026 The KITSUNE Project
 // Radtel RT-900 BT, the model with Bluetooth, with the firmware of its maker, V1.20P: 999 channels of 32 bytes, then the two VFOs, the
 // settings and DTMF codes. The file is the radio's memory as CHIRP's .img files have it, with the calibration, which is never written.
-// Layout and cable commands as published for this radio. There is no MIKA firmware for it so far.
+// Layout and cable commands as published for this radio. There is no MIKA firmware for it so far, but its maker's can be put back on it: below.
 (()=>{
 'use strict';
 const NCH=999,BL=64,SIZE=0xf280,SET=0x9000,DTM=0xa000,DEND=0xa140,CEND=0x7d00,o=i=>32*i;
@@ -8515,6 +8529,55 @@ const KNOWN=[...SETS.flatMap(([,R])=>R).filter(r=>r[1]!==null).map(at),...BTNS.f
 function plan(old){const want=old.slice();want.set(img.subarray(0,o(NCH)));if(hasSet()){for(const[a,l,n]of KNOWN){const k=(1<<n)-1<<l;want[a]=want[a]&~k|img[a]&k}if(!blank(DTM,DEND-DTM))want.set(img.subarray(DTM,DEND),DTM)}
  const same=(a,b,x,y)=>{for(let i=x;i<y;i++)if(a[i]!==b[i])return false;return true},eq=b=>same(want,b,0,o(NCH))&&same(want,b,DTM,DEND)&&KNOWN.every(w=>gbit(w,want)===gbit(w,b));
  return eq(old)?[]:[{name:'Channels and settings',size:SIZE,write:(a,b)=>put(want,a,b),good:eq}]}
+/* ---------- the maker's firmware, from a file its owner has ---------- */
+// How the radio takes it: docs/hardware.md in MIKA-RT-900-BT. An update file has the whole firmware six times, for chips that are divided in different ways,
+// and small loaders. The radio's update mode fetches one of those, the loader fetches the rest and writes only what is different
+const CRCS=new Uint16Array(256).map((_,i)=>{let c=i<<8;for(let k=0;k<8;k++)c=c<<1^(c&0x8000?0x1021:0);return c}),crc=b=>{let c=0;for(let i=0;i<b.length;i++)c=(c<<8^CRCS[c>>8^b[i]])&0xffff;return c};
+const le=(d,o,n=4)=>{let v=0;for(let k=n-1;k>=0;k--)v=v*256+d[o+k];return v},txt=(d,o)=>{let s='';for(;d[o];o++)s+=String.fromCharCode(d[o]);return s},four=v=>[v&255,v>>8&255,v>>16&255,v>>>24];
+// Radtel scrambles two of three blocks of its file with four letters. The chip's own scrambling is a running key that starts again every n bytes, in the program with the address in it
+const LETTERS=[null,chars('KDHT'),chars('RBGI')],unmask=f=>{const r=f.slice(),N=Math.ceil(f.length/1024);for(let b=2;b<N-2;b++){const w=LETTERS[b%3];if(w)for(let i=b*1024;i<b*1024+1024;i++){const x=r[i],k=w[i&3];if(x&&x!==255&&x!==k&&x!==(k^255))r[i]=x^k}}return r};
+const clear=(d,key,n,addr)=>{const r=d.slice();for(let o=0;o<r.length;o+=n)for(let i=o,k=addr?(key^o>>2)&0xffff:key;i<o+n&&i<r.length;i++){r[i]^=k;k=(k<<1^(k&0x8000?0x1021:0))&0xffff}return r};
+function firmware(file){const no=t=>{throw new Err(t)},WRONG='This isn’t an update file for the RT-900 BT. The right one comes from Radtel’s page for this radio, and its name ends with .anc. If the download is packed, unpack it first.',BROKEN='This is an update file for this kind of radio, but it is damaged or not complete. Download it again.';
+ if(file.length<1000000||file.length>8000000)no(WRONG);const d=unmask(file),h=clear(d.slice(0,64),0xffff,64),P={};if(crc(h.subarray(2))!==le(h,0,2)||txt(h,16)!=='AC695X')no(WRONG);if(le(h,4)!==d.length)no(BROKEN);
+ for(let i=0;i<le(h,8,2);i++){const e=clear(d.slice(64+80*i,144+80*i),0xffff,80),n=txt(e,64),a=le(e,8),l=le(e,12);if(/^(flash\d*|ota)\.bin$/.test(n)){if(a+l>d.length||crc(d.subarray(a,a+l))!==le(e,4))no(BROKEN);P[n]=[a,l]}}
+ const list=(b,o,n)=>{const L={};for(let i=0;i<n&&o+32*i+32<=b.length;i++){const e=b.subarray(o+32*i,o+32*i+32);if(crc(e.subarray(2))!==le(e,0,2))break;L[txt(e,16)]=[le(e,4),le(e,8),le(e,2,2)]}return L};
+ const O=P['ota.bin'],F=P['flash.bin'];if(!O||!F)no(BROKEN);const l=list(d,O[0],32)['uart_user.bin'];if(!l||crc(d.subarray(O[0]+l[0],O[0]+l[0]+l[1]))!==l[2])no(BROKEN);
+ // The program in the first of the six, to see what it is. Another key means another radio
+ const top=list(clear(d.slice(F[0],F[0]+512),0xffff,32),32,8)['app_dir_head'];if(!top)no(BROKEN);const A=clear(d.slice(F[0]+top[0],F[0]+F[1]),0xc70f,32,true),a=list(A,32,8)['app.bin'];if(!a)no('This update file is for another radio: it is locked with another key than the RT-900 BT has.');
+ const app=A.subarray(a[0],a[0]+a[1]);if(crc(app)!==a[2])no(BROKEN);const t=new TextDecoder('latin1').decode(app),v=(/V\d\.\d\d[A-Z]?(?=\0)/.exec(t)||[])[0],hw=(/V\d\.\d[A-Z](?=\0)/.exec(t)||[])[0];
+ if(!t.includes('PROGRAMBT80U')||!v)no(WRONG);if(hw!=='V1.1B')no(`This firmware is ${v} for the hardware ${hw||'of another model'}. This program only knows radios with hardware V1.1B; menu 49 of yours shows which one it has.`);
+ return{d,name:`Radtel ${v}`,loader:[O[0]+l[0],l[1]],say:`This is Radtel’s firmware ${v} for the RT-900 BT with hardware ${hw}. The file is complete.${v==='V1.20P'?'':'\n\nThis program was made for V1.20P. With another version it may not be able to read and write your channels.'}`}}
+// The radio asks and this program answers: AA 55, the length, a command with its data, a checksum. 1 is a call and the speed, 2 a piece of the file, 4 how much
+// it will be, 5 still there, 3 the end with an error number. 6 wakes the update mode
+const pack=p=>{const n=p.length,b=new Uint8Array(n+6);b.set([0xaa,0x55,n&255,n>>8]);b.set(p,4);const c=crc(b.subarray(0,n+4));b[n+4]=c&255;b[n+5]=c>>8;return b};
+let rest=[];
+async function get(ms,out){for(const end=Date.now()+ms;;){let need=7;while(rest.length){const i=rest.indexOf(0xaa);if(i){rest=i<0?[]:rest.slice(i);continue}if(rest.length>1&&rest[1]!==0x55){rest=rest.slice(1);continue}if(rest.length<4){need=7-rest.length;break}
+   const n=rest[2]|rest[3]<<8;if(!n||n>32){rest=rest.slice(1);continue}if(rest.length<n+6){need=n+6-rest.length;break}const p=rest.slice(4,n+4),good=crc(rest.slice(0,n+4))===(rest[n+4]|rest[n+5]<<8);rest=rest.slice(good?n+6:1);if(good)return p}
+  const left=end-Date.now();if(left<=0&&!out)return null;rest.push(...await xf(out||[],need,Math.max(1,left)));out=null}}
+// 57600 as for the channels. Each time the loader has to start again, it gets a slower speed; it always calls at 9600
+const FASTER=[57600,57600,38400,19200,9600,9600],PASSES=[131,135,136,141];
+const AGAIN='The radio can be repaired, as often as needed. Pull the plug out, and switch the radio off and on without holding a key. If it starts, it still has a firmware that works, and you can begin again. If the screen stays empty, its update loader is waiting for the file: choose Radtel’s file again, and “The radio doesn’t start…” when the program wants to check the radio.';
+async function install(f,p){const at=b=>{rest=[];return api(`/open?baud=${b}&port=`+encodeURIComponent(p))},piece=m=>{const a=le(m,1),n=Math.min(le(m,5),4096),r=new Uint8Array(n+9);r.set(m.slice(0,9));r.set(f.d.subarray(a,a+n),9);return pack(r)},KB=n=>Math.round(n/1024).toLocaleString();
+ step('Looking for the radio in its update mode…',0);await at(9600);
+ // The loader of an update that broke off calls by itself, about once a second. The update mode waits until it hears something
+ let m=await get(3000),loader=!!m;for(let t=0;t<30&&!m;t++){if(stop)throw new Err('');m=await get(700,pack([6]))}
+ if(!m)throw new Err('No radio in its update mode. Nothing was changed.\n\nPull the plug out of the radio and switch it off. Hold both keys under PTT, the orange one and the one below it, and switch it on. When the screen shows UPDATE…, push the plug in, all the way, and choose Radtel’s file again.');
+ if(!loader){let asked=false,out=pack([1,...four(9600)]),lost=0;	// it stays at 9600: Radtel’s own updater takes 10000 here, but the loader calls at 9600 all the same
+  for(;;){if(stop)throw new Err('');m=await get(asked?9000:2500,out);out=null;
+   if(!m){if(++lost>(asked?2:8))throw new Err('The radio stopped asking for its update loader. Its firmware was not changed: switch it off and on, and it works as before.');if(!asked)out=pack([1,...four(9600)]);continue}
+   if(m[0]===2){asked=true;lost=0;const k=(le(m,1)-f.loader[0])/f.loader[1];step('Sending the update loader. The radio still has its old firmware…',.03+.25*Math.min(1,Math.max(0,k)));out=piece(m)}
+   else if(m[0]===3)throw new Err(m[1]===1?'The radio refused this file: it is locked with another key than this radio has. Nothing was changed. Switch the radio off and on.':`The radio refused this file (number ${m[1]}). Nothing was changed. Switch it off and on, and it works as before.`);
+   else if(m[0]===1){if(asked)break;for(const z=Date.now()+4500;m&&m[0]===1&&Date.now()<z;)m=await get(z-Date.now());if(m&&m[0]===2){asked=true;out=piece(m)}else break}}}	// not yet asked: it was the loader after all, so let it start again
+ $('#db').replaceChildren();	// no way to stop from here on
+ try{for(const s of FASTER){for(let t=0;!m||m[0]!==1;t++){if(t>9)throw new Err('The radio stopped answering.');step('Waiting for the radio’s update loader…',.3);m=await get(3000)}
+   await xf(pack([1,...four(s)]),0,1);if(s!==9600){await nap(40);await at(s)}
+   let total=0,sent=0,out=null,r=null,heard=false;while(r===null&&(m=await get(heard?12000:2500,out))){heard=true;out=null;
+    if(m[0]===1)out=pack([1,...four(s)]);else if(m[0]===2){out=piece(m);sent+=le(m,5);if(total)step(`Writing, ${KB(Math.min(sent,total))} of ${KB(total)} KB. Don’t touch the radio or the cable…`,.3+.69*Math.min(1,sent/total))}
+    else if(m[0]===4){total=le(m,1);sent=0;out=pack([4])}else if(m[0]===3){await xf(pack([3]),0,1);r=m[1]}else out=pack([m[0]])}
+   if(r===0){step('Finished',1);return total?`${f.name} is on the radio. It starts with it by itself; if it doesn’t, switch it off and on. Menu 49 shows the version.`:`The radio had exactly this firmware already, so nothing had to be written. Everything else worked, from the Mac to the radio’s update loader and back.\n\nIt starts again by itself; if it doesn’t, switch it off and on.`}
+   if(r===1)throw new Err('The radio refused this file: it is locked with another key than this radio has.');if(r!==null&&!PASSES.includes(r))throw new Err(`The radio’s update loader refused this file (number ${r}).`);
+   m=null;await at(9600)}
+  throw new Err('The radio’s update loader started again and again.')}catch(e){throw new Err((e instanceof Err?e.message:'Something unexpected happened: '+e.message)+'\n\n'+AGAIN)}}
 addRadio({id:'rt900bt',name:'Radtel RT-900 BT',short:'RT-900 BT',nch:NCH,nameLen:12,ext:'.img',accept:'.img,.bin',setWord:'',modes:[['FM','FM'],['AM','AM']],tabs:{Settings:settings,Buttons:buttons},
  startText:'For the model with Bluetooth and its maker’s firmware V1.20P. Opens the .img files CHIRP saves for it. Files saved here open in CHIRP too.',
  startNote:'Switch the radio on normally and plug in the cable. No keys to hold.',fileHint:'An RT-900 BT .img file starts at 62,080 bytes. The .dat files of Radtel’s own program can’t be opened.',
@@ -8530,8 +8593,16 @@ addRadio({id:'rt900bt',name:'Radtel RT-900 BT',short:'RT-900 BT',nch:NCH,nameLen
  picker:()=>({el:null,say:'Names are cut to 12 characters.',done(){}}),
  problems:()=>[],askWrite:async()=>'all',who,hello,bye,readAll,plan,
  memory:{size:SIZE,unit:BL,read:i=>rd(i*BL),why:'Do this once, before you change anything. It holds the calibration, which is unique to your radio.',say:'This reads channels, settings, DTMF codes and the calibration. The firmware isn’t in it.'},
- noFw:'There is no MIKA firmware for this radio so far, and nothing here installs one. It keeps the firmware it came with. Its processor is a different kind from the one in the RT-900 without Bluetooth: never install firmware for that model.',
- help:[['Changing channels on an RT-900 BT','Switch the radio on normally, then Read radio, edit, Write radio. The whole memory is sent each time, so don’t touch the cable until it is finished.','This is for the model with Bluetooth and firmware V1.20P with 999 channels; menu 49 shows the version. The program asks the radio which bands it covers and leaves radios with other bands alone.','The RT-900 without Bluetooth, the RT-910 BT and the Radioddity GS-10B give the same answer, so the program can’t tell them from yours. Don’t use this page for them: their channels and side keys are laid out differently in places.','It works through the cable, not through Bluetooth.','The calibration is in the backup, but it is never written. The radio keeps its maker’s firmware, so the buttons and menus of MIKA and KITSUNE are not on it.'],['Files','.img files are CHIRP’s: open them here, and open files saved here in CHIRP as Radtel RT-900_BT.']],
+ noFw:'There is no MIKA firmware for this radio so far. Its processor is a different kind from the one in the RT-900 without Bluetooth: never install firmware for that model.',
+ mk:{by:'Radtel',read:firmware,write:install,
+  about:['This puts the firmware that Radtel made on the radio, from the file you have from them: to repair it, or to go back to it one day. The program has no copy, because the file belongs to Radtel. It is on their page for the RT-900 BT, and its name ends with .anc. If the download is packed, unpack it first.',
+   'It is for radios with hardware V1.1B; menu 49 shows it. Channels, settings and calibration are in another chip, which this doesn’t write to. Make the backup in step 1 all the same.',
+   'Tried with Radtel’s own update programs, run on a computer, also with the power cut off in the middle, 76 times at different moments. Not on a real radio yet.'],
+  steps:['Charge the battery. Switch the radio on normally, push the plug in and choose Radtel’s file. The program checks the file, then the radio.','When it says so, pull the plug out of the radio and switch it off. Hold both keys under PTT, the orange one and the one below it, and switch it on. Let go when the screen shows UPDATE…','Only now push the plug in, all the way, and choose Continue. Don’t touch the radio or the cable until the program says that it is finished: after about half a minute if the radio has this version already, after about three minutes if not.'],
+  how:'1. Pull the plug out of the radio and switch it off.\n2. Hold both keys under PTT, the orange one and the one below it, and switch it on. Let go when the screen shows UPDATE…\n3. Push the plug in, all the way, and choose Continue.\n\nThen don’t touch the radio or the cable until it says that it is finished.',
+  dark:'1. Pull the plug out of the radio. Switch it off, and on again without holding a key. The screen stays empty.\n2. Push the plug in, all the way, and choose Continue.\n\nThen don’t touch the radio or the cable until it says that it is finished.',
+  back:'The radio can be repaired. It writes the first part of its firmware last. Until then it starts its update loader when it is switched on: the screen stays empty, and the loader waits for the file. Choose Radtel’s file again, and when the program wants to check the radio, “The radio doesn’t start…”. One moment isn’t covered: if the power fails in the last thousandth of a second or so, while that first part is written, the cable can’t repair it. Pulling the plug can’t do that, an empty battery could. So charge it first.'},
+ help:[['Changing channels on an RT-900 BT','Switch the radio on normally, then Read radio, edit, Write radio. The whole memory is sent each time, so don’t touch the cable until it is finished.','This is for the model with Bluetooth and firmware V1.20P with 999 channels; menu 49 shows the version. The program asks the radio which bands it covers and leaves radios with other bands alone.','The RT-900 without Bluetooth, the RT-910 BT and the Radioddity GS-10B give the same answer, so the program can’t tell them from yours. Don’t use this page for them: their channels and side keys are laid out differently in places.','It works through the cable, not through Bluetooth.','The calibration is in the backup, but it is never written. The radio keeps its maker’s firmware, so the buttons and menus of MIKA and KITSUNE are not on it.'],['Radtel’s firmware','The Firmware page can put Radtel’s firmware back on the radio, from Radtel’s own file. If that breaks off, the screen stays empty, but the radio waits for the file and can be repaired in the same way.'],['Files','.img files are CHIRP’s: open them here, and open files saved here in CHIRP as Radtel RT-900_BT.']],
 });
 })();
 // SPDX-License-Identifier: MIT
@@ -8978,7 +9049,7 @@ function buttons(m){if(!kit2(img))return need(m,'Buttons','v2.0');
 /* ---------- zones ---------- */
 function zones(m){const n=NL(),k2=kit2(img);page(m,el('h2',{textContent:'Zones'}),
   el('p',{textContent:'A zone is a group of channels. Choose one on the radio, and ▲ ▼, the channel list and the scan stay inside it. Typing a channel number always works. A channel can be in several zones, or in none.'}),
-  el('p',{textContent:`A zone has no limit of its own. The radio has ${NCH} channels in all, and ${all(NCH,hasCh).length} are used.`}),
+  el('p',{textContent:`A zone can hold all ${NCH} channels of the radio. ${all(NCH,hasCh).length} of the ${NCH} are used now.${all(NCH,hasCh).length>NCH-20?' For a longer list, Add channels can make room.':''}`}),
   ...[0,1,2].slice(0,n).flatMap(z=>{const M=inList(z);return[el('h2',{textContent:`${zown(z)?z+1+'  ':''}${zname(z)}  (${M.length})`}),el('fieldset',{},...(kit3(img)?field('Name',inp(zown(z),v=>{zset(z,v);touch();draw()},{maxLength:10,placeholder:'Zone '+(z+1)})):[]),...field('Channels, such as 1-20, 35',inp(ranges(M),v=>{const S=slots(v,NCH);if(!S)return false;
     for(const i of all(NCH,hasCh)){const c=getCh(i),l=S.has(i)?c.lists|1<<z:c.lists&~(1<<z);if(l!==c.lists){c.lists=l;c.scan=l>0;setCh(i,c)}}touch();draw()})))]}),
   ...(k2?[el('h2',{textContent:'Chosen now'}),el('fieldset',{},...field('Zone  (menu 15)',ctl(SETS()[0][1][1])))]:[]),

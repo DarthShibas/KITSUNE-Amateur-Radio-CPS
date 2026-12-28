@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.88
+# KITSUNE CPS 2.89
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -46,17 +46,15 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.88
+## New in CPS 2.89
 
-- **RT-900 BT: the Firmware page can put Radtel's own firmware on the radio,** from Radtel's update file. Its name ends with .anc. Until now that took a Windows program from
-  Radtel. It is for repairs, and for the way back once there is a MIKA for this radio
-- **An update that broke off can be repaired.** The radio then waits for the file with an empty screen, as often as needed. The program recognizes that and starts from there.
-  One moment isn't covered: about a thousandth of a second near the end, and only if the battery fails right then. A pulled plug can't do it
-- **The file is checked first, every part of it.** A damaged file is refused, and so is one for another radio or for other hardware than V1.1B. Radtel's file isn't part of this
-  program, because it belongs to Radtel: you choose your own copy
-- Tried with Radtel's own update programs, run on a computer: a whole update, the same version again, a cable with faults, the plug pulled out in the middle, and the power cut
-  off at 76 different moments. In the end the right firmware was on the radio every time. **It was not tried on a real radio yet**
-- RT-900 BT: reading and writing channels and settings are confirmed on a real radio
+- **A list that doesn't fit can make room.** When a radio has too few free slots, such as the UV60D with its 200 channels, Add channels has the line **Make room**: keep all your
+  channels and add only what fits, or replace as many of them as the list needs. Channels in no zone go first, from the last slot up, and never one that is in the list
+- It names the channels that would go and asks once more. Undo brings them back, and Write radio saves a backup of the radio first
+- **Why a zone stayed small:** on a full radio, a list could only add what fitted, so every zone got the same few channels. A zone itself can hold every channel of the UV60D.
+  The dialog, the message after adding and the Zones page say so now
+- 2.87 was on GitHub for a few seconds with a mistake that kept the program from starting, and was taken back. This is the corrected one
+- Tried in the program with full made-up radios, the UV60D and the QRZ-1
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -64,8 +62,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.88.dmg](downloads/KITSUNE-CPS-2.88.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.88-mac.zip](downloads/KITSUNE-CPS-2.88-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.89.dmg](downloads/KITSUNE-CPS-2.89.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.89-mac.zip](downloads/KITSUNE-CPS-2.89-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).

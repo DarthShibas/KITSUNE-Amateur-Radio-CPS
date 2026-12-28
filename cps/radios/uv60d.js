@@ -84,7 +84,7 @@ function buttons(m){if(!kit2(img))return need(m,'Buttons','v2.0');
 /* ---------- zones ---------- */
 function zones(m){const n=NL(),k2=kit2(img);page(m,el('h2',{textContent:'Zones'}),
   el('p',{textContent:'A zone is a group of channels. Choose one on the radio, and ▲ ▼, the channel list and the scan stay inside it. Typing a channel number always works. A channel can be in several zones, or in none.'}),
-  el('p',{textContent:`A zone has no limit of its own. The radio has ${NCH} channels in all, and ${all(NCH,hasCh).length} are used.`}),
+  el('p',{textContent:`A zone can hold all ${NCH} channels of the radio. ${all(NCH,hasCh).length} of the ${NCH} are used now.${all(NCH,hasCh).length>NCH-20?' For a longer list, Add channels can make room.':''}`}),
   ...[0,1,2].slice(0,n).flatMap(z=>{const M=inList(z);return[el('h2',{textContent:`${zown(z)?z+1+'  ':''}${zname(z)}  (${M.length})`}),el('fieldset',{},...(kit3(img)?field('Name',inp(zown(z),v=>{zset(z,v);touch();draw()},{maxLength:10,placeholder:'Zone '+(z+1)})):[]),...field('Channels, such as 1-20, 35',inp(ranges(M),v=>{const S=slots(v,NCH);if(!S)return false;
     for(const i of all(NCH,hasCh)){const c=getCh(i),l=S.has(i)?c.lists|1<<z:c.lists&~(1<<z);if(l!==c.lists){c.lists=l;c.scan=l>0;setCh(i,c)}}touch();draw()})))]}),
   ...(k2?[el('h2',{textContent:'Chosen now'}),el('fieldset',{},...field('Zone  (menu 15)',ctl(SETS()[0][1][1])))]:[]),

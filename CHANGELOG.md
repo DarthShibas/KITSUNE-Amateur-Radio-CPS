@@ -3,6 +3,16 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.89
+
+- **A list that doesn't fit can make room.** When a radio has too few free slots, such as the UV60D with its 200 channels, Add channels has the line **Make room**: keep all your
+  channels and add only what fits, or replace as many of them as the list needs. Channels in no zone go first, from the last slot up, and never one that is in the list
+- It names the channels that would go and asks once more. Undo brings them back, and Write radio saves a backup of the radio first
+- **Why a zone stayed small:** on a full radio, a list could only add what fitted, so every zone got the same few channels. A zone itself can hold every channel of the UV60D.
+  The dialog, the message after adding and the Zones page say so now
+- 2.87 was on GitHub for a few seconds with a mistake that kept the program from starting, and was taken back. This is the corrected one
+- Tried in the program with full made-up radios, the UV60D and the QRZ-1
+
 ## CPS 2.88
 
 - **RT-900 BT: the Firmware page can put Radtel's own firmware on the radio,** from Radtel's update file. Its name ends with .anc. Until now that took a Windows program from

@@ -22,7 +22,11 @@ if not sec: sys.exit(f"README.md has no section New in CPS {V}")
 notes = [re.sub(r"[*`]", "", " ".join(x.split())) for x in re.split(r"^- ", sec[1].split("\n\nAll versions are in")[0], flags=re.M)[1:]]
 subprocess.run(["perl", "-c", "server.pl"], check=True)
 subprocess.run([sys.executable, "sdcard/build.py", "check"], check=True)  # the app for the SD card is signed: its files belong together
+for f in ["index.html", "server.pl"] + glob.glob("radios/*.js") + glob.glob("*.txt") + ["../README.md", "../CHANGELOG.md"]:   # half of a merge must never go out
+    if re.search(rb"^(<<<<<<<|=======|>>>>>>>)( |$)", rd(f), re.M): sys.exit(f"{f} has an unfinished merge in it")
 if shutil.which("node"):
+    for k, x in enumerate(re.findall(r"<script>(.*?)</script>", rd("index.html").decode(), re.S)):
+        open(f"/tmp/kitsune-{k}.js", "w").write(x); subprocess.run(["node", "--check", f"/tmp/kitsune-{k}.js"], check=True)
     for f in glob.glob("radios/*.js"): subprocess.run(["node", "--check", f], check=True)  # a broken one would be missing from the menu
 # the bundle: a line for each file (checksum, size, name), an empty line, then the files one after another
 files = ["index.html", "server.pl", "rules.txt", "bands.txt", "channels.txt", "zips.txt", "weather.txt", "AppIcon.icns", "sdcard/sdcard", "sdcard/Info.plist", "sdcard/CodeResources"] + sorted(glob.glob("radios/*") + glob.glob("firmware/*.bin") + ["firmware/published.txt"]) + sorted(glob.glob("licenses/*"))
