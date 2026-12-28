@@ -3,6 +3,13 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.80
+
+- **RT-4D: Contrast** is on the Settings page, in the group Screen, 1 to 15. It needs KITSUNE v2.27, which is new on the Firmware page. The radio's own menu has it too, and shows the change at once
+- **RT-4D, KITSUNE v2.27: a lighter screen background.** Dots that should be off showed as gray
+- Write radio sends the contrast with the other settings. These screens differ a little, so on a second radio it may need another number
+- Tried with an emulated radio running the real firmware, not on a real one yet. Nothing changed for the other radios
+
 ## CPS 2.79
 
 - **RT-890: zones instead of scan lists,** with MIKA v3.14. The page Scan lists is called Zones now, and what you had in the lists is still there. On the radio,

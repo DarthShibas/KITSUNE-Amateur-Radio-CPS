@@ -1,4 +1,4 @@
-# RT-4D with KITSUNE v2.26: the page, the helper and the emulated radio: read, change settings and a channel, write, check
+# RT-4D with KITSUNE v2.27: the page, the helper and the emulated radio: read, change settings and a channel, write, check
 import subprocess,time,os,sys
 from playwright.sync_api import sync_playwright
 W,EMU,FW,FLASH=sys.argv[1:5]; CPS=os.path.abspath(os.path.join(os.path.dirname(__file__),'..')); os.chdir(W)
@@ -15,7 +15,7 @@ with sync_playwright() as P:
     pg.goto(url); pg.select_option('#radio','rt4d'); print(pg.inner_text('#ver'),pg.locator('nav button, [role=tab]').all_inner_texts())
     pg.click('header >> text=Read radio'); pg.click('dialog >> text=Continue'); pg.wait_for_selector('tbody tr',timeout=200000); print('read',pg.inner_text('.bar span'))
     pg.click('[role=tab] >> text=Settings'); pg.screenshot(path='e1.png'); print([x for x in pg.locator('.set label').all_inner_texts()]); assert pg.locator('text=needs KITSUNE').count()==0
-    pg.get_by_label('Channels show').select_option('1'); pg.get_by_label('Brightness').select_option('70'); pg.get_by_label('Dual watch',exact=True).check(); pg.get_by_label('Busy lock').select_option('1'); pg.get_by_label('Squelch').select_option('6'); pg.get_by_label('Your DMR ID').fill('3100005'); pg.get_by_label('Your DMR ID').press('Tab')
+    pg.get_by_label('Channels show').select_option('1'); pg.get_by_label('Brightness').select_option('70'); print('contrast',pg.get_by_label('Contrast').input_value()); pg.get_by_label('Contrast').select_option('5'); pg.get_by_label('Dual watch',exact=True).check(); pg.get_by_label('Busy lock').select_option('1'); pg.get_by_label('Squelch').select_option('6'); pg.get_by_label('Your DMR ID').fill('3100005'); pg.get_by_label('Your DMR ID').press('Tab')
     pg.screenshot(path='e2.png',full_page=False)
     pg.click('[role=tab] >> text=Buttons'); pg.get_by_label('Side key 2, lower, pressed').select_option('4'); pg.get_by_label('1, held',exact=True).select_option('7'); pg.wait_for_timeout(4800); pg.screenshot(path='e4.png')
     pg.click('[role=tab] >> text=Channels'); pg.click('tbody tr:nth-child(1)'); i=pg.locator('aside input').first; i.fill('2M SIMPLEX'); i.press('Tab')

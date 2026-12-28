@@ -1,7 +1,8 @@
 KITSUNE-FIRMWARE 1
-fw rt4d KITSUNE_v2.26_RT-4D.bin 219520 0493261902bf774d4aebf42e82470d64628f06f6b4d03c9adb254dca98c2b77e 2.68 KITSUNE v2.26
-note rt4d KITSUNE CPS can choose the zone the radio starts in: Settings, Receiving, Zone. After Write radio it is on the first channel of that zone
-note rt4d Tried in an emulator with the 200 channels of SHTF 200, not on a real radio yet
+fw rt4d KITSUNE_v2.27_RT-4D.bin 219968 eb693c4beaffe68605fceaab348369087b142eb12df82afc55e96ec774fe61d9 2.68 KITSUNE v2.27
+note rt4d Lighter screen background: the panel got too much voltage, so dots that should be off showed as gray
+note rt4d Contrast is a setting now, 1 to 15: Menu, Screen, Contrast. The screen changes while you press UP and DOWN; the menu button keeps it. 8 is the standard, 14 is how it was before
+note rt4d Tried in an emulator only. How it looks on a real screen is still to be seen
 fw rt752 MIKA_v2.7_RT-752.bin 122880 b27985cda3803ed6ca289229024d6ed843aff4408220980fb2a91b6f447555fe 2.68 MIKA v2.7
 note rt752 A channel can be in two zones, such as Local and SHTF. Menu 14 puts it in or takes it out
 note rt752 Switched on, the radio starts on a channel of the zone you chose. An empty zone changes to All channels

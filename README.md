@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.79
+# KITSUNE CPS 2.80
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -43,15 +43,12 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.79
+## New in CPS 2.80
 
-- **RT-890: zones instead of scan lists,** with MIKA v3.14. The page Scan lists is called Zones now, and what you had in the lists is still there. On the radio,
-  UP, DOWN and the scan stay inside the zone you choose, A and B show its name, and holding the star key changes it
-- **RT-890: a list can name its zone.** When you add a list such as SHTF 200, choose a zone, and its name is right below, as on the RT-752
-- **RT-890: several channels at once go into a zone:** type slots such as 1-10, 18 under Add channel on the Zones page
-- **RT-890:** channels that were never put into a list counted as in all eight. Now they are in none, so a zone has only what you put into it. If you added SHTF 200 before,
-  add it once more and choose its zone: then the channels you already had are in it too. Nothing gets in twice
-- Tried with the real firmware in an emulator: all of SHTF 200 in a zone, written, read back and shown on the radio's screen. Not on a real radio yet
+- **RT-4D: Contrast** is on the Settings page, in the group Screen, 1 to 15. It needs KITSUNE v2.27, which is new on the Firmware page. The radio's own menu has it too, and shows the change at once
+- **RT-4D, KITSUNE v2.27: a lighter screen background.** Dots that should be off showed as gray
+- Write radio sends the contrast with the other settings. These screens differ a little, so on a second radio it may need another number
+- Tried with an emulated radio running the real firmware, not on a real one yet. Nothing changed for the other radios
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -59,8 +56,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.79.dmg](downloads/KITSUNE-CPS-2.79.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.79-mac.zip](downloads/KITSUNE-CPS-2.79-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.80.dmg](downloads/KITSUNE-CPS-2.80.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.80-mac.zip](downloads/KITSUNE-CPS-2.80-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).
