@@ -26,7 +26,8 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - The **KG-UV9PX+** with its maker's firmware: channels and all settings, its 20 FM stations, side keys, scan groups, call list and VFO.
   Reading and writing are confirmed on a real one
 - The **KG-UV980P**, a mobile radio for 10 m, 6 m, 2 m and 70 cm, the same way: channels and all settings, 20 FM stations, keys, scan groups and VFO.
-  On both Wouxun radios, a list such as SHTF 200 can become a scan group of its own
+  On both Wouxun radios, a list such as SHTF 200 can become a scan group of its own.
+  Reading, writing and the backup are confirmed on a real one
 - The **UV-5RX3** for 2 m, 1.25 m and 70 cm, with its maker's firmware: channels, all settings, DTMF codes, band limits and VFO.
   Reading works on a real one. The check after a write is corrected in 2.82, and that isn't confirmed yet
 - The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key.

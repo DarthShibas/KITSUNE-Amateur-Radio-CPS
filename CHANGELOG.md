@@ -294,7 +294,7 @@ Newest first. What the current version does as a whole is on the [front page](RE
 - **KG-UV980P, FM broadcast:** its 20 stations, also from and to CSV files. The radio keeps no names for them
 - **KG-UV980P:** pages for its 10 scan groups and the VFO of each band. Repeater, fan, voltage limits and frequency limits are on the Settings page
 - **KG-UV980P:** opens and saves CHIRP's .img files. A radio without a 10 m band, such as the KG-1000G, is left alone
-- Tried with a simulated KG-UV980P and compared with CHIRP, channel by channel and setting by setting. Not on a real one yet
+- Tried with a simulated KG-UV980P and compared with CHIRP, channel by channel and setting by setting. Reading, writing and the backup were confirmed on a real one the same day
 
 ## CPS 2.57
 
