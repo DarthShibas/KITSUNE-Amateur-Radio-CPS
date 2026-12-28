@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.84
+# KITSUNE CPS 2.85
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -43,14 +43,13 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.84
+## New in CPS 2.85
 
-- **TD-M8S: Write radio asks you to switch the radio off and on when it needs that.** On a real one, all blocks were taken and confirmed, but it didn't answer cleanly for the check
-  afterwards. The program first tries by itself with the cable closed and opened again. If that isn't enough, it says what to do, waits, and goes on where it was
-- **TD-M8S:** only a clean answer counts now. When the radio garbles its name, nothing is written or checked until it answers properly
-- **TD-M8S:** when something stops, the message lists what happened on the cable, step by step with the time
-- **TD-M8S:** the check compares what was written and the calibration, and lists each difference with its channel. What the radio keeps for itself is left out
-- Tried with a simulated radio that behaves like the real one. The check after a write isn't confirmed on a real TD-M8S yet
+- **RT-890: A and B have a zone each,** with MIKA v3.15, such as Local on A and SHTF on B. The Settings page has Zone on side A and Zone on side B, and on
+  the radio, holding the star key changes the zone of the side in use
+- **RT-890: when all channels are chosen, the radio says ALL CHANNELS** on that side. MIKA v3.14 still showed the name of a zone there
+- A file or backup of an older version keeps its zone: with MIKA v3.15 both sides get it, until you choose another one
+- Tried with the real firmware in an emulator: one zone for A, another for B, written, read back and shown on the radio's screen. Not on a real radio yet
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -58,8 +57,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.84.dmg](downloads/KITSUNE-CPS-2.84.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.84-mac.zip](downloads/KITSUNE-CPS-2.84-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.85.dmg](downloads/KITSUNE-CPS-2.85.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.85-mac.zip](downloads/KITSUNE-CPS-2.85-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).

@@ -3,6 +3,14 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.85
+
+- **RT-890: A and B have a zone each,** with MIKA v3.15, such as Local on A and SHTF on B. The Settings page has Zone on side A and Zone on side B, and on
+  the radio, holding the star key changes the zone of the side in use
+- **RT-890: when all channels are chosen, the radio says ALL CHANNELS** on that side. MIKA v3.14 still showed the name of a zone there
+- A file or backup of an older version keeps its zone: with MIKA v3.15 both sides get it, until you choose another one
+- Tried with the real firmware in an emulator: one zone for A, another for B, written, read back and shown on the radio's screen. Not on a real radio yet
+
 ## CPS 2.84
 
 - **TD-M8S: Write radio asks you to switch the radio off and on when it needs that.** On a real one, all blocks were taken and confirmed, but it didn't answer cleanly for the check
