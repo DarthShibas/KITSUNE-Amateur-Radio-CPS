@@ -1,5 +1,5 @@
-0a288976269ff0da79a66b8b3fc54e4a1e27a3bdf5535cb4ac97e11ba7759fc5 127526 index.html
-cb89cee6de55c3ed067c2f9d60ee79cbf1ef094d3b4ae5e79b69aaeefa8f7525 30509 server.pl
+07cdd7162144c3baaef1e9f4f71a1e3497e1efa6dfeec3db43368a55f4c25141 127551 index.html
+a2ec8a23d5b528cf160168155ac1da400c2b6165d501dc6716212a5741a7625b 30759 server.pl
 a400719a70c4aea2fcea132f9a648c2683a33aa72971ddf2daee52ab5e6a33f3 7005 rules.txt
 1973d0ee1022461ea12182c0ca6ab6d84bcda4e7c4e99d7f19ddcb215072b8d5 7834 bands.txt
 3e624a71a659f2e228f9f34aa47bc8793a7fce8fc4cc9e50499354cdb9278c61 28366 channels.txt
@@ -18,9 +18,9 @@ e605bf688ffbbb93279ad0c8e519d6967798d252649e5f014aa0aabc26eedc8a 45462 radios/rt
 c4157afed9c5de43b3425652be9721ac9532bb13f0170dd8e8d2444bc587af34 36126 radios/rt752.js
 cabd7eaf29e06ec5cf2845e06c12d26024cc21bdf729937a95b1d9758d8a6b99 27377 radios/rt890.js
 6513415c8f0e65dd968dc6065498e25c7ed5fb46e9edb56fec8cc6d6607a0ddf 15898 radios/rt900bt.js
-08dee32a13e12801621f7166fbd0d28ace5428ac6d353f129c2ea00cd8b8b936 14064 radios/tdm8s.js
+dabb681010297c98fe0063e7cc03f03a4760015e960947dca73c0c692428400a 15109 radios/tdm8s.js
 a5491b4c86d8fda4d50f9b690e94589f21f3ed1438cb30139fd8e63cfed93641 14014 radios/uv13pro.js
-6a668fbb457569af2c37df144301fee0232123859dcbbe7a3aa573e945a5030c 21580 radios/uv5rx3.js
+29c35c243ee4d716c1f686de553ecb94e0dcc9d21a1fa6ac4cedc95cd43f5097 23258 radios/uv5rx3.js
 fdbb00ea87b93de12e9da602ca7580fe1ab5cad7e4e93d5b89e560c4b9517ee1 30908 radios/uv60d.js
 5ff514352b684001c0b3bcfb89ef5fbbe1579127ae5e81d8c8e874c3b5250d66 26816 radios/uv980p.js
 9e5e2ece6184eeed681a71a6b1346a674d1bb6f648c774d82b942c8abf3b047a 26139 radios/uv9px.js
@@ -88,7 +88,7 @@ p.yes{color:var(--ok);font-weight:600}.two{display:grid;grid-template-columns:re
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1d2422"/><g transform="translate(12 11) scale(.76)"><path fill="#fff" d="M50 26.5L57.1 26.9L63 28.4L63.5 28.6L67.8 22.5L71.9 17.5L76.4 13.1L80.9 9.6L83.9 9.4L85.7 11.4L87.4 22.6L88.5 33.5L89 41L93.3 49.8L95.4 55.1L96.5 59.7L96.8 62.5L96.7 65.6L96.2 68.6L95.2 71.5L93.9 74.2L92.3 76.9L90.4 79.4L88.1 81.7L85.6 83.9L81.4 86.9L76.8 89.5L70.7 92.1L63.9 94L57 95.1L50 95.5L43 95.1L36.1 94L29.3 92.1L24.8 90.3L20.1 87.8L15.7 85L13.1 82.9L10.7 80.6L8.6 78.1L6.8 75.6L5.4 72.9L4.3 70L3.5 67.1L3.2 64.1L3.5 59.7L4.6 55.1L7.1 48.9L11 41L11.8 29.8L13.5 15.7L14.3 11.4L16.4 9.3L19.1 9.6L23.6 13.1L28.1 17.5L32.9 23.3L36.5 28.6L42.3 27L50 26.5z"/><path fill="#1d2422" d="M70 28.6L75.7 21.1L80.6 16L82.1 30.7L82.4 36.5L77.8 32.6L72.4 29.6L70 28.6zM30 28.6L24.3 21.1L19.4 16L17.9 30.7L17.6 36.5L22.2 32.6L27.6 29.6L30 28.6zM50 67.5L55 68L57.5 69.6L57.6 72.1L55.8 74.7L52.6 76.7L49.2 77.1L45.7 75.8L43.2 73.6L42.2 71.2L43.1 68.9L46.6 67.7L50 67.5z"/><path fill="none" stroke="#1d2422" stroke-width="2.4" stroke-linecap="round" d="M95.6 54.5L91.4 59.1L88 62.1L84.5 64.5L80.9 66.1L77.3 66.9L73.6 66.9L70.4 65.8L67.2 63.6M4.4 54.5L8.6 59.1L12 62.1L15.5 64.5L19.1 66.1L22.7 66.9L26.4 66.9L29.6 65.8L32.8 63.6M50 79.5L51.7 82.1L54.1 83.4L56.7 83.5L59.3 82.6L61 81M50 79.5L48.3 82.1L45.9 83.4L43.3 83.5L40.7 82.6L39 81M50 76v3.5"/><circle cx="68" cy="52.5" r="4.1" fill="#1d2422"/><circle cx="32" cy="52.5" r="4.1" fill="#1d2422"/></g></svg>
-<h1>KITSUNE CPS</h1><span id="ver">Version 2.75</span><button id="bupd">Check for updates</button><select id="radio" aria-label="Radio"></select><span id="file"></span><a id="coffee" href="https://buymeacoffee.com/hYv08Ux8lV" target="_blank" rel="noopener noreferrer">☕ Buy me a Coffee</a>
+<h1>KITSUNE CPS</h1><span id="ver">Version 2.77</span><button id="bupd">Check for updates</button><select id="radio" aria-label="Radio"></select><span id="file"></span><a id="coffee" href="https://buymeacoffee.com/hYv08Ux8lV" target="_blank" rel="noopener noreferrer">☕ Buy me a Coffee</a>
 <div id="acts"><button id="bopen">Open…</button><button id="bback">Backups…</button><button id="bsave">Save</button><button id="bread">Read radio</button><button id="bwrite" class="go">Write radio</button><button id="bcall">Call Sign Lookup</button></div></header>
 <nav role="tablist" id="tabs"></nav><div id="fwbar" role="status" hidden></div><main id="main"></main>
 <dialog id="dlg"><h2 id="dt"></h2><div id="dmsg"></div><div id="dx"></div><progress id="dp" max="1" value="0" hidden></progress><div class="row" id="db"></div></dialog>
@@ -322,7 +322,7 @@ function saveFile(){let n=(fname||`${R.short} codeplug`).replace(/\.\w+$/,'')+R.
 /* ---------- radio ---------- */
 class Err extends Error{}
 async function api(p,b){let r;try{r=await fetch(`${p}${p.includes('?')?'&':'?'}k=${KEY}`,{method:'POST',body:b||''})}catch(e){throw new Err('The KITSUNE CPS helper has stopped. Save your file, close this tab and open the app again.')}if(!r.ok)throw new Err(await r.text());return r}
-const xf=async(b,n,ms,f)=>new Uint8Array(await(await api(`/xfer?n=${n}&ms=${ms}${f?'&f=1':''}`,new Uint8Array(b))).arrayBuffer());
+const xf=async(b,n,ms,f,gap)=>new Uint8Array(await(await api(`/xfer?n=${n}&ms=${ms}${f?'&f=1':''}${gap?'&gap='+gap:''}`,new Uint8Array(b))).arrayBuffer());
 const sum=(b,n,s=0)=>{for(let i=0;i<n;i++)s+=b[i];return s&255};
 async function port(title,how,more){const C=R.card;if(C&&!more)more=['Choose the file…',C.pick];for(;;){const l=(await(await api(C?'/cards':'/ports')).text()).split('\n').filter(Boolean),last=(()=>{try{return localStorage.p}catch(e){}})(),s=sl(l.includes(last)?last:l[0],l.map(p=>[p,C?p.split('/').slice(-4)[0]:p.replace('/dev/cu.','').replace('/dev/','')]),()=>{});const a=await ask(title,how+(l.length?C?'\n\nCard:':'\n\nCable:':'\n\n'+(C?C.none:'No cable found. Plug it into the Mac, then refresh.')),[['Cancel',null],...(more?[more]:[]),['Refresh','r'],...(l.length?[['Continue','ok','go']]:[])],l.length?s:null);if(a===null)return null;if(more&&a===more[1])return a;if(a==='ok'){try{localStorage.p=s.value}catch(e){}return s.value}}}
 const stamp=()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}.${p(d.getMinutes())}.${p(d.getSeconds())}`};
@@ -869,7 +869,7 @@ sub cardput {	# over the old one, in its place, and read back. Gives back an err
 sub ser_close { if (defined $fd) { POSIX::close($fd); undef $fd; $openname = '' } }
 
 sub ser_open {
-	my ($name, $baud) = @_;
+	my ($name, $baud, $two) = @_;
 	ser_close();
 	return "That port isn't there any more. Plug the cable in and refresh the list." unless grep { $_ eq $name } ports();
 	$fd = POSIX::open($name, O_RDWR | O_NOCTTY | O_NONBLOCK);
@@ -878,7 +878,7 @@ sub ser_open {
 	unless ($t->getattr($fd)) { my $e = "$!"; ser_close(); return "Not a serial port: $e" }
 	my $sp = $mac ? $baud : { 115200 => 0010002, 57600 => 0010001, 38400 => 0000017, 19200 => 0000016, 9600 => 0000015 }->{$baud};	# the BSD speeds are the plain numbers
 	$t->setiflag(0); $t->setoflag(0); $t->setlflag(0);
-	$t->setcflag(POSIX::CS8() | POSIX::CREAD() | POSIX::CLOCAL());	# 8N1, no flow control
+	$t->setcflag(POSIX::CS8() | POSIX::CREAD() | POSIX::CLOCAL() | ($two ? POSIX::CSTOPB() : 0));	# 8N1, or 8N2 if asked for; no flow control
 	$t->setcc(POSIX::VMIN(), 0); $t->setcc(POSIX::VTIME(), 0);
 	$t->setispeed($sp); $t->setospeed($sp);
 	unless ($t->setattr($fd, POSIX::TCSANOW())) { my $e = "$!"; ser_close(); return "Couldn't set the port up: $e" }
@@ -889,7 +889,7 @@ sub ser_open {
 
 # Send, then collect exactly n bytes or what came before the time ran out
 sub ser_xfer {
-	my ($out, $n, $ms, $flush) = @_;
+	my ($out, $n, $ms, $flush, $gap) = @_;	# gap: milliseconds between the bytes, for radios that want them one by one
 	return (undef, 'The cable is not open.') unless defined $fd;
 	POSIX::tcflush($fd, POSIX::TCIFLUSH()) if $flush;
 	my $end = time + 5;
@@ -897,8 +897,8 @@ sub ser_xfer {
 		my $w = '';
 		vec($w, $fd, 1) = 1;
 		select(undef, $w, undef, 0.2);
-		my $k = POSIX::write($fd, $out, length($out) > 256 ? 256 : length $out);
-		if (defined $k && $k > 0) { substr($out, 0, $k) = ''; $end = time + 5 }
+		my $k = POSIX::write($fd, $out, $gap ? 1 : length($out) > 256 ? 256 : length $out);
+		if (defined $k && $k > 0) { substr($out, 0, $k) = ''; $end = time + 5; sleep $gap / 1000 if $gap }
 		elsif (!defined $k && !$!{EAGAIN} && !$!{EINTR}) { my $e = "$!"; ser_close(); return (undef, "The cable stopped working: $e") }
 		if (time > $end) { return (undef, 'The cable takes no data.') }
 	}
@@ -1005,12 +1005,12 @@ sub handle {
 		my $b = slurp($f);
 		return defined $b ? reply($c, '200 OK', 'application/octet-stream', $b) : fail($c, $denied);
 	}
-	if ($path eq '/open') { my $b = arg($q, 'baud') =~ /^(9600|19200|38400|57600)$/ ? $1 : 115200; my $e = ser_open(arg($q, 'port'), $b); return $e ? fail($c, $e) : reply($c, '200 OK', 'text/plain', '') }
+	if ($path eq '/open') { my $b = arg($q, 'baud') =~ /^(9600|19200|38400|57600)$/ ? $1 : 115200; my $e = ser_open(arg($q, 'port'), $b, (arg($q, 'stop') // '') eq '2'); return $e ? fail($c, $e) : reply($c, '200 OK', 'text/plain', '') }
 	if ($path eq '/close') { ser_close(); return reply($c, '200 OK', 'text/plain', '') }
 	if ($path eq '/xfer') {
 		my ($n, $ms) = (int(arg($q, 'n') || 0), int(arg($q, 'ms') || 1000));
 		return fail($c, 'bad request') if $n < 0 || $n > 70000 || $ms < 1 || $ms > 60000;
-		my ($in, $e) = ser_xfer($body, $n, $ms, arg($q, 'f'));
+		my ($in, $e) = ser_xfer($body, $n, $ms, arg($q, 'f'), arg($q, 'gap') =~ /^(\d\d?)$/ ? $1 : 0);
 		return defined $in ? reply($c, '200 OK', 'application/octet-stream', $in) : fail($c, $e);
 	}
 	if ($path eq '/backup') {	# a copy of what was on the radio, before anything is written to it
@@ -7784,7 +7784,7 @@ async function knock(){other='';await xf([2],0,1,true);await nap(100);if((await 
  const id=await xf([2],8,1500,true);if(id.length<5)return false;if(!/P3107/.test(text(id))){other=`This radio calls itself “${text(id)||'?'}”, and not P3107 as the TD-M8S does. Its answer: ${hex(id)}`;return false}
  return(await xf(ACK,1,700))[0]===6}
 const enter=async n=>{for(let t=0;t<n;t++){if(stop)throw new Err('');if(await knock())return true;if(other)throw new Err(other+'\n\nIt is left alone. Nothing was changed.');try{await xf([0x45],0,1)}catch(e){}await nap(500)}return false};
-const open=p=>api('/open?baud=9600&port='+encodeURIComponent(p));
+let cable='';const open=(p,two)=>{cable=p;return api(`/open?baud=9600${two?'&stop=2':''}&port=`+encodeURIComponent(p))};
 const bye=async()=>{try{await xf([0x45],0,1)}catch(e){}try{await api('/close')}catch(e){}};
 async function rd(a){const h=[0x57,a>>8,a&255,BL];for(let t=0;t<4;t++){const r=await xf([0x52,a>>8,a&255,BL],BL+4,700,true);if(r.length===BL+4&&h.every((x,i)=>x===r[i])){if((await xf(ACK,1,500))[0]===6)return r.slice(4)}await nap(300);await enter(2)}
  throw new Err('The radio stopped answering. Switch it off and on, push the plug all the way in and try again.')}
@@ -7796,9 +7796,14 @@ async function readAll(name,f0,f1){const d=new Uint8Array(SIZE);for(let a=0;a<SI
  if(!layout(d))throw new Err('What the radio sent doesn’t look like a TD-M8S’s memory, so it is left alone.');return d}
 // The channels and the settings, block by block in order, as its maker's program does it. Nothing else: not the password, and never the calibration
 const OUT=[...Array(CEND/BL).keys()].map(k=>k*BL).concat(0x2b0,0x2b8,0x2c0);
-async function put(d,f0,f1){for(let k=0;k<OUT.length;k++){const a=OUT[k];if(!(k&3))step('Writing… Don’t touch the cable.',f0+(f1-f0)*k/OUT.length);const r=await xf([0x57,a>>8,a&255,BL,...d.slice(a,a+BL)],1,3000,true);
-  if(r[0]!==6)throw new Err('The radio didn’t confirm a block, so only some of the channels are changed now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.')}
- step('Asking the radio again…',f1);await xf([0x45],0,1);await nap(1500);if(!await enter(10))throw new Err('Everything was sent, but the radio didn’t answer afterwards, so it couldn’t be checked. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.')}
+// A session is for reading or for writing: its maker's program leaves the first with E, waits for F and begins again before it writes, and CHIRP writes
+// in a session of its own too. In the one that has just read, the radio confirms no block
+async function fresh(two){await xf([0x45],1,1000,true);if(two){await api('/close');await open(cable,true)}return enter(8)}
+async function put(d,f0,f1){let k=0,bad=0;step('Writing… Don’t touch the cable.',f0);if(!await fresh())throw new Err('The radio didn’t answer when writing should begin. Nothing was changed. Switch it off and on and choose Write radio again.');
+ while(k<OUT.length){const a=OUT[k];if(!(k&3))step('Writing… Don’t touch the cable.',f0+(f1-f0)*k/OUT.length);const r=await xf([0x57,a>>8,a&255,BL,...d.slice(a,a+BL)],1,1500,true);if(r[0]===6){k++;bad=0;continue}
+  // The same block once more in a new session, and then with two stop bits, as its maker's program has them
+  if(++bad>3||!await fresh(bad>1))throw new Err((k?`The radio took ${k} of ${OUT.length} blocks and then no more, so only a part is changed now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.`:'The radio took none of the blocks, so nothing was changed. Switch it off and on and choose Write radio again.')+`\n\nIf it happens again, this helps to find out why: block ${a.toString(16)}, answer ${r.length?hex(r):'none'}.`)}
+ step('Asking the radio again…',f1);await xf([0x45],1,1000,true);await nap(1000);if(!await enter(10))throw new Err('Everything was sent, but the radio didn’t answer afterwards, so it couldn’t be checked. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.')}
 // Channels and known settings come from the file; everything else stays as it is on the radio, and is compared as well afterwards
 const KNOWN=[...SETS.flatMap(([,R])=>R).filter(r=>r[1]!==null).map(at),[SIDE,0,8]];
 function plan(old){const want=old.slice();want.set(img.subarray(0,CEND));if(hasSet())for(const[a,l,n]of KNOWN){const k=(1<<n)-1<<l;want[a]=want[a]&~k|img[a]&k}
@@ -7991,21 +7996,29 @@ function settings(m){if(!hasSet())return page(m,el('h2',{textContent:'Settings'}
   el('p',{className:'note',textContent:'Not here: the squelch steps of each band. They are calibration, not a setting, and the backup has them.'}),el('p',{className:'note',textContent:'Write radio sends the settings together with the channels.'}))}
 /* ---------- cable ---------- */
 const HI=[0x50,0xbb,0xff,0x20,0x12,0x07,0x25],LOST='No answer from the radio. Switch it off, push the plug all the way in, switch it on, turn the volume up and wait until it shows its frequencies. No station should be on the air on the frequency it is on.';
-let head8=null,other='';const text=b=>String.fromCharCode(...b).replace(/[^ -~]+/g,' ').trim();
-// Its first answer is 8 bytes that end in DD, or 12 on some, with an 01 in between. They are the first 8 of the file
-async function knock(){other='';head8=null;await xf([],0,1,true);for(const b of HI){await xf([b],0,1);await nap(10)}
- if((await xf([],1,1000))[0]!==6)return false;let r=await xf([2],8,1000);if(r.length<8)return false;if(r[7]!==0xdd){const q=await xf([],4,400);r=new Uint8Array([r[0],r[3],r[5],r[7],...q]);if(r.length!==8||r[7]!==0xdd)return false}
- if((await xf([6],1,1000))[0]!==6)return false;head8=r;return true}
-async function one(a,n){const r=await xf([0x53,a>>8,a&255,n],n+4,1500,true);if(r.length!==n+4||r[0]!==0x58||r[1]!==a>>8||r[2]!==(a&255)||r[3]!==n)return null;return(await xf([6],1,1000))[0]===6?r.slice(4):null}
-async function rd(a,n=64){for(let t=0;t<8;t++){if(stop)throw new Err('');const r=await one(a,n);if(r)return r;await nap(600);if(await knock()&&a>=0x1ec0)await one(0x1e80,64)}
- throw new Err('The radio stopped answering. Switch it off and on, push the plug all the way in and try again.')}
+let head8=null,other='',owed=false,trace='';const text=b=>String.fromCharCode(...b).replace(/[^ -~]+/g,' ').trim(),hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ')||'nothing';
+// How far it came and what the radio sent, for the messages: without that nobody can tell why a radio wasn't read
+const seen=()=>trace&&`\n\nWhat the radio sent last: ${trace}`;
+// The seven bytes go in one piece, 10 ms apart, as CHIRP sends them; every other try without a pause, as the maker's program does. Its first answer is
+// 8 bytes that end in DD, or 12 on some, with an 01 in between. They are the first 8 of the file
+async function knock(t=0){other='';head8=null;owed=false;let r=await xf(HI,1,1000,true,t&1?0:10);trace='start: '+hex(r);if(r[0]!==6)return false;
+ r=await xf([2],8,1000);if(r.length===8&&r[7]!==0xdd)r=new Uint8Array([...r,...await xf([],4,400)]);trace+=', name: '+hex(r);if(r.length===12)r=new Uint8Array([r[0],r[3],r[5],...r.slice(7)]);if(r.length!==8||r[7]!==0xdd)return false;
+ const q=await xf([6],1,1000);trace+=', go: '+hex(q);if(q[0]!==6)return false;head8=r;return true}
+// After a block the radio gets 06 and answers with 06: some at once, some only together with the next answer. CHIRP and the maker's program never wait
+// for it before they go on, so a 06 in front of an answer is taken as that
+async function one(a,n){let r=await xf([0x53,a>>8,a&255,n],n+4,1500);if(r[0]===6&&r.length===n+4){const q=await xf([],1,300);r=new Uint8Array([...r.slice(1),...q])}
+ if(r.length!==n+4||r[0]!==0x58||r[1]!==a>>8||r[2]!==(a&255)||r[3]!==n){trace=`block ${a.toString(16)}: ${r.length} bytes, ${hex(r.slice(0,8))}`;return null}
+ owed=(await xf([6],1,owed?20:120))[0]!==6;await nap(10);return r.slice(4)}
+// A block that doesn't come is asked for once more. Then the radio is left alone until it is a radio again, and called anew
+async function rd(a,n=64){for(let t=0;t<7;t++){if(stop)throw new Err('');const r=await one(a,n);if(r)return r;await xf([],0,1,true);if(!t)continue;await nap(2000);if(await knock(t)&&a>=0x1ec0)await one(0x1e80,64)}
+ throw new Err('The radio stopped answering. Switch it off and on, push the plug all the way in and try again.'+seen())}
 // The upper block gives nonsense when it is read first, so another one goes before it
 const low=()=>rd(0x1e80);
 async function version(){await low();return text((await rd(0x1ec0)).slice(48,62))}
 const open=p=>api('/open?baud=9600&port='+encodeURIComponent(p)),bye=async()=>{try{await api('/close')}catch(e){}};
 async function mine(){const v=await version();if(!/^HN5RV/.test(v))other=v||'?';return!other}
-async function hello(p){await open(p);for(let t=0;t<8;t++){if(stop)throw new Err('');if(await knock()){if(await mine())return;throw new Err(`This radio answers like a UV-5R, but its firmware calls itself “${other}”, and not HN5RV as the UV-5RX3 does. Its memory may be laid out in another way, so it is left alone. Nothing was changed.`)}await nap(700)}throw new Err(LOST)}
-async function who(p){await open(p);for(let t=0;t<2;t++){if(stop)throw new Err('');if(await knock()){const m=await mine();await bye();return m?{fw:''}:null}await nap(500)}return null}
+async function hello(p){await open(p);for(let t=0;t<8;t++){if(stop)throw new Err('');if(await knock(t)){if(await mine())return;throw new Err(`This radio answers like a UV-5R, but its firmware calls itself “${other}”, and not HN5RV as the UV-5RX3 does. Its memory may be laid out in another way, so it is left alone. Nothing was changed.`)}await nap(t%3===2?2500:700)}throw new Err(LOST+seen())}
+async function who(p){await open(p);for(let t=0;t<2;t++){if(stop)throw new Err('');if(await knock(t)){const m=await mine();await bye();return m?{fw:''}:null}await nap(500)}return null}
 // Newer ones lose the byte at 0x1fcf when 64 bytes are read there, and everything behind it moves: then the last 64 are read in steps of 16
 async function part(a){if(a<0x1fc0)return rd(a);const d=await rd(a);if(d[15]!==255)return d;const r=new Uint8Array(64);for(let k=0;k<64;k+=16)r.set(await rd(a+k,16),k);return r}
 const BLOCKS=[...Array(0x60).keys()].map(k=>k*64).concat([0,1,2,3,4].map(k=>0x1ec0+k*64));
@@ -8014,9 +8027,13 @@ async function readAll(name,f0,f1){const d=new Uint8Array(SIZE);for(let k=0;k<BL
 // Only the blocks of 16 bytes that differ. In the upper block that can be two: start text and limits, each alone, as its maker's program sends them
 const diff=(a,b)=>{const r=[];for(let k=8;k<SIZE;k+=16)if(a.subarray(k,k+16).some((x,i)=>x!==b[k+i]))r.push(k);return r};
 async function put(d,B,f0,f1){for(let k=0;k<B.length;k++){const a=there(B[k]);if(!(k&3))step('Writing… Don’t touch the cable.',f0+(f1-f0)*k/B.length);
-  let r=await xf([0x58,a>>8,a&255,16,...d.slice(B[k],B[k]+16)],1,1500,true);if(r[0]!==6&&!k){await nap(700);if(await knock())r=await xf([0x58,a>>8,a&255,16,...d.slice(B[k],B[k]+16)],1,1500,true)}
-  if(r[0]!==6)throw new Err('The radio didn’t confirm a block, so only some of the changes are on it now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.')}
- step('Asking the radio again…',f1);await nap(1000)}
+  const b=[0x58,a>>8,a&255,16,...d.slice(B[k],B[k]+16)],send=async()=>{const n=owed?2:1,r=await xf(b,n,1500);owed=false;return r.length===n&&r.every(x=>x===6)};
+  let good=await send();if(!good&&!k){await nap(2000);if(await knock())good=await send()}
+  if(!good)throw new Err('The radio didn’t confirm a block, so only some of the changes are on it now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.')}
+ step('Asking the radio again…',f1);await nap(1000);await back()}
+// Some radios restart after a write. Then nothing is sent for a while, so that it isn't disturbed, and it is called with long pauses
+async function back(){if(await one(0x1e80,64))return;for(let t=0;t<5;t++){if(stop)throw new Err('');await nap(t?3000:4000);if(await knock(t)&&await one(0x1e80,64))return}
+ throw new Err('Everything was sent, but the radio didn’t answer afterwards, so it couldn’t be checked. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.'+seen())}
 // What the radio changes by itself when it starts again: the mode in use, the key lock and the VFOs, and the side in use, which is the highest bit at 42
 const LIVE=[...Array(5).keys()].map(k=>SET+43+k).concat([...Array(0x40).keys()].map(k=>0xf10+k));
 function plan(old){const want=old.slice(),range=(a,n)=>want.set(img.subarray(a,a+n),a);range(8,16*NCH);range(nm(0),16*NCH);

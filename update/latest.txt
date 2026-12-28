@@ -1,11 +1,11 @@
 KITSUNE-CPS-UPDATE 1
-version 2.76
-bundle KITSUNE-CPS-2.76.bundle 1331709 bdb11ec95830c255fe03b19e03c1ed3ea35dd9209dfdae7db7fb225c407cb10f
+version 2.77
+bundle KITSUNE-CPS-2.77.bundle 1333572 a7c30ad2c0aa791eaa7a9013a4caabecf9277a0991064aa0e4a1fbd0db791663
 fw rt4d KITSUNE v2.26
 fw rt752 MIKA v2.7
 fw rt890 MIKA v3.13
 fw uv60d KITSUNE v2.22
-note TD-M8S: writing changed. Reading a real one worked, but Write radio stopped with "The radio didn't confirm a block". Its maker's program always begins a new session with the radio before it writes. This program sent the channels in the one it had just read in, and now begins a new one too
-note TD-M8S: if the radio leaves a block unanswered, the program connects again and goes on from there, instead of giving up at once
-note TD-M8S: if it stops all the same, the message says how many blocks the radio took. When it took none, nothing on the radio was changed
-note The new writing was tried with a simulated radio that behaves the same way, and gave the same error before. It isn't confirmed on a real TD-M8S yet
+note UV-5RX3: reading and writing should work now. On a real one, 2.72 got no further than the start: the light came on, and nothing was read. After each block the program waited for a short OK from the radio, which CHIRP and its maker's program never wait for. A simulated radio that keeps its OK until the next request failed in the same way, and now works
+note UV-5RX3: the program calls the radio with the same timing as CHIRP, and every other try as its maker's program does
+note UV-5RX3: after a write the check gives the radio time to start again. If it still can't be read, the message says what the radio sent last. Nothing is written when reading fails
+note Tried with simulated radios, and compared with CHIRP's own code on the cable. Not yet confirmed on a real UV-5RX3

@@ -9,7 +9,7 @@ def radio(n, mem, **env):
     while not os.path.exists(n + '.pty') or not rd(n + '.pty'): time.sleep(.05)
     return L, open(n + '.pty').read()
 broken = bytearray(a); broken[0x1908:0x1948] = a[0x1909:0x1948] + b'\x80'  # the limits moved by one byte, as a wrong write leaves them
-R = {k: radio(k, a, **e) for k, e in {'good': {'DEAF': '1', 'DROP': '1'}, 'old': {'LONG': '1'}, 'other': {'FW': 'N5R340B'}, 'cut': {'CUT': '4', 'DROP': '1'}, 'lose': {'LOSE': '1'}, 'gone': {'SHORT': '40', 'DROP': '1'}, 'dead': {'DEAF': '999'}}.items()}
+R = {k: radio(k, a, **e) for k, e in {'good': {'DEAF': '1', 'DROP': '1'}, 'old': {'LONG': '1'}, 'late': {'ACK': 'late', 'DROP': '1', 'GAP': '30'}, 'boots': {'REBOOT': '7', 'ACK': 'late'}, 'gone after': {'REBOOT': '90'}, 'slow': {'ACK': 'late', 'LONG': '1', 'DEAF': '2'}, 'mute': {'SHORT': '1', 'DEAF': '0', 'ACK': 'late'}, 'other': {'FW': 'N5R340B'}, 'cut': {'CUT': '4', 'DROP': '1'}, 'lose': {'LOSE': '1'}, 'gone': {'SHORT': '40', 'DROP': '1'}, 'dead': {'DEAF': '999'}}.items()}
 R['hurt'] = radio('hurt', bytes(broken)); KNOWN = {*range(8, 0x808), *range(0x1008, 0x1808), *range(0xb08, 0xbf8), *range(0xc88, 0xcc8), *range(0xe28, 0xe58), *range(0xf10, 0xf50), *range(0x1828, 0x1836), *range(0x1908, 0x1918)}
 odd = bytes(v if i < 8 or i in KNOWN or 0x1838 <= i < 0x1848 else v ^ 0x11 for i, v in enumerate(a)); R['odd'] = radio('odd', odd)  # as another state, or an unlock, may leave what isn't known
 R['tx220'] = radio('tx220', a[:0x190b] + b'\x01\x74' + a[0x190d:], DROP='1')
@@ -32,7 +32,7 @@ with sync_playwright() as P:
         n = pg.evaluate("(async()=>{const F=new Uint8Array(await new Blob(R.build(img)).arrayBuffer());return RADIOS.filter(r=>r!==R&&(r.parse(new Uint8Array(img))||r.parse(F))).map(r=>r.id)})()"); ok('no other radio takes the file', n == [], n)
     two = bytearray(a); two[0x190b:0x190d] = b'\x01\x74'; ok('a UV-5R without 1.25 m isn’t taken', not pg.evaluate("x=>!!R.parse(new Uint8Array(x))", list(two)))
     openf(IMGS[0]); t = time.time(); cable('Read radio', 'good'); pg.wait_for_selector('#dlg', state='hidden', timeout=90000); ok('read exactly, though it loses a byte, %.1f s' % (time.time() - t), img() == a, [hex(i) for i in range(N) if img()[i] != a[i]][:9]); ok('nothing the radio doesn’t expect', *clean('good'))
-    for k in ('old', 'gone'): cable('Read radio', k); pg.wait_for_selector('#dlg', state='hidden', timeout=90000); ok('read exactly: ' + k, img() == a)
+    for k in ('old', 'late', 'slow', 'mute', 'gone'): cable('Read radio', k); pg.wait_for_selector('#dlg', state='hidden', timeout=90000); ok('read exactly: ' + k, img() == a)
     q = pg.evaluate("""()=>{const s=img.slice(),r=[];for(const t of['','67.0','100.0','254.1','D023N','D645N','D754N','D023I','D754I']){setCh(5,{...getCh(5),txt:t,rxt:''});r.push([t,getCh(5).txt,rd16(8+80+10)])}img.set(s);return r}""")
     ok('tones as CHIRP and the maker’s program number them', all(x[0] == x[1] for x in q) and [x[2] for x in q] == [0, 670, 1000, 2541, 1, 94, 105, 106, 210], q)
     q = pg.evaluate("['GMRS 15','GMRS 15R','NOAA WX7','a very long name','Test 1'].map(n=>R.fit({...newCh(),name:n}).name)"); ok('names', q == ['GMRS 15', 'GMRS15R', 'NOAAWX7', 'A VERY', 'TEST 1'], q)
@@ -56,14 +56,15 @@ with sync_playwright() as P:
     pg.get_by_label('VFO A: frequency').fill('190'); pg.get_by_label('VFO A: frequency').press('Tab'); ok('a frequency it can’t do is refused', img() == w)
     pg.evaluate("()=>{const F=free(R.nch,hasCh);window.F=F;setCh(F,{name:'New rpt',rx:22408000,tx:22248000,perm:0,mode:'FM',narrow:true,rxt:'D645I',txt:'100.0',high:false,mid:false,scan:false,busy:true,pid:1,code:3});const c=getCh(1);c.perm=1;setCh(1,c);R.swapCh(0,2);R.delCh(3);touch();draw()}")
     w = img(); q = pg.evaluate("[8+16*F,0x1008+16*F]"); ok('a 1.25 m channel, byte for byte', w[q[0]:q[0] + 16] == bytes.fromhex('0080402200802422') + bytes([199, 0, 0xe8, 3, 3, 0, 1, 9]) and w[q[1]:q[1] + 7] == b'NEW RPT', w[q[0]:q[0] + 16].hex()); open('edited.img', 'wb').write(built())
-    for k in ('good', 'old', 'lose'):
+    for k in ('good', 'old', 'late', 'slow', 'boots', 'lose'):
         t = time.time(); cable('Write radio', k); r = fin(); W = re.findall('wrote (\\w+)', open(k + '.log').read()); print('     %.1f s, %d blocks' % (time.time() - t, len(W)))
         ok('written and checked: ' + k, 'without a difference' in r, r); g = rd(k + '.out'); ok('the radio holds what was edited, the rest untouched: ' + k, g == w, [hex(i) for i in range(N) if g[i] != w[i]]); ok('nothing the radio doesn’t expect: ' + k, *clean(k)); ok('in the upper block only text and limits: ' + k, {x for x in W if int(x, 16) >= 0x1800} == {'1ee0', '1fc0'}, W)
         cable('Write radio', k); r = fin(); ok('a second time there is nothing to write', 'Nothing to write' in r, r)
     cable('Write radio', 'odd'); r = fin(); g = rd('odd.out'); ok('what isn’t known stays as the radio has it', 'without a difference' in r and all(g[i] == odd[i] for i in range(N) if i not in KNOWN) and g[8:0x808] == w[8:0x808], r)
+    cable('Write radio', 'gone after'); r = fin(); ok('a radio that stays silent after the write: said, and what to do', 'Everything was sent' in r and rd('gone after.out') == w, r)
     cable('Write radio', 'other'); r = fin(); ok('a radio with other firmware is left alone', 'N5R340B' in r and not os.path.exists('other.out'), r)
     cable('Write radio', 'cut'); r = fin(); ok('a write that breaks off is said', 'didn’t confirm' in r, r); cable('Write radio', 'cut'); r = fin(); ok('and repeated', 'without a difference' in r and rd('cut.out') == w, r)
-    cable('Read radio', 'dead'); r = fin(); ok('no answer', 'No answer' in r, r); ok('backups of what was there', any(rd('store/' + f)[:N] == a for f in os.listdir('store')))
+    cable('Read radio', 'dead'); r = fin(); ok('no answer, and what was heard', 'No answer' in r and 'What the radio sent last: start: nothing' in r, r); ok('backups of what was there', any(rd('store/' + f)[:N] == a for f in os.listdir('store')))
     # 1.25 m comes back
     cable('Read radio', 'tx220'); pg.wait_for_selector('#dlg', state='hidden', timeout=90000); tab('Channels'); pg.evaluate("()=>{setCh(100,{...newCh(),name:'X',rx:22350000,tx:22350000});draw();pick(100)}"); ok('says that 1.25 m is outside the limits', 'won’t transmit here' in pg.inner_text('aside'), pg.inner_text('aside')); tab('Settings'); pg.get_by_label('2 m and 1.25 m', exact=True).select_option('136-260'); cable('Write radio', 'tx220'); r = fin(); ok('and brings it back', 'without a difference' in r and rd('tx220.out')[0x1908:0x1913] == a[0x1908:0x1913], r)
     open('broken.img', 'wb').write(bytes(broken) + rd(IMGS[0])[N:]); openf('broken.img'); tab('Settings'); ok('damaged limits in a file are said', 'damaged' in pg.inner_text('.page')); cable('Write radio', 'old'); r = fin(); ok('and not written', rd('old.out')[0x1908:] == w[0x1908:], r)

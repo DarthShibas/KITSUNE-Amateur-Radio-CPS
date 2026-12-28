@@ -296,7 +296,7 @@ sub ser_open {
 
 # Send, then collect exactly n bytes or what came before the time ran out
 sub ser_xfer {
-	my ($out, $n, $ms, $flush) = @_;
+	my ($out, $n, $ms, $flush, $gap) = @_;	# gap: milliseconds between the bytes, for radios that want them one by one
 	return (undef, 'The cable is not open.') unless defined $fd;
 	POSIX::tcflush($fd, POSIX::TCIFLUSH()) if $flush;
 	my $end = time + 5;
@@ -304,8 +304,8 @@ sub ser_xfer {
 		my $w = '';
 		vec($w, $fd, 1) = 1;
 		select(undef, $w, undef, 0.2);
-		my $k = POSIX::write($fd, $out, length($out) > 256 ? 256 : length $out);
-		if (defined $k && $k > 0) { substr($out, 0, $k) = ''; $end = time + 5 }
+		my $k = POSIX::write($fd, $out, $gap ? 1 : length($out) > 256 ? 256 : length $out);
+		if (defined $k && $k > 0) { substr($out, 0, $k) = ''; $end = time + 5; sleep $gap / 1000 if $gap }
 		elsif (!defined $k && !$!{EAGAIN} && !$!{EINTR}) { my $e = "$!"; ser_close(); return (undef, "The cable stopped working: $e") }
 		if (time > $end) { return (undef, 'The cable takes no data.') }
 	}
@@ -417,7 +417,7 @@ sub handle {
 	if ($path eq '/xfer') {
 		my ($n, $ms) = (int(arg($q, 'n') || 0), int(arg($q, 'ms') || 1000));
 		return fail($c, 'bad request') if $n < 0 || $n > 70000 || $ms < 1 || $ms > 60000;
-		my ($in, $e) = ser_xfer($body, $n, $ms, arg($q, 'f'));
+		my ($in, $e) = ser_xfer($body, $n, $ms, arg($q, 'f'), arg($q, 'gap') =~ /^(\d\d?)$/ ? $1 : 0);
 		return defined $in ? reply($c, '200 OK', 'application/octet-stream', $in) : fail($c, $e);
 	}
 	if ($path eq '/backup') {	# a copy of what was on the radio, before anything is written to it

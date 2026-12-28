@@ -3,6 +3,14 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.77
+
+- **UV-5RX3: reading and writing should work now.** On a real one, 2.72 got no further than the start: the light came on, and nothing was read. After each block the program waited for
+  a short OK from the radio, which CHIRP and its maker's program never wait for. A simulated radio that keeps its OK until the next request failed in the same way, and now works
+- **UV-5RX3:** the program calls the radio with the same timing as CHIRP, and every other try as its maker's program does
+- **UV-5RX3:** after a write the check gives the radio time to start again. If it still can't be read, the message says what the radio sent last. Nothing is written when reading fails
+- Tried with simulated radios, and compared with CHIRP's own code on the cable. Not yet confirmed on a real UV-5RX3
+
 ## CPS 2.76
 
 - **TD-M8S: writing changed.** Reading a real one worked, but Write radio stopped with "The radio didn't confirm a block". Its maker's program always begins a

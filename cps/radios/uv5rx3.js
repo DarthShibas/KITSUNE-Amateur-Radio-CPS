@@ -72,21 +72,29 @@ function settings(m){if(!hasSet())return page(m,el('h2',{textContent:'Settings'}
   el('p',{className:'note',textContent:'Not here: the squelch steps of each band. They are calibration, not a setting, and the backup has them.'}),el('p',{className:'note',textContent:'Write radio sends the settings together with the channels.'}))}
 /* ---------- cable ---------- */
 const HI=[0x50,0xbb,0xff,0x20,0x12,0x07,0x25],LOST='No answer from the radio. Switch it off, push the plug all the way in, switch it on, turn the volume up and wait until it shows its frequencies. No station should be on the air on the frequency it is on.';
-let head8=null,other='';const text=b=>String.fromCharCode(...b).replace(/[^ -~]+/g,' ').trim();
-// Its first answer is 8 bytes that end in DD, or 12 on some, with an 01 in between. They are the first 8 of the file
-async function knock(){other='';head8=null;await xf([],0,1,true);for(const b of HI){await xf([b],0,1);await nap(10)}
- if((await xf([],1,1000))[0]!==6)return false;let r=await xf([2],8,1000);if(r.length<8)return false;if(r[7]!==0xdd){const q=await xf([],4,400);r=new Uint8Array([r[0],r[3],r[5],r[7],...q]);if(r.length!==8||r[7]!==0xdd)return false}
- if((await xf([6],1,1000))[0]!==6)return false;head8=r;return true}
-async function one(a,n){const r=await xf([0x53,a>>8,a&255,n],n+4,1500,true);if(r.length!==n+4||r[0]!==0x58||r[1]!==a>>8||r[2]!==(a&255)||r[3]!==n)return null;return(await xf([6],1,1000))[0]===6?r.slice(4):null}
-async function rd(a,n=64){for(let t=0;t<8;t++){if(stop)throw new Err('');const r=await one(a,n);if(r)return r;await nap(600);if(await knock()&&a>=0x1ec0)await one(0x1e80,64)}
- throw new Err('The radio stopped answering. Switch it off and on, push the plug all the way in and try again.')}
+let head8=null,other='',owed=false,trace='';const text=b=>String.fromCharCode(...b).replace(/[^ -~]+/g,' ').trim(),hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ')||'nothing';
+// How far it came and what the radio sent, for the messages: without that nobody can tell why a radio wasn't read
+const seen=()=>trace&&`\n\nWhat the radio sent last: ${trace}`;
+// The seven bytes go in one piece, 10 ms apart, as CHIRP sends them; every other try without a pause, as the maker's program does. Its first answer is
+// 8 bytes that end in DD, or 12 on some, with an 01 in between. They are the first 8 of the file
+async function knock(t=0){other='';head8=null;owed=false;let r=await xf(HI,1,1000,true,t&1?0:10);trace='start: '+hex(r);if(r[0]!==6)return false;
+ r=await xf([2],8,1000);if(r.length===8&&r[7]!==0xdd)r=new Uint8Array([...r,...await xf([],4,400)]);trace+=', name: '+hex(r);if(r.length===12)r=new Uint8Array([r[0],r[3],r[5],...r.slice(7)]);if(r.length!==8||r[7]!==0xdd)return false;
+ const q=await xf([6],1,1000);trace+=', go: '+hex(q);if(q[0]!==6)return false;head8=r;return true}
+// After a block the radio gets 06 and answers with 06: some at once, some only together with the next answer. CHIRP and the maker's program never wait
+// for it before they go on, so a 06 in front of an answer is taken as that
+async function one(a,n){let r=await xf([0x53,a>>8,a&255,n],n+4,1500);if(r[0]===6&&r.length===n+4){const q=await xf([],1,300);r=new Uint8Array([...r.slice(1),...q])}
+ if(r.length!==n+4||r[0]!==0x58||r[1]!==a>>8||r[2]!==(a&255)||r[3]!==n){trace=`block ${a.toString(16)}: ${r.length} bytes, ${hex(r.slice(0,8))}`;return null}
+ owed=(await xf([6],1,owed?20:120))[0]!==6;await nap(10);return r.slice(4)}
+// A block that doesn't come is asked for once more. Then the radio is left alone until it is a radio again, and called anew
+async function rd(a,n=64){for(let t=0;t<7;t++){if(stop)throw new Err('');const r=await one(a,n);if(r)return r;await xf([],0,1,true);if(!t)continue;await nap(2000);if(await knock(t)&&a>=0x1ec0)await one(0x1e80,64)}
+ throw new Err('The radio stopped answering. Switch it off and on, push the plug all the way in and try again.'+seen())}
 // The upper block gives nonsense when it is read first, so another one goes before it
 const low=()=>rd(0x1e80);
 async function version(){await low();return text((await rd(0x1ec0)).slice(48,62))}
 const open=p=>api('/open?baud=9600&port='+encodeURIComponent(p)),bye=async()=>{try{await api('/close')}catch(e){}};
 async function mine(){const v=await version();if(!/^HN5RV/.test(v))other=v||'?';return!other}
-async function hello(p){await open(p);for(let t=0;t<8;t++){if(stop)throw new Err('');if(await knock()){if(await mine())return;throw new Err(`This radio answers like a UV-5R, but its firmware calls itself “${other}”, and not HN5RV as the UV-5RX3 does. Its memory may be laid out in another way, so it is left alone. Nothing was changed.`)}await nap(700)}throw new Err(LOST)}
-async function who(p){await open(p);for(let t=0;t<2;t++){if(stop)throw new Err('');if(await knock()){const m=await mine();await bye();return m?{fw:''}:null}await nap(500)}return null}
+async function hello(p){await open(p);for(let t=0;t<8;t++){if(stop)throw new Err('');if(await knock(t)){if(await mine())return;throw new Err(`This radio answers like a UV-5R, but its firmware calls itself “${other}”, and not HN5RV as the UV-5RX3 does. Its memory may be laid out in another way, so it is left alone. Nothing was changed.`)}await nap(t%3===2?2500:700)}throw new Err(LOST+seen())}
+async function who(p){await open(p);for(let t=0;t<2;t++){if(stop)throw new Err('');if(await knock(t)){const m=await mine();await bye();return m?{fw:''}:null}await nap(500)}return null}
 // Newer ones lose the byte at 0x1fcf when 64 bytes are read there, and everything behind it moves: then the last 64 are read in steps of 16
 async function part(a){if(a<0x1fc0)return rd(a);const d=await rd(a);if(d[15]!==255)return d;const r=new Uint8Array(64);for(let k=0;k<64;k+=16)r.set(await rd(a+k,16),k);return r}
 const BLOCKS=[...Array(0x60).keys()].map(k=>k*64).concat([0,1,2,3,4].map(k=>0x1ec0+k*64));
@@ -95,9 +103,13 @@ async function readAll(name,f0,f1){const d=new Uint8Array(SIZE);for(let k=0;k<BL
 // Only the blocks of 16 bytes that differ. In the upper block that can be two: start text and limits, each alone, as its maker's program sends them
 const diff=(a,b)=>{const r=[];for(let k=8;k<SIZE;k+=16)if(a.subarray(k,k+16).some((x,i)=>x!==b[k+i]))r.push(k);return r};
 async function put(d,B,f0,f1){for(let k=0;k<B.length;k++){const a=there(B[k]);if(!(k&3))step('Writing… Don’t touch the cable.',f0+(f1-f0)*k/B.length);
-  let r=await xf([0x58,a>>8,a&255,16,...d.slice(B[k],B[k]+16)],1,1500,true);if(r[0]!==6&&!k){await nap(700);if(await knock())r=await xf([0x58,a>>8,a&255,16,...d.slice(B[k],B[k]+16)],1,1500,true)}
-  if(r[0]!==6)throw new Err('The radio didn’t confirm a block, so only some of the changes are on it now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.')}
- step('Asking the radio again…',f1);await nap(1000)}
+  const b=[0x58,a>>8,a&255,16,...d.slice(B[k],B[k]+16)],send=async()=>{const n=owed?2:1,r=await xf(b,n,1500);owed=false;return r.length===n&&r.every(x=>x===6)};
+  let good=await send();if(!good&&!k){await nap(2000);if(await knock())good=await send()}
+  if(!good)throw new Err('The radio didn’t confirm a block, so only some of the changes are on it now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.')}
+ step('Asking the radio again…',f1);await nap(1000);await back()}
+// Some radios restart after a write. Then nothing is sent for a while, so that it isn't disturbed, and it is called with long pauses
+async function back(){if(await one(0x1e80,64))return;for(let t=0;t<5;t++){if(stop)throw new Err('');await nap(t?3000:4000);if(await knock(t)&&await one(0x1e80,64))return}
+ throw new Err('Everything was sent, but the radio didn’t answer afterwards, so it couldn’t be checked. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.'+seen())}
 // What the radio changes by itself when it starts again: the mode in use, the key lock and the VFOs, and the side in use, which is the highest bit at 42
 const LIVE=[...Array(5).keys()].map(k=>SET+43+k).concat([...Array(0x40).keys()].map(k=>0xf10+k));
 function plan(old){const want=old.slice(),range=(a,n)=>want.set(img.subarray(a,a+n),a);range(8,16*NCH);range(nm(0),16*NCH);
