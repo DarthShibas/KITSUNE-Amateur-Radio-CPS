@@ -4,7 +4,7 @@
 // The cable commands are those of the radio's firmware (factory and the open ones that come from it).
 (()=>{
 'use strict';
-const NCH=200,SIZE=0x2000,AT=0xd60,NM=0xf50,CAL=0x1e00,FMF=0xe40,FMN=0x1d00,FMF2=0x1cd0,FMN2=0x1c00,NFM=40,o=i=>16*i,nm=i=>NM+16*i;
+const NCH=200,SIZE=0x2000,AT=0xd60,NM=0xf50,CAL=0x1e00,FMF=0xe40,FMN=0x1d00,FMF2=0x1cd0,FMN2=0x1c00,ZM=0x1dd0,NFM=40,o=i=>16*i,nm=i=>NM+16*i;
 const T=[670,693,719,744,770,797,825,854,885,915,948,974,1000,1035,1072,1109,1148,1188,1230,1273,1318,1365,1413,1462,1514,1567,1598,1622,1655,1679,1713,1738,1773,1799,1835,1862,1899,1928,1966,1995,2035,2065,2107,2181,2257,2291,2336,2418,2503,2541];
 const MODES=['FM','AM','USB'],top=[10800000,13700000,17400000,35000000,40000000,47000000],band=f=>{const k=top.findIndex(t=>f<t);return k<0?6:k};
 // KITSUNE on the radio leaves its mark behind the settings: then there is a third scan list, and everything outside the US amateur bands and GMRS
@@ -37,13 +37,16 @@ const dupCh=(i,j)=>{img.copyWithin(o(j),o(i),o(i)+16);img.copyWithin(nm(j),nm(i)
 const KB=0x1be0,kit3=m=>kit(m)&&m[KB+15]===76,kit2=m=>kit(m)&&m[KB+15]===75||kit3(m);
 const gbit=([a,l=0,n=8])=>img[a]>>l&(1<<n)-1,pbit=([a,l=0,n=8],v)=>{const k=(1<<n)-1<<l;img[a]=img[a]&~k|v<<l&k};
 const each=(a,b,f)=>{const r=[];for(let i=a;i<=b;i++)r.push([i,f(i)]);return r},secs=t=>t<60?t+' s':t%60?`${Math.floor(t/60)} min ${t%60} s`:t/60+' min';
-const LV=['Off','Sound','Screen','Both'],ZN=[[5,'All channels'],[1,'Zone 1'],[2,'Zone 2'],[3,'Zone 3'],[4,'Zones 1, 2 and 3'],[0,'Channels in no zone']];
+const LV=['Off','Sound','Screen','Both'];
+// Names of the zones, 10 letters, with a Z in the last of 16 bytes: something older may be there. KITSUNE v2.22 shows them
+const zown=z=>kit3(img)&&img[ZM+16*z+15]===90?gname(ZM+16*z,10).trim():'',zname=z=>zown(z)||'Zone '+(z+1),zset=(z,v)=>{const a=ZM+16*z;v=plain(v).slice(0,10).trim();img.fill(255,a,a+16);if(v){pname(a,10,v,0);img[a+15]=90}},
+ ZN=()=>[[5,'All channels'],...[0,1,2].map(z=>[z+1,zname(z)]),[4,'Zones 1, 2 and 3'],[0,'Channels in no zone']];
 const L=t=>t.map((x,i)=>[i,x]);
 // heading, rows: name, number in the radio's menu, where, choices (0: on or off); or functions to read and set it
 const EX=(l,n)=>[KB+14,l,n],EXB=l=>[()=>gbit(EX(l,1))?0:1,0,v=>pbit(EX(l,1),v?0:1)];	// v2.1's own three settings: 0 is the standard, so the two switches are kept the other way round
 // The tone at the start has two bits since v2.12: 1 on, 2 off. 0: as it was before, with the start picture 0 and 1
 const TONE=v=>{const b=[KB+14,6,2];if(v===undefined)return gbit(b)?gbit(b)===1:img[0xe97]<2;pbit(b,v?1:2);if(img[0xe97]===1)img[0xe97]=4};
-const SETS=()=>[['Receiving',[['Squelch',1,[0xe71],L(['0 (open)',1,2,3,4,5,6,7,8,9])],['Zone',15,()=>gbit([0xf18]),ZN,v=>{pbit([0xf18],v);pbit([0xe7f,4,3],v)}],
+const SETS=()=>[['Receiving',[['Squelch',1,[0xe71],L(['0 (open)',1,2,3,4,5,6,7,8,9])],['Zone',15,()=>gbit([0xf18]),ZN(),v=>{pbit([0xf18],v);pbit([0xe7f,4,3],v)}],
   ['Scan resumes',16,[0xe95],[[8,'After the signal'],[81,'After 5 seconds'],[0,'Never: stays on a signal']],0,i=>i<81?i/4+' s after the signal':'After '+secs((i-80)*5)],
   ['Dual watch',17,()=>(img[0xe7c]>0&&img[0xe7c]<3?1:0)|(img[0xe7a]>0&&img[0xe7a]<3?2:0),[[0,'Off'],[1,'On, answers where it was heard'],[3,'On, transmits on the main side'],[2,'Cross band: transmits on one side, receives on the other']],v=>{const t=(img[0xeab]===1?1:0)+1;img[0xe7c]=v&1?t:0;img[0xe7a]=v&2?t:0}],
   ['Weather alert',18,[0xe73],0],['Call channel',37,[0xe70],[...all(NCH,hasCh).map(i=>[i,`${i+1}  ${gname(nm(i),10)}`])]],['Receives 350 to 400 MHz','hidden',[0xf45],0]]],
@@ -81,10 +84,11 @@ function buttons(m){if(!kit2(img))return need(m,'Buttons','v2.0');
 /* ---------- zones ---------- */
 function zones(m){const n=NL(),k2=kit2(img);page(m,el('h2',{textContent:'Zones'}),
   el('p',{textContent:'A zone is a group of channels. Choose one on the radio, and ▲ ▼, the channel list and the scan stay inside it. Typing a channel number always works. A channel can be in several zones, or in none.'}),
-  ...[0,1,2].slice(0,n).flatMap(z=>{const M=inList(z);return[el('h2',{textContent:`Zone ${z+1}  (${M.length})`}),el('fieldset',{},...field('Channels, such as 1-20, 35',inp(ranges(M),v=>{const S=slots(v,NCH);if(!S)return false;
+  el('p',{textContent:`A zone has no limit of its own. The radio has ${NCH} channels in all, and ${all(NCH,hasCh).length} are used.`}),
+  ...[0,1,2].slice(0,n).flatMap(z=>{const M=inList(z);return[el('h2',{textContent:`${zown(z)?z+1+'  ':''}${zname(z)}  (${M.length})`}),el('fieldset',{},...(kit3(img)?field('Name',inp(zown(z),v=>{zset(z,v);touch();draw()},{maxLength:10,placeholder:'Zone '+(z+1)})):[]),...field('Channels, such as 1-20, 35',inp(ranges(M),v=>{const S=slots(v,NCH);if(!S)return false;
     for(const i of all(NCH,hasCh)){const c=getCh(i),l=S.has(i)?c.lists|1<<z:c.lists&~(1<<z);if(l!==c.lists){c.lists=l;c.scan=l>0;setCh(i,c)}}touch();draw()})))]}),
   ...(k2?[el('h2',{textContent:'Chosen now'}),el('fieldset',{},...field('Zone  (menu 15)',ctl(SETS()[0][1][1])))]:[]),
-  el('p',{className:'note',textContent:k2?'No channel needs a zone. On the radio, hold * for the list of zones: All channels is always there.':'Zones are the scan lists of this radio. With KITSUNE v2.0 they also keep ▲ ▼ and the channel list inside the zone.'}))}
+  el('p',{className:'note',textContent:k2?'No channel needs a zone. On the radio, hold * for the list of zones: All channels is always there.'+(kit3(img)?' The names show on the radio from KITSUNE v2.22 on.':''):'Zones are the scan lists of this radio. With KITSUNE v2.0 they also keep ▲ ▼ and the channel list inside the zone.'}))}
 const inList=l=>all(NCH,hasCh).filter(i=>getCh(i).lists>>l&1);
 /* ---------- files ---------- */
 const looks=d=>{let ok=0,bad=0;for(let i=0;i<NCH;i++){const f=(d[16*i]|d[16*i+1]<<8|d[16*i+2]<<16|d[16*i+3]<<24)>>>0;if((d[AT+i]&7)>6||f===0xffffffff)continue;f>=1800000&&f<=130000000?ok++:bad++}return bad<=2};
@@ -109,9 +113,9 @@ async function rd(a,n){for(let t=0;t<4;t++){const r=await cmd(0x51b,[...le(a),n,
 async function wr(a,d){if(a+d.length>CAL&&!(a===0x1ff0&&d.length===8)||d.length&7||a&7)throw new Err('That part of the memory is never written.');for(let t=0;t<4;t++){const r=await cmd(0x51d,[...le(a),d.length,1,...STAMP,...d],2500);if(r&&r[0]===0x1e&&r[1]===5&&(r[4]|r[5]<<8)===a)return;await cmd(0x514,STAMP,500)}throw new Err('The radio didn’t confirm a block. Choose Write radio again.')}
 async function readAll(name,f0,f1){const d=new Uint8Array(SIZE);for(let a=0;a<SIZE;a+=128){if(stop)throw new Err('');step(name,f0+(f1-f0)*a/SIZE);d.set(await rd(a,128),a)}if(!looks(d))throw new Err('What the radio sent doesn’t look like a UV60D’s memory, so it is left alone.');return d}
 // Channels, zones, names and, with KITSUNE on both sides, its settings. The locks, the VFOs and the calibration stay as they are on the radio
-const PARTS=[['Channels',0,16*NCH],['Zones',AT,NCH],['Names',NM,16*NCH],['FM stations',FMF,40],['FM station names',FMN,200],['FM stations 21 to 40',FMF2,40],['FM station names 21 to 40',FMN2,200]];
+const PARTS=[['Channels',0,16*NCH],['Zones',AT,NCH],['Names',NM,16*NCH],['FM stations',FMF,40],['FM station names',FMN,200],['FM stations 21 to 40',FMF2,40],['FM station names 21 to 40',FMN2,200],['Zone names',ZM,48]];
 function plan(old){if(!kit(old)&&kit(img))for(let i=0;i<NCH;i++)if(hasCh(i))img[AT+i]&=0xf7;	// the third scan list is KITSUNE's
- return PARTS.filter(p=>p[1]===FMF2||p[1]===FMN2?kit3(old)&&kit3(img):p[1]!==FMN||kit(old)).map(([name,at,n])=>{const want=img.slice(at,at+n),L=[];for(let k=0;k<n;k+=8)if(want.subarray(k,k+8).some((x,i)=>x!==old[at+k+i])){const e=L[L.length-1];e&&e[1]===k&&k+8-e[0]<=64?e[1]=k+8:L.push([k,k+8])}
+ return PARTS.filter(p=>p[1]===FMF2||p[1]===FMN2||p[1]===ZM?kit3(old)&&kit3(img):p[1]!==FMN||kit(old)).map(([name,at,n])=>{const want=img.slice(at,at+n),L=[];for(let k=0;k<n;k+=8)if(want.subarray(k,k+8).some((x,i)=>x!==old[at+k+i])){const e=L[L.length-1];e&&e[1]===k&&k+8-e[0]<=64?e[1]=k+8:L.push([k,k+8])}
  return{name,size:n,L,write:async(a,b)=>{for(let k=0;k<L.length;k++){step('Writing…',a+(b-a)*k/L.length);await wr(at+L[k][0],want.subarray(L[k][0],L[k][1]))}},good:now=>want.every((x,i)=>x===now[at+i])}}).filter(t=>t.L.length).concat(setPlan(old))}
 function setPlan(old){if(!kit(old)||!kit(img))return[];const M=mask(kit2(old)&&kit2(img)),want=old.slice(),same=m=>[...M].every(([a,k])=>!((m[a]^want[a])&k));for(const[a,k]of M)want[a]=old[a]&~k|img[a]&k;
  const B=[...new Set([...M.keys()].map(a=>a&~7))].sort((a,b)=>a-b).filter(b=>want.subarray(b,b+8).some((x,i)=>x!==old[b+i]));
@@ -141,17 +145,19 @@ addRadio({id:'uv60d',name:'KSUN UV60D',short:'UV60D',nch:NCH,nameLen:10,ext:'.im
  startNote:'Switch the radio on normally and plug in the cable. No keys to hold.',fileHint:'A UV60D .img file starts at 8,192 bytes.',
  how:'Switch the radio on normally, with no keys held, and then push the plug in firmly. With the plug in first, the radio may not start.',after:'The radio restarts by itself.',
  blank(){return new Uint8Array(SIZE).fill(255)},parse,build,summary:()=>`${all(NCH,hasCh).length} channels${ver?', firmware '+ver:''}.`,
- hasCh,getCh,setCh,delCh,swapCh,dupCh,sets:()=>[0,1,2].slice(0,NL()).map(l=>({name:'Zone '+(l+1),m:inList(l)})).filter(z=>z.m.length),names:()=>['',''],byName(){},dmrRows:()=>[],
- side(c,up){return[el('div',{className:'ticks'},el('span',{textContent:'Zones'}),...[0,1,2].slice(0,NL()).map(l=>el('label',{},el('input',{type:'checkbox',checked:!!(c.lists>>l&1),onchange(e){c.lists=c.lists&~(1<<l)|(e.target.checked?1<<l:0);c.scan=c.lists>0;up()}}),'Zone '+(l+1))))]},
+ hasCh,getCh,setCh,delCh,swapCh,dupCh,sets:()=>[0,1,2].slice(0,NL()).map(l=>({name:zname(l),m:inList(l)})).filter(z=>z.m.length),names:()=>['',''],byName(){},dmrRows:()=>[],
+ side(c,up){return[el('div',{className:'ticks'},el('span',{textContent:'Zones'}),...[0,1,2].slice(0,NL()).map(l=>el('label',{},el('input',{type:'checkbox',checked:!!(c.lists>>l&1),onchange(e){c.lists=c.lists&~(1<<l)|(e.target.checked?1<<l:0);c.scan=c.lists>0;up()}}),zname(l))))]},
  notes(c){const n=[];if(tout(c.rxt)===null||tout(c.txt)===null)n.push('This radio has the standard tones only.');if(c.mode!=='FM')n.push(c.mode+' is receive only.');else if(c.perm!==1&&c.tx>=10800000&&c.tx<13700000)n.push('The radio never transmits in the air band.');return n},
  fit(c){if(!MODES.includes(c.mode))return c.mode+', which this radio can’t do';if(c.rx<1800000||c.rx>130000000||c.rx>62000000&&c.rx<84000000)return'outside this radio’s range';if(tout(c.rxt)===null||tout(c.txt)===null)return'a tone this radio doesn’t have';return{...c,name:plain(c.name).slice(0,10).trimEnd()}},
- picker(){const e=sl('',[['','No zone'],...[0,1,2].slice(0,NL()).map(l=>[l+'','Zone '+(l+1)])],()=>{});return{el:e,say:'Names are cut to 10 characters. Put them on:',done(put,had){for(const i of put){if(had.has(i)){if(e.value!=='')img[AT+i]|=[128,64,8][+e.value];continue}img[AT+i]=img[AT+i]&(NL()===3?0x37:0x3f)|(e.value===''?0:[128,64,8][+e.value])}}}},
+ picker(name=''){const own=kit3(img),n=inp('',()=>{},{maxLength:10,'aria-label':'Name of the zone'}),row=field('Zone name',n),show=()=>{for(const x of row)x.hidden=!own||e.value==='';n.value=e.value===''?'':zown(+e.value)||plain(name).replace(/ \d+$/,'').slice(0,10).trim();n.placeholder='Zone '+(+e.value+1)},
+  e=sl('',[['','No zone'],...[0,1,2].slice(0,NL()).map(l=>{const k=inList(l).length;return[l+'',zname(l)+(k?` (has ${k})`:' (empty)')]})],show);show();
+  return{el:el('fieldset',{},...field('Zone',e),...row),say:'Names are cut to 10 characters. Put them in a zone if you like: it can hold as many as the radio has.',done(put,had){if(own&&e.value!=='')zset(+e.value,n.value);for(const i of put){if(had.has(i)){if(e.value!=='')img[AT+i]|=[128,64,8][+e.value];continue}img[AT+i]=img[AT+i]&(NL()===3?0x37:0x3f)|(e.value===''?0:[128,64,8][+e.value])}}}},
  problems:()=>[],askWrite:async()=>'all',hello,bye,readAll,plan,
  memory:{size:SIZE,unit:128,read:i=>rd(i*128,128),say:'This reads the radio’s whole 8 KB memory: channels, settings and the calibration, which is unique to your radio. It takes a few seconds. The firmware isn’t in it: this radio can’t be asked for that.'},
  who,fwOn:()=>ver.trim(),
- fw:{name:'KITSUNE v2.21',file:'KITSUNE_v2.21_UV60D.bin',news:["A and B are on the main screen now, at the left of each side. The selected one is white on black", "The small 0 in a black box is gone. It meant that a channel is in no zone", "Confirmed on a real radio"],baud:38400,check,write,steps:['Charge the battery. Pull the plug out of the radio; the USB end stays in the Mac.','Switch the radio off. The lamp must be completely dark.','Hold PTT and switch it on: the lamp lights and the screen stays dark. That is the update mode. Let PTT go.','Only now push the plug into the radio, all the way in.','Choose Install and Continue. The radio itself shows nothing during the update, the progress is on this page. Don’t touch the cable until it says it is finished.'],
+ fw:{name:'KITSUNE v2.22',file:'KITSUNE_v2.22_UV60D.bin',news:["Zones have names: SHTF, LOCAL and so on. Give them on the Zones page of KITSUNE CPS 2.75", "The radio shows the name in the list of zones, at the top of the main screen and above the channel list", "Tried in an emulator, not on a real radio yet"],baud:38400,check,write,steps:['Charge the battery. Pull the plug out of the radio; the USB end stays in the Mac.','Switch the radio off. The lamp must be completely dark.','Hold PTT and switch it on: the lamp lights and the screen stays dark. That is the update mode. Let PTT go.','Only now push the plug into the radio, all the way in.','Choose Install and Continue. The radio itself shows nothing during the update, the progress is on this page. Don’t touch the cable until it says it is finished.'],
   about:['KITSUNE for the UV60D is made from the open firmware of DualTachyon, OneOfEleven, egzumer and F4HWN. It uses the channels, the names, the settings and the calibration that are on the radio.',
-   'It has a menu in plain words, a spectrum of whole bands where Up and Down go from signal to signal, a list of channels, weather stations, 40 FM stations with names, and three zones. Low is 1 W, Medium half of High, High all the radio has.',
+   'It has a menu in plain words, a spectrum of whole bands where Up and Down go from signal to signal, a list of channels, weather stations, 40 FM stations with names, and three zones with names. Low is 1 W, Medium half of High, High all the radio has.',
    'Everything outside the US amateur bands and GMRS receives only until you allow it, with “TX lock” in the radio’s menu or in this program. The air band and the weather stations never transmit.',
    'Coming from a version before v2.3: the first start sets the buttons and settings to the standard of all MIKA and KITSUNE radios, once. The squelch, your channels and stations stay.'],
   warn:'Have you made the backup? On a real radio, audio on 2 m and 70 cm and the FM radio are confirmed, and Low and High are measured.',done:'The radio starts KITSUNE by itself. If it doesn’t, pull the plug out and switch it off and on. You see a Shiba Inu and your channels. Try receiving first, then a short transmission on low power.',

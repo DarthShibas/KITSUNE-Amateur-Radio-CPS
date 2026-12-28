@@ -1,11 +1,11 @@
 KITSUNE-CPS-UPDATE 1
-version 2.74
-bundle KITSUNE-CPS-2.74.bundle 1328802 2a62cb8659488767f18016a56554342c6f9c3d5248c0d18d2ff46cd7fc2f8ded
+version 2.75
+bundle KITSUNE-CPS-2.75.bundle 1330574 1c26e147ecc4d11b11b9431a0fefccba2c31ae83bbe6d45e4df32c4b5ab7b4be
 fw rt4d KITSUNE v2.26
 fw rt752 MIKA v2.7
 fw rt890 MIKA v3.13
-fw uv60d KITSUNE v2.21
-note RT-752: a list can name its zone. When you add a list such as SHTF 200, choose a zone, and its name is right below. A zone without a name gets the name of the list, and you can type another one. Before, the name had to be typed on the Zones page afterwards
-note A zone that has a name already keeps it, unless you change it there. Without a zone, the channels go in as before
-note RT-752: channels that are in two other zones already can't go into a third. The program says how many there are, instead of leaving them out silently
-note Tried with the real firmware in an emulator: added, named, written, and shown on the radio's screen. Not on a real radio yet
+fw uv60d KITSUNE v2.22
+note UV60D: the three zones have names, 10 letters each, on the Zones page. They show in every list of zones here, and on the radio with KITSUNE v2.22, which is new on the Firmware page. A zone without a name stays Zone 1, 2 or 3
+note UV60D: Add channels offers the name of the list for a zone that has none, such as SHTF, as on the RT-752. It can be changed before adding
+note How many channels fit is said more clearly. A zone of the UV60D has no limit of its own, but the radio holds 200 channels in all. When few slots are free, Add channels now says how many the radio holds and how many are used. The same sentence helps on every radio
+note On a real UV60D, reading, writing and adding SHTF 200 worked with CPS 2.72. The names were tried with an emulated radio running the real firmware

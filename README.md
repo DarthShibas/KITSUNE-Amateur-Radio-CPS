@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.74
+# KITSUNE CPS 2.75
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -28,7 +28,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - The **QRZ-1** with its maker's firmware: its 200 channels, settings, 24 FM stations and VFO, and files from RT Systems.
   Reading and writing are confirmed on a real one
 - The **FT5DR** through its SD card: channels, banks, home channels, scan limits, APRS, WIRES-X and most settings
-- Channels, zones, the zone the radio starts in, 40 FM stations with names, and for DMR the talkgroups and contacts
+- Channels, zones with names, the zone the radio starts in, 40 FM stations with names, and for DMR the talkgroups and contacts
 - **Add channels:** ready-made lists from GMRS to satellites, SHTF 200 for a disaster (all of it or the top 20, also as a PDF to print), and repeaters and services near you from RepeaterBook and RadioReference
 - **CSV files** for channels, also from CHIRP, and for FM stations, to take a list from one radio to the others
 - **Backups… at the top:** every write saves what was on the radio first, and one click brings it back
@@ -40,13 +40,14 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.74
+## New in CPS 2.75
 
-- **RT-752: a list can name its zone.** When you add a list such as SHTF 200, choose a zone, and its name is right below. A zone without a name gets the name of the
-  list, and you can type another one. Before, the name had to be typed on the Zones page afterwards
-- A zone that has a name already keeps it, unless you change it there. Without a zone, the channels go in as before
-- **RT-752:** channels that are in two other zones already can't go into a third. The program says how many there are, instead of leaving them out silently
-- Tried with the real firmware in an emulator: added, named, written, and shown on the radio's screen. Not on a real radio yet
+- **UV60D: the three zones have names,** 10 letters each, on the Zones page. They show in every list of zones here, and on the radio with KITSUNE v2.22,
+  which is new on the Firmware page. A zone without a name stays Zone 1, 2 or 3
+- **UV60D: Add channels offers the name of the list** for a zone that has none, such as SHTF, as on the RT-752. It can be changed before adding
+- **How many channels fit is said more clearly.** A zone of the UV60D has no limit of its own, but the radio holds 200 channels in all. When few slots
+  are free, Add channels now says how many the radio holds and how many are used. The same sentence helps on every radio
+- On a real UV60D, reading, writing and adding SHTF 200 worked with CPS 2.72. The names were tried with an emulated radio running the real firmware
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -54,8 +55,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.74.dmg](downloads/KITSUNE-CPS-2.74.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.74-mac.zip](downloads/KITSUNE-CPS-2.74-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.75.dmg](downloads/KITSUNE-CPS-2.75.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.75-mac.zip](downloads/KITSUNE-CPS-2.75-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).

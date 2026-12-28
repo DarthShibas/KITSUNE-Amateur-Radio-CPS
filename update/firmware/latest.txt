@@ -10,7 +10,7 @@ note rt752 Runs on a real radio: reading, writing and adding SHTF 200 worked the
 fw rt890 MIKA_v3.13_RT-890.bin 60416 3f7e6f5ebf1a89a0a9047fb08557cedbbd2a4337dbebab010847001e2b7a5de3 2.41 MIKA v3.13
 note rt890 Tidied up: a message that was never shown is gone. Nothing else changed, so nobody has to update from v3.12
 note rt890 Medium on 70 cm is half of High since v3.12: 1.88 W instead of 2.8 W, measured on a real radio
-fw uv60d KITSUNE_v2.21_UV60D.bin 60554 9f20d3e8cf19adbdfa45a9376a044485fbcf6bd2aea9af33d04d101a63ab88de 2.44 KITSUNE v2.21
-note uv60d A and B are on the main screen now, at the left of each side. The selected one is white on black
-note uv60d The small 0 in a black box is gone. It meant that a channel is in no zone
-note uv60d Confirmed on a real radio
+fw uv60d KITSUNE_v2.22_UV60D.bin 60842 ad66c9d352ffc395923ba20aeb43b6f501fd6267d69e310bacb07b8cf422535f 2.44 KITSUNE v2.22
+note uv60d Zones have names: SHTF, LOCAL and so on. Give them on the Zones page of KITSUNE CPS 2.75
+note uv60d The radio shows the name in the list of zones, at the top of the main screen and above the channel list
+note uv60d Tried in an emulator, not on a real radio yet

@@ -3,6 +3,15 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.75
+
+- **UV60D: the three zones have names,** 10 letters each, on the Zones page. They show in every list of zones here, and on the radio with KITSUNE v2.22,
+  which is new on the Firmware page. A zone without a name stays Zone 1, 2 or 3
+- **UV60D: Add channels offers the name of the list** for a zone that has none, such as SHTF, as on the RT-752. It can be changed before adding
+- **How many channels fit is said more clearly.** A zone of the UV60D has no limit of its own, but the radio holds 200 channels in all. When few slots
+  are free, Add channels now says how many the radio holds and how many are used. The same sentence helps on every radio
+- On a real UV60D, reading, writing and adding SHTF 200 worked with CPS 2.72. The names were tried with an emulated radio running the real firmware
+
 ## CPS 2.74
 
 - **RT-752: a list can name its zone.** When you add a list such as SHTF 200, choose a zone, and its name is right below. A zone without a name gets the name of the
