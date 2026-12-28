@@ -55,46 +55,53 @@ function buttons(m){if(!hasSet())return missing(m,'Buttons');
 /* ---------- cable ---------- */
 const HELLO=[...'PROGRAM'].map(c=>c.charCodeAt(0)),ACK=[6];
 const LOST='No answer from the radio. Switch it off, push the plug all the way in, switch it on, wait until it has said its channel, and try again.';
-let other='';const text=b=>String.fromCharCode(...b).replace(/[^ -~]+/g,' ').trim(),hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ');
-// The last exchanges, for the message when something stops: what was sent > what came back
-let log=[];const xt=async(b,n,ms,f)=>{const r=await xf(b,n,ms,f);log.push(`${b.length>8?hex(b.slice(0,4))+'…':hex(b)} > ${n?r.length?hex(r):'none':'-'}`);if(log.length>16)log.shift();return r};
-const trail=()=>'\n\nIf it happens again, please send this along:\n'+log.join('\n');
-// The name ends with f7 00 00. The letters before can be garbled: a real one said WGRA7, with a part of PROGRAM in it, when it was greeted right after E.
-// So a name with that end is good enough here, and the memory decides (mine). any: this radio was looked at already, and only its answer counts
-async function knock(any){other='';await xt([2],0,1,true);await nap(100);if((await xt(HELLO,1,700,true))[0]!==6)return false;
- const id=await xt([2],8,1500,true);if(id.length<5)return false;if(!any&&!/P3107/.test(text(id))&&!(id.length===8&&id[5]===0xf7&&!id[6]&&!id[7])){other=`This radio calls itself “${text(id)||'?'}”, and not P3107 as the TD-M8S does. Its answer: ${hex(id)}`;return false}
- return(await xt(ACK,1,700))[0]===6}
-const enter=async(n,any)=>{for(let t=0;t<n;t++){if(stop)throw new Err('');if(await knock(any))return true;if(other)throw new Err(other+'\n\nIt is left alone. Nothing was changed.');try{await xt([0x45],0,1)}catch(e){}await nap(500)}return false};
+let other='',garbled='';const text=b=>String.fromCharCode(...b).replace(/[^ -~]+/g,' ').trim(),hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ');
+// What happened on the cable, one line for each greeting, for the message when something stops
+let log=[],t0=0;const note=t=>{log.push(`${((Date.now()-t0)/1000).toFixed(1)} s: ${t}`);if(log.length>30)log.splice(8,1)},came=r=>r.length?hex(r):'nothing',trail=()=>'\n\nIf it happens again, please send this along:\n'+log.join('\n');
+// After a session a real one kept silent for a while, or answered garbled: WGRA7 for P3107, and 04 for 06. Switched on, it always answered cleanly. Only a clean answer
+// counts, since what comes or goes garbled can't be trusted. A garbled name keeps its end, f7 00 00: that is no other radio
+async function knock(){other=garbled='';await xf([2],0,1,true);await nap(100);const h=await xf(HELLO,1,700,true);if(h[0]!==6){note(`greeting ${came(h)}`);return false}
+ const id=await xf([2],8,1500,true),name=/^P3107/.test(text(id));if(!name&&id.length>4){if(id.length===8&&id[5]===0xf7&&!id[6]&&!id[7])garbled=text(id);else other=`This radio calls itself “${text(id)||'?'}”, and not P3107 as the TD-M8S does. Its answer: ${hex(id)}`}
+ const ok=id.length>4?await xf(ACK,1,700):[];note(`greeting ${came(h)}, name ${came(id)}, ${came(ok)}`);return name&&ok[0]===6}
+const E=async()=>{const r=await xf([0x45],1,1000,true);note(`end ${came(r)}`)};
+const enter=async n=>{for(let t=0;t<n;t++){if(stop)throw new Err('');if(await knock())return true;if(other)throw new Err(other+'\n\nIt is left alone. Nothing was changed.');try{await xf([0x45],0,1)}catch(e){}await nap(500)}return false};
 let cable='';const open=(p,two)=>{cable=p;return api(`/open?baud=9600${two?'&stop=2':''}&port=`+encodeURIComponent(p))};
 const bye=async()=>{try{await xf([0x45],0,1)}catch(e){}try{await api('/close')}catch(e){}};
-async function rd(a){const h=[0x57,a>>8,a&255,BL];for(let t=0;t<4;t++){const r=await xt([0x52,a>>8,a&255,BL],BL+4,700,true);if(r.length===BL+4&&h.every((x,i)=>x===r[i])){if((await xt(ACK,1,500))[0]===6)return r.slice(4)}await nap(300);await enter(2,true)}
+async function rd(a){const h=[0x57,a>>8,a&255,BL];for(let t=0;t<4;t++){const r=await xf([0x52,a>>8,a&255,BL],BL+4,700,true);if(r.length===BL+4&&h.every((x,i)=>x===r[i])){const k=await xf(ACK,1,500);if(k[0]===6)return r.slice(4);note(`read ${a.toString(16)} ends with ${came(k)}`)}else note(`read ${a.toString(16)} ${came(r)}`);await nap(300);await enter(2)}
  throw new Err('The radio stopped answering. Switch it off and on, push the plug all the way in and try again.'+trail())}
 // The BF-888 and others say P3107 too: whether the settings are where this radio has them tells them apart
 async function mine(){const d=new Uint8Array(SIZE).fill(255);for(const a of[0x2b0,0x2c0])d.set(await rd(a),a);return layout(d)}
-async function hello(p){log=[];await open(p);if(!await enter(8))throw new Err(LOST);if(!await mine())throw new Err('This radio answers like a TD-M8S, but its memory is laid out in another way. The Baofeng BF-888 and its relatives do that. It is left alone. Nothing was changed.')}
+async function hello(p){log=[];t0=Date.now();await open(p);if(!await enter(8))throw new Err(garbled?`The radio answers, but garbled: its name came as ${garbled}. Nothing was changed. Switch it off, switch it on, wait until it has said its channel, and try again.`+trail():LOST);if(!await mine())throw new Err('This radio answers like a TD-M8S, but its memory is laid out in another way. The Baofeng BF-888 and its relatives do that. It is left alone. Nothing was changed.')}
 async function who(p){await open(p);try{if(!await enter(3))return null;const m=await mine();await bye();return m?{fw:''}:null}catch(e){if(other){await bye();return null}throw e}}
 async function readAll(name,f0,f1){const d=new Uint8Array(SIZE);for(let a=0;a<SIZE;a+=BL){if(stop)throw new Err('');if(!(a&31))step(name,f0+(f1-f0)*a/SIZE);d.set(await rd(a),a)}
  if(!layout(d))throw new Err('What the radio sent doesn’t look like a TD-M8S’s memory, so it is left alone.');return d}
 // The channels and the settings, block by block in order, as its maker's program does it. Nothing else: not the password, and never the calibration
 const OUT=[...Array(CEND/BL).keys()].map(k=>k*BL).concat(0x2b0,0x2b8,0x2c0);
 // A session is for reading or for writing: its maker's program leaves the first with E, waits for F and begins again before it writes, and CHIRP writes
-// in a session of its own too. In the one that has just read, the radio confirms no block. It gets a second to finish the old one
-async function fresh(two){await xt([0x45],1,1000,true);if(two){await api('/close');await open(cable,true)}await nap(1000);return enter(8,true)}
-async function put(d,f0,f1){let k=0,bad=0;step('Writing… Don’t touch the cable.',f0);
- const part=()=>(k?`The radio took ${k} of ${OUT.length} blocks and then no more, so only a part is changed now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.`:'The radio took none of the blocks, so nothing was changed. Switch it off and on and choose Write radio again.')+trail();
- if(!await fresh())throw new Err(part());
- while(k<OUT.length){const a=OUT[k];if(!(k&3))step('Writing… Don’t touch the cable.',f0+(f1-f0)*k/OUT.length);const r=await xt([0x57,a>>8,a&255,BL,...d.slice(a,a+BL)],1,1500,true);if(r[0]===6){k++;bad=0;continue}
-  // The same block once more in a new session, and then with two stop bits, as its maker's program has them
-  if(++bad>3||!await fresh(bad>1))throw new Err(part())}
- step('Asking the radio again…',f1);await xt([0x45],1,1000,true);await nap(1000);if(!await enter(10,true))throw new Err('Everything was sent, but the radio didn’t answer afterwards, so it couldn’t be checked. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.'+trail())}
-// Channels and known settings come from the file; everything else stays as it is on the radio, and is compared as well afterwards
+// in a session of its own too. In the one that has just read, the radio confirms no block.
+// A new session: the cable closed and opened as for a new job. If the radio doesn't answer cleanly, whoever holds it switches it off and on
+async function fresh(why,two){await E();for(let t=0;t<(two?0:2);t++){await api('/close');await nap(3000);await open(cable);if(await knock())return true;if(garbled||other)await E()}
+ await api('/close');const title=$('#dt').textContent,f=$('#dp').value;if(!await ask('Switch the radio off and on',why+'\n\nLeave the cable in. Switch the radio off, switch it on again, wait until it has said its channel, then choose Continue.',[['Stop',0],['Continue',1,'go']])){note('stopped here');return false}
+ busy(title,false);step('Asking the radio again…',f);note('switched off and on');await open(cable,two);return enter(10)}
+async function put(d,f0,f1){let k=0,bad=0;const N=OUT.length,wr=()=>step('Writing… Don’t touch the cable.',f0+(f1-f0)*k/N);
+ const go=two=>fresh(k?`The radio has taken ${k} of ${N} blocks. It needs a fresh start for the rest.`:'What is on the radio is backed up. Before it takes the changes, it needs a fresh start.',two);
+ const part=()=>(k?`The radio took ${k} of ${N} blocks and then no more, so only a part is changed now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.`:'The radio took none of the blocks, so nothing was changed. Switch it off and on and choose Write radio again.')+trail();
+ step('Getting the radio ready…',f0);if(!await go())throw new Err(part());
+ while(k<N){const a=OUT[k];if(!(k&3))wr();const r=await xf([0x57,a>>8,a&255,BL,...d.slice(a,a+BL)],1,1500,true);if(r[0]===6){k++;bad=0;continue}
+  // The same block once more in a new session, and then switched off and on, with two stop bits as its maker's program has them
+  note(`block ${a.toString(16)} ${came(r)}`);if(++bad>2||!await go(bad>1))throw new Err(part())}
+ note(`all ${N} blocks confirmed`);step('Getting ready to check…',f1);
+ if(!await fresh(`The radio has taken and confirmed all ${N} blocks. To check them, it needs a fresh start.`))throw new Err(`The radio confirmed all ${N} blocks, but they aren’t checked yet. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.`+trail())}
+// Channels and known settings come from the file; everything else stays as it is on the radio. Compared afterwards: what was sent, and the calibration. The rest is
+// the radio's own, such as 0x2d0, and may change when it is switched off and on
 const KNOWN=[...SETS.flatMap(([,R])=>R).filter(r=>r[1]!==null).map(at),[SIDE,0,8]];
 function plan(old){const want=old.slice();want.set(img.subarray(0,CEND));if(hasSet())for(const[a,l,n]of KNOWN){const k=(1<<n)-1<<l;want[a]=want[a]&~k|img[a]&k}
- const eq=b=>want.every((x,i)=>x===b[i]);return eq(old)?[]:[{name:'Channels and settings',size:OUT.length*BL,write:(a,b)=>put(want,a,b),good:eq}]}
+ const off=b=>[...want.keys()].filter(i=>want[i]!==b[i]&&(i>=0x370||OUT.includes(i&~7))),h2=x=>x.toString(16).padStart(2,'0');if(!off(old).length)return[];
+ return[{name:'Channels and settings',size:OUT.length*BL,write:(a,b)=>put(want,a,b),good:b=>!off(b).length,tell:b=>off(b).map(i=>`${i<CEND?`Channel ${(i>>4)+1}, byte ${i&15}`:i>=0x370?`Calibration, ${h2(i)}`:`Setting ${h2(i)}`}: sent ${h2(want[i])}, came back ${h2(b[i])}`)}]}
 addRadio({id:'tdm8s',name:'TIDRADIO TD-M8S',short:'TD-M8S',nch:NCH,nameLen:0,noMid:true,fresh:{rx:46256250,tx:46256250,narrow:true,high:true},ext:'.img',accept:'.img,.bin',setWord:'',modes:[['FM','FM']],tabs:{Settings:settings,Buttons:buttons},
  startText:'For the 22-channel TD-M8S with the firmware it came with. Opens the .img files CHIRP saves for it as Baofeng BF-888, and shows all 22 channels; CHIRP shows 16.',
  startNote:'Switch the radio on normally and plug in the cable. No keys to hold.',fileHint:'A TD-M8S .img file starts at 992 bytes. Files of a real BF-888 can’t be opened: its memory is laid out in another way.',
- how:'Switch the radio on normally, set the volume low and push the plug all the way in. No keys to hold.',after:'If the radio doesn’t say its channel again, switch it off and on.',
+ how:'Switch the radio on normally, set the volume low and push the plug all the way in. No keys to hold.',after:'Switch the radio off and on before you use it.',
  blank(){return new Uint8Array(SIZE).fill(255)},parse,build,summary:()=>`${all(NCH,hasCh).length} channels.`,
  hasCh,getCh,setCh,delCh,swapCh,dupCh,sets:()=>[],names:()=>['',''],byName(){},dmrRows:()=>[],
  side(c,up){return[el('fieldset',{},...field('Busy lock',el('input',{type:'checkbox',checked:!!c.busy,onchange(e){c.busy=e.target.checked;up()}})))]},
@@ -107,7 +114,7 @@ addRadio({id:'tdm8s',name:'TIDRADIO TD-M8S',short:'TD-M8S',nch:NCH,nameLen:0,noM
  problems:()=>[],askWrite:async()=>'all',who,hello,bye,readAll,plan,
  memory:{size:SIZE,unit:BL,read:i=>rd(i*BL),why:'Do this once, before you change anything. It holds the calibration, which is unique to your radio.',say:'This reads channels, settings and the calibration. The firmware isn’t in it.'},
  noFw:'There is no KITSUNE firmware for this radio, and nothing here installs one. No update mode is known: its maker’s program only reads and writes channels, settings and calibration. It keeps the firmware it came with.',
- help:[['Changing channels on a TD-M8S','Switch the radio on normally, then Read radio, edit, Write radio.','The radio has no screen and no names. The list calls a channel by its FRS number, or by its frequency.','It has two powers. High is up to 2 W. FRS 8 to 14 has to stay on Low, which keeps it within half a watt there, by the radio’s FCC approval.','The calibration is in the backup, but it is never written.'],
+ help:[['Changing channels on a TD-M8S','Switch the radio on normally, then Read radio, edit, Write radio.','While it writes, the program may ask you to switch the radio off and on, once or twice. Leave the cable in, and choose Continue when the radio has said its channel.','The radio has no screen and no names. The list calls a channel by its FRS number, or by its frequency.','It has two powers. High is up to 2 W. FRS 8 to 14 has to stay on Low, which keeps it within half a watt there, by the radio’s FCC approval.','The calibration is in the backup, but it is never written.'],
   ['At the radio','VOX: go to channel 5 and switch the radio off. Hold PTT and channel − while switching it on, until the voice says on or off.','Scan: the same on channel 16. These are the steps its maker gives; the switches on the Settings page do the same.'],
   ['CHIRP and this radio','Don’t change this radio’s settings in CHIRP. It has no entry of its own there, and as a BF-888 it is read wrongly: CHIRP’s channel 1 is channel 2 on the radio, channels 1 and 18 to 22 are missing, and beep, battery saver, squelch, side key and time limit are not settings but the radio’s calibration.','Its cable answers like a BF-888. The program looks at the memory to tell them apart. A Baofeng radio that uses the program “T20 FRS” is probably the same inside.'],['Files','.img files are CHIRP’s: open them here. Files saved here open in CHIRP as Baofeng BF-888, with the faults above.']],
 });

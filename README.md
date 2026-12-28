@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.83
+# KITSUNE CPS 2.84
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -27,7 +27,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - The **UV-5RX3** for 2 m, 1.25 m and 70 cm, with its maker's firmware: channels, all settings, DTMF codes, band limits and VFO.
   Reading works on a real one. The check after a write is corrected in 2.82, and that isn't confirmed yet
 - The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key.
-  Reading is confirmed on a real one, writing not yet
+  Reading is confirmed on a real one, and it takes what is written; the check afterwards isn't confirmed yet
 - The **QRZ-1** with its maker's firmware: its 200 channels, settings, 24 FM stations and VFO, and files from RT Systems.
   Reading and writing are confirmed on a real one
 - The **FT5DR** through its SD card: channels, banks, home channels, scan limits, APRS, WIRES-X and most settings
@@ -43,16 +43,14 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.83
+## New in CPS 2.84
 
-- **FT5DR: macOS can now be asked for the SD card.** The card was refused without a question, and KITSUNE CPS couldn't be added in System Settings either, because it is
-  a script and has no signature. A small app that comes with the program, **KITSUNE CPS SD Card**, now does that one step
-- **What to do:** choose Read SD card. When macOS asks whether KITSUNE CPS SD Card may use files on a removable volume, choose Allow. Full Disk Access isn't needed
-- The small app opens only the file FT5D/BACKUP/BACKUP.dat on a card, and leaves network drives alone. It stays the same in later versions, so that macOS can remember the answer
-- If the card is refused, the program says why and where to allow it. **Choose the file…** still works without any permission
-- Tried on test Macs with macOS 26, Intel and Apple Silicon, with a made-up card in a disk image: listed, read, written and read back, and macOS accepts the signature.
-  Not with a real card yet, and
-  a disk image doesn't bring the question up
+- **TD-M8S: Write radio asks you to switch the radio off and on when it needs that.** On a real one, all blocks were taken and confirmed, but it didn't answer cleanly for the check
+  afterwards. The program first tries by itself with the cable closed and opened again. If that isn't enough, it says what to do, waits, and goes on where it was
+- **TD-M8S:** only a clean answer counts now. When the radio garbles its name, nothing is written or checked until it answers properly
+- **TD-M8S:** when something stops, the message lists what happened on the cable, step by step with the time
+- **TD-M8S:** the check compares what was written and the calibration, and lists each difference with its channel. What the radio keeps for itself is left out
+- Tried with a simulated radio that behaves like the real one. The check after a write isn't confirmed on a real TD-M8S yet
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -60,8 +58,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.83.dmg](downloads/KITSUNE-CPS-2.83.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.83-mac.zip](downloads/KITSUNE-CPS-2.83-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.84.dmg](downloads/KITSUNE-CPS-2.84.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.84-mac.zip](downloads/KITSUNE-CPS-2.84-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).

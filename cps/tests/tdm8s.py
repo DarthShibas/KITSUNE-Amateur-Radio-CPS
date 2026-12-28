@@ -1,6 +1,6 @@
 # The TD-M8S in the program: files, editing, settings, the button, cable, faults. tdm8s.py radio.img [another.img ...]; made.py makes one.
 # BF888=file: a CHIRP file of a real BF-888, which has to be refused
-import atexit, base64, json, os, shutil, subprocess, sys, time
+import atexit, base64, json, os, shutil, signal, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 H = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(H); IMGS = [os.path.abspath(x) for x in sys.argv[1:]]; T = '/tmp/tm8'; shutil.rmtree(T, ignore_errors=True); os.makedirs(T); os.chdir(T)
 N = 0x3e0; rd = lambda f: open(f, 'rb').read(); meta = lambda b: json.loads(base64.b64decode(b[N + 13:])); a = rd(IMGS[0])[:N]; bad = 0
@@ -11,14 +11,21 @@ def radio(n, mem, **env):
     return L, open(n + '.pty').read()
 k888 = b'\xff' * 16 + a[:0x100] + b'\xff' * (0x2b0 - 0x110) + bytes([1, 0, 0, 0, 2, 0, 1, 1, 0, 0]) + b'\xff' * 0x106 + bytes([3, 3, 1, 10]) + b'\xff' * 12 + bytes.fromhex('0000f7373031335 0'.replace(' ', '')) + b'\xff' * 8  # as a BF-888 has it
 assert len(k888) == N, len(k888)
-R = {k: radio(k, *v[:1], **v[1]) for k, v in {'good': (a, {'DEAF': '1'}), 'slow': (a, {'SLOW': '1', 'BOOT': '4'}), 'bf888': (k888, {}), 'other': (a, {'ID': '5033323037332100'}), 'cut': (a, {'CUT': '20'}), 'lose': (a, {'LOSE': '1'}), 'eat': (a, {'EAT': '1'}), 'drop': (a, {'DROP': '30'}), 'none': (a, {'NOACK': '1'}), 'part': (a, {'NOACK': '12'}), 'stop2': (a, {'STOP2': '1'}), 'garble': (a, {'GARBLE': '1'}), 'gbf888': (k888, {'GARBLE': '1'}), 'dead': (a, {'DEAF': '999'})}.items()}
+R = {k: radio(k, *v[:1], **v[1]) for k, v in {'good': (a, {'DEAF': '1'}), 'slow': (a, {'SLOW': '1', 'BOOT': '4'}), 'bf888': (k888, {}), 'other': (a, {'ID': '5033323037332100'}), 'cut': (a, {'CUT': '20'}), 'lose': (a, {'LOSE': '1'}), 'eat': (a, {'EAT': '1'}), 'drop': (a, {'DROP': '30'}), 'none': (a, {'NOACK': '1'}), 'part': (a, {'NOACK': '12'}), 'stop2': (a, {'STOP2': '1'}), 'real': (a, {'TIRED': '1'}), 'tired': (a, {'TIRED': '2'}), 'garble': (a, {'GARBLE': '1'}), 'gbf888': (k888, {'GARBLE': '1'}), 'dead': (a, {'DEAF': '999'})}.items()}
 S = subprocess.Popen(['perl', C + '/server.pl'], env={**os.environ, 'KITSUNE_NO_OPEN': '1', 'KITSUNE_PORTS': ':'.join(p for _, p in R.values()), 'KITSUNE_STORE': T + '/store', 'KITSUNE_UPDATES': T + '/upd', 'KITSUNE_FROM': 'http://127.0.0.1:9/'}, stdout=subprocess.PIPE, text=True); url = S.stdout.readline().strip()
 atexit.register(lambda: (S.kill(), [L.kill() for L, _ in R.values()]))
 with sync_playwright() as P:
     b = P.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1240, 'height': 860}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); pg.goto(url); pg.select_option('#radio', 'tdm8s')
     img = lambda: bytes(pg.evaluate('Array.from(img)')); built = lambda: bytes(pg.evaluate("(async()=>Array.from(new Uint8Array(await new Blob(R.build(img)).arrayBuffer())))()"))
-    def fin(): pg.wait_for_selector('dialog >> text=/^(Done|OK|Close)$/', timeout=180000); r = pg.inner_text('#dlg'); pg.click('dialog button.go'); return r
-    def cable(what, k): pg.evaluate('dirty=false'); pg.click('header >> text=' + what); pg.locator('#dx select').select_option(R[k][1]); pg.click('dialog >> text=Continue')
+    held = lambda k=None: (lambda m: m[:0x2d0] + m[0x2d1:])(rd(k + '.out') if k else w)  # without the byte that is the radio's own
+    now = ['']; asked = []
+    def fin(stop=False):  # the person at the radio: switches it off and on when the program asks for it
+        asked.clear()
+        while True:
+            pg.wait_for_selector('dialog >> text=/^(Done|OK|Close|Continue)$/', timeout=180000); r = pg.inner_text('#dlg')
+            if 'Switch the radio off and on' not in r.split('\n')[0]: pg.click('dialog button.go'); return r
+            asked.append(r); R[now[0]][0].send_signal(signal.SIGUSR1); pg.screenshot(path='switch%d.png' % len(asked)); time.sleep(.2); pg.click('dialog >> text=/^Stop$/' if stop else 'dialog >> text=/^Continue$/')
+    def cable(what, k): now[0] = k; pg.evaluate('dirty=false'); pg.click('header >> text=' + what); pg.locator('#dx select').select_option(R[k][1]); pg.click('dialog >> text=Continue')
     def openf(f):
         pg.evaluate('dirty=false')
         with pg.expect_file_chooser() as c: pg.click('header >> text=Open…')
@@ -42,15 +49,19 @@ with sync_playwright() as P:
     pg.click('nav >> text=Buttons'); pg.get_by_label('Side key, pressed').select_option('2'); pg.screenshot(path='buttons.png'); w = img(); ch = {i: w[i] for i in range(N) if w[i] != s0[i]}; ok('only what was set', ch == {0x2c1: 5, 0x2c3: 6, 0x2b4: 4, 0x2c0: s0[0x2c0] ^ 1, 0x2b2: s0[0x2b2] ^ 1, 0x2c2: 2}, ch)
     for k in ('good', 'slow', 'lose'):
         t = time.time(); cable('Write radio', k); r = fin(); print('     %.1f s' % (time.time() - t)); l = open(k + '.log').read()
-        ok('written and checked: ' + k, 'without a difference' in r, r); ok('the radio holds what was edited, and the rest untouched: ' + k, rd(k + '.out') == w, [(hex(i), x, y) for i, (x, y) in enumerate(zip(rd(k + '.out'), w)) if x != y]); ok('nothing the radio doesn’t expect: ' + k, not any(x in l for x in ('out of order', 'unexpected', 'bad', 'speed', 'while')) and 'written 47' in l, l[:400])
+        ok('written and checked: ' + k, 'without a difference' in r, r); ok('the radio holds what was edited, and the rest untouched: ' + k, held(k) == held(), [(hex(i), x, y) for i, (x, y) in enumerate(zip(rd(k + '.out'), w)) if x != y]); ok('nothing the radio doesn’t expect: ' + k, not any(x in l for x in ('out of order', 'unexpected', 'bad', 'speed', 'while')) and 'written 47' in l, l[:400])
         cable('Write radio', k); r = fin(); ok('a second time there is nothing to write', 'Nothing to write' in r, r)
-    cable('Write radio', 'eat'); r = fin(); ok('a change in the calibration is noticed', 'difference' in r and 'without' not in r, r)
+    cable('Write radio', 'eat'); r = fin(); ok('a change in the calibration is noticed', 'difference' in r and 'without' not in r and 'Calibration, 3c1: sent' in r and 'came back 7f' in r, r)
     cable('Write radio', 'bf888'); r = fin(); ok('a BF-888 is left alone', 'BF-888' in r and not os.path.exists('bf888.out'), r)
     cable('Write radio', 'other'); r = fin(); ok('a radio with another name is left alone', 'P32073' in r and not os.path.exists('other.out'), r)
-    for k in ('cut', 'drop', 'stop2', 'garble'): cable('Write radio', k); r = fin(); ok('written all the same: ' + k, 'without a difference' in r and rd(k + '.out') == w and 'write while reading' not in open(k + '.log').read(), r)
-    cable('Write radio', 'gbf888'); r = fin(); ok('a BF-888 with a garbled name is left alone', 'BF-888' in r and not os.path.exists('gbf888.out'), r)
-    cable('Write radio', 'none'); pg.wait_for_selector('dialog >> text=/took none/', timeout=90000); pg.screenshot(path='none.png'); r = fin(); ok('no block taken: says that nothing was changed', 'took none' in r and 'nothing was changed' in r and '57 00 00 08… > none' in r and not os.path.exists('none.out'), r)
-    cable('Write radio', 'part'); r = fin(); ok('a part taken: says how much', 'took 11 of 47' in r and '57 00 58 08… > none' in r, r)
+    for k in ('cut', 'drop', 'stop2'): cable('Write radio', k); r = fin(); ok('written all the same: ' + k, 'without a difference' in r and held(k) == held() and 'write while reading' not in open(k + '.log').read(), r)
+    for k, n in (('real', 1), ('tired', 2)): cable('Write radio', k); r = fin(); ok(f'written with a radio that needs a fresh start: {k}, asked {n}', 'without a difference' in r and held(k) == held() and len(asked) == n, (r, asked)); R[k][0].send_signal(signal.SIGUSR1); time.sleep(1); cable('Write radio', k); r = fin(); ok('and then there is nothing to write', 'Nothing to write' in r, r)
+    R['tired'][0].send_signal(signal.SIGUSR1); time.sleep(1); pg.evaluate('()=>{img[0x2c1]=7}'); cable('Write radio', 'tired'); r = fin(stop=True); ok('Stop before writing changes nothing', 'took none' in r and held('tired') == held(), r); pg.evaluate('()=>{img[0x2c1]=5}')
+    R['real'][0].send_signal(signal.SIGUSR1); time.sleep(1); pg.evaluate('()=>{img[0x2c1]=7}'); cable('Write radio', 'real'); r = fin(stop=True); ok('Stop before the check says so', 'confirmed all 47 blocks' in r and 'aren’t checked yet' in r and rd('real.out')[0x2c1] == 7, r); pg.evaluate('()=>{img[0x2c1]=5}')
+    cable('Write radio', 'garble'); r = fin(); ok('a radio that is always garbled isn’t written', 'garbled' in r and 'WGRA7' in r and 'Nothing was changed' in r and not os.path.exists('garble.out'), r)
+    cable('Write radio', 'gbf888'); r = fin(); ok('a BF-888 with a garbled name is left alone', 'garbled' in r and not os.path.exists('gbf888.out'), r)
+    cable('Write radio', 'none'); r = fin(); ok('no block taken: says that nothing was changed', 'took none' in r and 'nothing was changed' in r and 'block 0 nothing' in r and not os.path.exists('none.out'), r)
+    cable('Write radio', 'part'); r = fin(); ok('a part taken: says how much', 'took 11 of 47' in r and 'block 58 nothing' in r, r)
     cable('Read radio', 'dead'); r = fin(); ok('no answer', 'No answer' in r, r); ok('backups of what was there', any(rd('store/' + f)[:N] == a for f in os.listdir('store')), os.listdir('store'))
     pg.evaluate("()=>{empty();newAt(0)}"); c = pg.evaluate("getCh(0)"); ok('a new channel is FRS 1, narrow', c['name'] == 'FRS 1' and c['narrow'] and c['tx'] == 46256250, c)
     for t in ('Settings', 'Buttons'): pg.click('nav >> text=' + t); ok('no settings in an empty file: ' + t, 'no radio settings' in pg.inner_text('.page'))

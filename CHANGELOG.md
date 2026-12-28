@@ -3,6 +3,15 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.84
+
+- **TD-M8S: Write radio asks you to switch the radio off and on when it needs that.** On a real one, all blocks were taken and confirmed, but it didn't answer cleanly for the check
+  afterwards. The program first tries by itself with the cable closed and opened again. If that isn't enough, it says what to do, waits, and goes on where it was
+- **TD-M8S:** only a clean answer counts now. When the radio garbles its name, nothing is written or checked until it answers properly
+- **TD-M8S:** when something stops, the message lists what happened on the cable, step by step with the time
+- **TD-M8S:** the check compares what was written and the calibration, and lists each difference with its channel. What the radio keeps for itself is left out
+- Tried with a simulated radio that behaves like the real one. The check after a write isn't confirmed on a real TD-M8S yet
+
 ## CPS 2.83
 
 - **FT5DR: macOS can now be asked for the SD card.** The card was refused without a question, and KITSUNE CPS couldn't be added in System Settings either, because it is
