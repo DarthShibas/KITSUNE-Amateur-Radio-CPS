@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.85
+# KITSUNE CPS 2.86
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -23,7 +23,8 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
   their FM stations
 - The **KG-UV9PX+** with its maker's firmware: channels and all settings, its 20 FM stations, side keys, scan groups, call list and VFO.
   Reading and writing are confirmed on a real one
-- The **KG-UV980P**, a mobile radio for 10 m, 6 m, 2 m and 70 cm, the same way: channels and all settings, 20 FM stations, keys, scan groups and VFO
+- The **KG-UV980P**, a mobile radio for 10 m, 6 m, 2 m and 70 cm, the same way: channels and all settings, 20 FM stations, keys, scan groups and VFO.
+  On both Wouxun radios, a list such as SHTF 200 can become a scan group of its own
 - The **UV-5RX3** for 2 m, 1.25 m and 70 cm, with its maker's firmware: channels, all settings, DTMF codes, band limits and VFO.
   Reading works on a real one. The check after a write is corrected in 2.82, and that isn't confirmed yet
 - The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key.
@@ -43,13 +44,14 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.85
+## New in CPS 2.86
 
-- **RT-890: A and B have a zone each,** with MIKA v3.15, such as Local on A and SHTF on B. The Settings page has Zone on side A and Zone on side B, and on
-  the radio, holding the star key changes the zone of the side in use
-- **RT-890: when all channels are chosen, the radio says ALL CHANNELS** on that side. MIKA v3.14 still showed the name of a zone there
-- A file or backup of an older version keeps its zone: with MIKA v3.15 both sides get it, until you choose another one
-- Tried with the real firmware in an emulator: one zone for A, another for B, written, read back and shown on the radio's screen. Not on a real radio yet
+- **KG-UV9PX+ and KG-UV980P: a list as a scan group.** These radios have no zones, and a scan group is all channels from one number to another. When you add a list such as
+  SHTF 200, choose one of the 10 groups and its name. The program puts the list into one block, and the radio can scan it alone
+- **The other scan groups keep their channels.** A channel that another group has too is copied, or moved if you prefer that. If channels have to make room, they get new numbers
+  and their groups follow. The window says all of it before anything changes, and Undo takes it back
+- A list you add again goes into its group again, without anything twice. With None, the channels go into free slots as before
+- Tried with simulated radios, written and read back. Not on a real one yet
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -57,8 +59,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.85.dmg](downloads/KITSUNE-CPS-2.85.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.85-mac.zip](downloads/KITSUNE-CPS-2.85-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.86.dmg](downloads/KITSUNE-CPS-2.86.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.86-mac.zip](downloads/KITSUNE-CPS-2.86-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).

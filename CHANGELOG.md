@@ -3,6 +3,15 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.86
+
+- **KG-UV9PX+ and KG-UV980P: a list as a scan group.** These radios have no zones, and a scan group is all channels from one number to another. When you add a list such as
+  SHTF 200, choose one of the 10 groups and its name. The program puts the list into one block, and the radio can scan it alone
+- **The other scan groups keep their channels.** A channel that another group has too is copied, or moved if you prefer that. If channels have to make room, they get new numbers
+  and their groups follow. The window says all of it before anything changes, and Undo takes it back
+- A list you add again goes into its group again, without anything twice. With None, the channels go into free slots as before
+- Tried with simulated radios, written and read back. Not on a real one yet
+
 ## CPS 2.85
 
 - **RT-890: A and B have a zone each,** with MIKA v3.15, such as Local on A and SHTF on B. The Settings page has Zone on side A and Zone on side B, and on

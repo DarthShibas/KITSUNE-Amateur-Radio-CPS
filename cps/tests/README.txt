@@ -19,6 +19,7 @@ The program alone, no radio:
   update.py        the Update button, with good and damaged updates
   adding.py        the page Add channels: every list into every radio, short lists of SHTF 200, weather by place, files, and stand-ins for RepeaterBook and RadioReference
   callsign.py      Call Sign Lookup, with a stand-in for HamDB.org
+  groups.py        KG-UV9PX+ and KG-UV980P: a list as a scan group, the other groups keep their channels; 400 made-up memories, and the simulated radios
   shtf.py          SHTF 200 against its sources, typed in a second time, its ranks and names
   lists.py         the pages FCC rules and Band plan: their lists, dates, every license against the table of the FCC
   fwfeed.py        firmware without a new version of the program, and an install with the check before it
