@@ -1,17 +1,18 @@
 # A TD-M8S on a pseudo terminal, after what its maker's program and CHIRP's BF-888 driver do on the cable. radio_tdm8s.py memory.img namefile
 # DEAF=n: doesn't answer the first n times. CUT=n: stops answering at the nth block written, once. ID: another answer. BOOT: seconds it is away after E.
 # A session is for reading or for writing, whichever comes first, and E is answered with F: its maker's program leaves and begins again before it writes.
+# Greeted within half a second after E it garbles its name, as a real one did: the first four letters are WGRA then. GARBLE=1: always.
 # DROP=n: doesn't confirm the nth block, once. NOACK=n: never confirms the nth or a later one. STOP2=1: takes blocks with two stop bits only. LOSE=1: forgets one block. SLOW=1: a pause within its answer, as some BF-888 make. EAT=1: a write changes a byte of the calibration
 import os, pty, select, sys, termios, time, tty
-F, NAME = sys.argv[1:3]; img = bytearray(open(F, 'rb').read()[:0x3e0]); E = lambda k, d='0': os.environ.get(k, d); ID = bytes.fromhex(E('ID', '5033313037f70000'))
-OK = {*range(0, 0x160, 8), 0x2b0, 0x2b8, 0x2c0}; m, s = pty.openpty(); tty.setraw(s); log = open(F + '.log', 'w'); buf = b''; on = 0; n = 0; last = -1; what = ''
+F, NAME = sys.argv[1:3]; img = bytearray(open(F, 'rb').read()[:0x3e0]); E = lambda k, d='0': os.environ.get(k, d); NAMED = bytes.fromhex(E('ID', '5033313037f70000'))
+OK = {*range(0, 0x160, 8), 0x2b0, 0x2b8, 0x2c0}; m, s = pty.openpty(); tty.setraw(s); log = open(F + '.log', 'w'); buf = b''; on = 0; n = 0; last = -1; what = ''; left = 0
 deaf, cut, lose, drop, noack = (int(E(k)) for k in ('DEAF', 'CUT', 'LOSE', 'DROP', 'NOACK')); open(NAME, 'w').write(os.ttyname(s))
 def say(t): log.write(t + '\n'); log.flush()
 def end():
-    global on, n, last, buf, what
+    global on, n, last, buf, what, left
     os.write(m, b'F')
     if n: open(F + '.out', 'wb').write(img); say('written %d' % n); time.sleep(float(E('BOOT', '.3'))); termios.tcflush(m, termios.TCIFLUSH); buf = b''
-    on = 0; n = 0; last = -1; what = ''
+    on = 0; n = 0; last = -1; what = ''; left = time.time()
 while True:
     if not select.select([m], [], [], 1)[0]: continue
     try: buf += os.read(m, 4096)
@@ -27,7 +28,7 @@ while True:
             on = 1; os.write(m, b'\x06')
         elif buf[:1] == b'E': buf = buf[1:]; end()
         elif on == 1 and buf[:1] == b'\x02':
-            buf = buf[1:]; on = 2
+            buf = buf[1:]; on = 2; ID = b'WGRA' + NAMED[4:] if E('GARBLE') == '1' or time.time() - left < .5 else NAMED
             if E('SLOW') == '1': os.write(m, ID[:5]); time.sleep(.33); os.write(m, ID[5:])
             else: os.write(m, ID)
         elif on in (2, 4) and buf[:1] == b'\x06': buf = buf[1:]; on = 3; os.write(m, b'\x06')

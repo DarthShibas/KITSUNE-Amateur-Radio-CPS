@@ -3,6 +3,14 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.81
+
+- **TD-M8S: writing no longer stops at the name "WGRA7".** That is the radio's normal name with its first letters garbled, most likely because the program greeted it
+  too soon after the end of a session. The program now waits a second before it greets the radio again, and a garbled name doesn't stop it: the memory shows which radio it is
+- **TD-M8S:** a BF-888 is still left alone, also with a garbled name
+- **TD-M8S:** if a write stops, the message lists the last exchanges on the cable. Send them along, and the cause can be found
+- Tried with a simulated radio that garbles its name in the same way. Writing isn't confirmed on a real TD-M8S yet
+
 ## CPS 2.80
 
 - **RT-4D: Contrast** is on the Settings page, in the group Screen, 1 to 15. It needs KITSUNE v2.27, which is new on the Firmware page. The radio's own menu has it too, and shows the change at once

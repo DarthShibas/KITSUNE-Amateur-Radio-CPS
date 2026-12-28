@@ -56,30 +56,37 @@ function buttons(m){if(!hasSet())return missing(m,'Buttons');
 const HELLO=[...'PROGRAM'].map(c=>c.charCodeAt(0)),ACK=[6];
 const LOST='No answer from the radio. Switch it off, push the plug all the way in, switch it on, wait until it has said its channel, and try again.';
 let other='';const text=b=>String.fromCharCode(...b).replace(/[^ -~]+/g,' ').trim(),hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ');
-async function knock(){other='';await xf([2],0,1,true);await nap(100);if((await xf(HELLO,1,700,true))[0]!==6)return false;
- const id=await xf([2],8,1500,true);if(id.length<5)return false;if(!/P3107/.test(text(id))){other=`This radio calls itself “${text(id)||'?'}”, and not P3107 as the TD-M8S does. Its answer: ${hex(id)}`;return false}
- return(await xf(ACK,1,700))[0]===6}
-const enter=async n=>{for(let t=0;t<n;t++){if(stop)throw new Err('');if(await knock())return true;if(other)throw new Err(other+'\n\nIt is left alone. Nothing was changed.');try{await xf([0x45],0,1)}catch(e){}await nap(500)}return false};
+// The last exchanges, for the message when something stops: what was sent > what came back
+let log=[];const xt=async(b,n,ms,f)=>{const r=await xf(b,n,ms,f);log.push(`${b.length>8?hex(b.slice(0,4))+'…':hex(b)} > ${n?r.length?hex(r):'none':'-'}`);if(log.length>16)log.shift();return r};
+const trail=()=>'\n\nIf it happens again, please send this along:\n'+log.join('\n');
+// The name ends with f7 00 00. The letters before can be garbled: a real one said WGRA7, with a part of PROGRAM in it, when it was greeted right after E.
+// So a name with that end is good enough here, and the memory decides (mine). any: this radio was looked at already, and only its answer counts
+async function knock(any){other='';await xt([2],0,1,true);await nap(100);if((await xt(HELLO,1,700,true))[0]!==6)return false;
+ const id=await xt([2],8,1500,true);if(id.length<5)return false;if(!any&&!/P3107/.test(text(id))&&!(id.length===8&&id[5]===0xf7&&!id[6]&&!id[7])){other=`This radio calls itself “${text(id)||'?'}”, and not P3107 as the TD-M8S does. Its answer: ${hex(id)}`;return false}
+ return(await xt(ACK,1,700))[0]===6}
+const enter=async(n,any)=>{for(let t=0;t<n;t++){if(stop)throw new Err('');if(await knock(any))return true;if(other)throw new Err(other+'\n\nIt is left alone. Nothing was changed.');try{await xt([0x45],0,1)}catch(e){}await nap(500)}return false};
 let cable='';const open=(p,two)=>{cable=p;return api(`/open?baud=9600${two?'&stop=2':''}&port=`+encodeURIComponent(p))};
 const bye=async()=>{try{await xf([0x45],0,1)}catch(e){}try{await api('/close')}catch(e){}};
-async function rd(a){const h=[0x57,a>>8,a&255,BL];for(let t=0;t<4;t++){const r=await xf([0x52,a>>8,a&255,BL],BL+4,700,true);if(r.length===BL+4&&h.every((x,i)=>x===r[i])){if((await xf(ACK,1,500))[0]===6)return r.slice(4)}await nap(300);await enter(2)}
- throw new Err('The radio stopped answering. Switch it off and on, push the plug all the way in and try again.')}
+async function rd(a){const h=[0x57,a>>8,a&255,BL];for(let t=0;t<4;t++){const r=await xt([0x52,a>>8,a&255,BL],BL+4,700,true);if(r.length===BL+4&&h.every((x,i)=>x===r[i])){if((await xt(ACK,1,500))[0]===6)return r.slice(4)}await nap(300);await enter(2,true)}
+ throw new Err('The radio stopped answering. Switch it off and on, push the plug all the way in and try again.'+trail())}
 // The BF-888 and others say P3107 too: whether the settings are where this radio has them tells them apart
 async function mine(){const d=new Uint8Array(SIZE).fill(255);for(const a of[0x2b0,0x2c0])d.set(await rd(a),a);return layout(d)}
-async function hello(p){await open(p);if(!await enter(8))throw new Err(LOST);if(!await mine())throw new Err('This radio answers like a TD-M8S, but its memory is laid out in another way. The Baofeng BF-888 and its relatives do that. It is left alone. Nothing was changed.')}
+async function hello(p){log=[];await open(p);if(!await enter(8))throw new Err(LOST);if(!await mine())throw new Err('This radio answers like a TD-M8S, but its memory is laid out in another way. The Baofeng BF-888 and its relatives do that. It is left alone. Nothing was changed.')}
 async function who(p){await open(p);try{if(!await enter(3))return null;const m=await mine();await bye();return m?{fw:''}:null}catch(e){if(other){await bye();return null}throw e}}
 async function readAll(name,f0,f1){const d=new Uint8Array(SIZE);for(let a=0;a<SIZE;a+=BL){if(stop)throw new Err('');if(!(a&31))step(name,f0+(f1-f0)*a/SIZE);d.set(await rd(a),a)}
  if(!layout(d))throw new Err('What the radio sent doesn’t look like a TD-M8S’s memory, so it is left alone.');return d}
 // The channels and the settings, block by block in order, as its maker's program does it. Nothing else: not the password, and never the calibration
 const OUT=[...Array(CEND/BL).keys()].map(k=>k*BL).concat(0x2b0,0x2b8,0x2c0);
 // A session is for reading or for writing: its maker's program leaves the first with E, waits for F and begins again before it writes, and CHIRP writes
-// in a session of its own too. In the one that has just read, the radio confirms no block
-async function fresh(two){await xf([0x45],1,1000,true);if(two){await api('/close');await open(cable,true)}return enter(8)}
-async function put(d,f0,f1){let k=0,bad=0;step('Writing… Don’t touch the cable.',f0);if(!await fresh())throw new Err('The radio didn’t answer when writing should begin. Nothing was changed. Switch it off and on and choose Write radio again.');
- while(k<OUT.length){const a=OUT[k];if(!(k&3))step('Writing… Don’t touch the cable.',f0+(f1-f0)*k/OUT.length);const r=await xf([0x57,a>>8,a&255,BL,...d.slice(a,a+BL)],1,1500,true);if(r[0]===6){k++;bad=0;continue}
+// in a session of its own too. In the one that has just read, the radio confirms no block. It gets a second to finish the old one
+async function fresh(two){await xt([0x45],1,1000,true);if(two){await api('/close');await open(cable,true)}await nap(1000);return enter(8,true)}
+async function put(d,f0,f1){let k=0,bad=0;step('Writing… Don’t touch the cable.',f0);
+ const part=()=>(k?`The radio took ${k} of ${OUT.length} blocks and then no more, so only a part is changed now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.`:'The radio took none of the blocks, so nothing was changed. Switch it off and on and choose Write radio again.')+trail();
+ if(!await fresh())throw new Err(part());
+ while(k<OUT.length){const a=OUT[k];if(!(k&3))step('Writing… Don’t touch the cable.',f0+(f1-f0)*k/OUT.length);const r=await xt([0x57,a>>8,a&255,BL,...d.slice(a,a+BL)],1,1500,true);if(r[0]===6){k++;bad=0;continue}
   // The same block once more in a new session, and then with two stop bits, as its maker's program has them
-  if(++bad>3||!await fresh(bad>1))throw new Err((k?`The radio took ${k} of ${OUT.length} blocks and then no more, so only a part is changed now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.`:'The radio took none of the blocks, so nothing was changed. Switch it off and on and choose Write radio again.')+`\n\nIf it happens again, this helps to find out why: block ${a.toString(16)}, answer ${r.length?hex(r):'none'}.`)}
- step('Asking the radio again…',f1);await xf([0x45],1,1000,true);await nap(1000);if(!await enter(10))throw new Err('Everything was sent, but the radio didn’t answer afterwards, so it couldn’t be checked. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.')}
+  if(++bad>3||!await fresh(bad>1))throw new Err(part())}
+ step('Asking the radio again…',f1);await xt([0x45],1,1000,true);await nap(1000);if(!await enter(10,true))throw new Err('Everything was sent, but the radio didn’t answer afterwards, so it couldn’t be checked. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.'+trail())}
 // Channels and known settings come from the file; everything else stays as it is on the radio, and is compared as well afterwards
 const KNOWN=[...SETS.flatMap(([,R])=>R).filter(r=>r[1]!==null).map(at),[SIDE,0,8]];
 function plan(old){const want=old.slice();want.set(img.subarray(0,CEND));if(hasSet())for(const[a,l,n]of KNOWN){const k=(1<<n)-1<<l;want[a]=want[a]&~k|img[a]&k}

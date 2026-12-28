@@ -1,11 +1,11 @@
 KITSUNE-CPS-UPDATE 1
-version 2.80
-bundle KITSUNE-CPS-2.80.bundle 1336366 bd11afac054b314801e22115e622a301e16f3d3b5d363534c4591e570a0bdf3e
+version 2.81
+bundle KITSUNE-CPS-2.81.bundle 1336998 bf5ae3e313e5fb6f93da2f768b6bb3e84d6c6b96545956e0dd1f73b4766a165f
 fw rt4d KITSUNE v2.27
 fw rt752 MIKA v2.7
 fw rt890 MIKA v3.14
 fw uv60d KITSUNE v2.22
-note RT-4D: Contrast is on the Settings page, in the group Screen, 1 to 15. It needs KITSUNE v2.27, which is new on the Firmware page. The radio's own menu has it too, and shows the change at once
-note RT-4D, KITSUNE v2.27: a lighter screen background. Dots that should be off showed as gray
-note Write radio sends the contrast with the other settings. These screens differ a little, so on a second radio it may need another number
-note Tried with an emulated radio running the real firmware, not on a real one yet. Nothing changed for the other radios
+note TD-M8S: writing no longer stops at the name "WGRA7". That is the radio's normal name with its first letters garbled, most likely because the program greeted it too soon after the end of a session. The program now waits a second before it greets the radio again, and a garbled name doesn't stop it: the memory shows which radio it is
+note TD-M8S: a BF-888 is still left alone, also with a garbled name
+note TD-M8S: if a write stops, the message lists the last exchanges on the cable. Send them along, and the cause can be found
+note Tried with a simulated radio that garbles its name in the same way. Writing isn't confirmed on a real TD-M8S yet
