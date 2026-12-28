@@ -3,6 +3,14 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.74
+
+- **RT-752: a list can name its zone.** When you add a list such as SHTF 200, choose a zone, and its name is right below. A zone without a name gets the name of the
+  list, and you can type another one. Before, the name had to be typed on the Zones page afterwards
+- A zone that has a name already keeps it, unless you change it there. Without a zone, the channels go in as before
+- **RT-752:** channels that are in two other zones already can't go into a third. The program says how many there are, instead of leaving them out silently
+- Tried with the real firmware in an emulator: added, named, written, and shown on the radio's screen. Not on a real radio yet
+
 ## CPS 2.73
 
 - **QRZ-1:** the check after Write radio works through the radio's restart. The QRZ-1 restarts when it has been written, and the program talked to it while it did. So it ended with

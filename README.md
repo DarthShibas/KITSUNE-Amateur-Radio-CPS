@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.73
+# KITSUNE CPS 2.74
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -40,13 +40,13 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.73
+## New in CPS 2.74
 
-- **QRZ-1:** the check after Write radio works through the radio's restart. The QRZ-1 restarts when it has been written, and the program talked to it while it did. So it ended with
-  "Write radio didn't finish", although everything had been written
-- **QRZ-1:** if it still doesn't answer after its restart, the program asks you to switch it off and on, and then goes on with the check. Before, you had to start again
-- The new check was tried with a simulated QRZ-1 that restarts in the same way, and not with a real one yet
-- Nothing changed for the other radios
+- **RT-752: a list can name its zone.** When you add a list such as SHTF 200, choose a zone, and its name is right below. A zone without a name gets the name of the
+  list, and you can type another one. Before, the name had to be typed on the Zones page afterwards
+- A zone that has a name already keeps it, unless you change it there. Without a zone, the channels go in as before
+- **RT-752:** channels that are in two other zones already can't go into a third. The program says how many there are, instead of leaving them out silently
+- Tried with the real firmware in an emulator: added, named, written, and shown on the radio's screen. Not on a real radio yet
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -54,8 +54,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.73.dmg](downloads/KITSUNE-CPS-2.73.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.73-mac.zip](downloads/KITSUNE-CPS-2.73-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.74.dmg](downloads/KITSUNE-CPS-2.74.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.74-mac.zip](downloads/KITSUNE-CPS-2.74-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).

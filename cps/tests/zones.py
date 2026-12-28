@@ -9,9 +9,9 @@ if K == 'rt4d':
     run = lambda mem, script: subprocess.Popen([A[0], 'fw', mem], stdin=subprocess.PIPE, stdout=open('emu.log', 'a'), text=True); boot, end = 'run 14000\n', 'savesf after.bin\nstat\n'
 else:
     subprocess.run([sys.executable, A[2], 'fw', 'new', A[1]], check=True)
-    run = lambda mem, script: subprocess.Popen([A[0], 'fw', mem], stdin=subprocess.PIPE, stdout=open('emu.log', 'a'), text=True); boot, end = 'adc 8 3050\nbk 1\npins 2\nrun 3500\nidle 4\n', 'save x after.bin\nstat\n'
+    run = lambda mem, script: subprocess.Popen([A[0], 'fw', mem], stdin=subprocess.PIPE, stdout=open('emu.log', 'a'), text=True); boot, end = 'adc 8 3050\nbk 1\npins 2\nrun 3500\nidle 40\n', 'save x after.bin\nstat\n'
 def radio(mem, script): p = run(mem, script); p.stdin.write(boot + script + end); p.stdin.close(); return p
-radio('new', 'run 60000\n' if K == 'rt4d' else 'run 5000\n').wait(); shutil.copy('after.bin', 'mem')	# its first start
+radio('new', 'run 60000\n' if K == 'rt4d' else 'run 5000\n').wait(); shutil.copy('after.bin', 'mem'); shutil.copy('mem', 'fresh')	# its first start
 def session(work, shot):
     if os.path.exists('pty.name'): os.remove('pty.name')
     p = radio('mem', 'pty 60\nrun %d\nshot %s.ppm\n' % (45000 if K == 'rt4d' else 6000, shot))
@@ -26,7 +26,7 @@ def session(work, shot):
         p.wait(400)
     finally: s.kill(); p.kill()
     shutil.copy('after.bin', 'mem')
-def write(g): g.click('header >> text=Write radio'); g.click('dialog >> text=Continue'); g.wait_for_selector('dialog >> text=/^(Done|OK|Close)$/', timeout=400000); r = g.inner_text('#dlg'); g.click('dialog button.go'); ok('written, read back the same', 'without a difference' in r, r)
+def write(g): g.click('header >> text=Write radio'); g.click('dialog >> text=Continue'); g.wait_for_selector('dialog >> text=/^(Done|OK|Close)$/', timeout=400000); r = g.inner_text('#dlg'); g.click('dialog button.go'); ok('written, read back the same', 'without a difference' in r, r.replace('\n', ' | '))
 def zone(g): g.click('nav >> text=Settings'); return g.get_by_label('Zone', exact=True) if K == 'rt4d' else g.locator('.set label:has-text("Zone") + select').first
 said = lambda g: zone(g).evaluate('e=>e.selectedOptions[0].textContent')
 # The list SHTF 200 as the page Add channels makes it, for this radio
@@ -53,4 +53,16 @@ else:
     def third(g):
         w = g.evaluate("(()=>{const old=img.slice();old[33120+41]=8;const i=all(R.nch,hasCh).find(i=>getCh(i).zone2),a=i<500?32*i:0,L=[],q=R.plan(old).map(t=>t.name);return [img[a+17]>15,q]})()"); ok('a radio with v2.6 would get one zone for each channel', w[0] and any('Channels' in x for x in w[1]), w)
 session(first, 'one'); session(second, 'two'); session(third, 'three')
+if K == 'rt752':	# a list goes into a zone and names it, all in one window
+    def add(g, card):
+        g.click('nav >> text="Add channels"'); g.wait_for_timeout(900); g.locator('.two .card', has_text=card).first.locator('text=Look and add…').click(); g.click('.bar button.go'); g.wait_for_selector('#dx select'); return g.locator('#dx select'), g.locator('#dx input')
+    sets = lambda g: {z: n for z, n in g.evaluate("R.sets().map(z=>[z.name,z.m.length])")}
+    def fourth(g):
+        z, n = add(g, 'SHTF 200'); ok('no zone unless one is chosen, and then no name either', z.input_value() == '0' and n.is_disabled() and n.input_value() == '')
+        z.select_option('3'); ok('a zone without a name gets the name of the list', n.is_enabled() and n.input_value() == 'SHTF 200', n.input_value()); g.screenshot(path='add.png')
+        n.fill('SHTF'); g.click('#db button.go'); g.wait_for_timeout(200); ok('or another one, typed there', sets(g).get('SHTF') == 200, sets(g))
+        z, n = add(g, 'Railroad'); z.select_option('3'); ok('a zone that has a name keeps it', n.input_value() == 'SHTF', n.input_value()); z.select_option('4'); had = n.input_value(); n.fill(''); g.click('#db button.go'); g.wait_for_timeout(200); ok('no name: it stays Zone 4', had != '' and 'SHTF' in sets(g) and g.evaluate("gname(32992+8+36,12)") == '', (had, sets(g)))
+        zone(g).select_option(label='SHTF'); write(g)
+    def fifth(g): ok('the radio has the zone, its name and its channels', said(g) == 'SHTF' and sets(g).get('SHTF') == 200, (said(g), sets(g)))
+    shutil.copy('fresh', 'mem'); session(fourth, 'four'); session(fifth, 'five')
 ok('no page errors', not errs, errs); log = open('emu.log').read(); ok('the firmware never crashed', 'FAULT' not in log and 'WATCHDOG' not in log); print('failed:', bad); sys.exit(bad > 0)
