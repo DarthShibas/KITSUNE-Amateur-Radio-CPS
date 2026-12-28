@@ -3,6 +3,17 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.93
+
+- **New radio: TIDRADIO TD-V2** (TID TD-V2), with the firmware it came with: all 16 channels, all settings of its maker's program and its side key, CSV files, a backup before every write,
+  and the full backup
+- **TD-V2:** opens and saves the .img files of CHIRP, where it is a Baofeng BF-888
+- **TD-V2:** its calibration is in the backup and is never written. Its maker's own program overwrites a part of that area with every write; this one leaves it alone
+- **TD-V2:** the frequencies can be changed, from 400 to 480 MHz. Its maker's program shows them but doesn't let you. How well the radio works outside FRS isn't known
+- **The TD-V2 and the TD-M8S give the same answer on the cable.** The program looks at the memory to tell them apart, and leaves the other one alone. Check radio says which of the two it is.
+  A real BF-888 looks like a TD-V2
+- Reading and writing work as on the TD-M8S, where they are confirmed on a real one. The TD-V2 was tried with a simulated radio and against its maker's program, **not on a real one yet**
+
 ## CPS 2.92
 
 - **RT-752, MIKA v2.8:** A and B have a zone each, and the radio's menu is new: groups, larger letters, and a list of all the choices for each setting

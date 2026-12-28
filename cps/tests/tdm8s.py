@@ -73,7 +73,7 @@ with sync_playwright() as P:
         pg.evaluate('dirty=false'); pg.select_option('#radio', sel); pg.click('nav >> text=Firmware'); pg.click('text=/^Check radio$/'); pg.locator('#dx select').select_option(R[k][1]); pg.click('dialog >> text=Continue'); t = time.time()
         while pg.inner_text('#dt') not in ('The right radio', 'Another radio', 'No radio answered') and time.time() - t < 90: pg.wait_for_timeout(200)
         r = pg.inner_text('#dlg'); pg.click('#db button:first-child'); return r
-    r = check('tdm8s', 'good'); ok('check radio', 'The right radio' in r, r); r = check('tdm8s', 'bf888'); ok('check: a BF-888 isn’t one', 'No radio answered' in r, r); r = check('uv13pro', 'good'); ok('and from another page', 'cable is a TD-M8S' in r, r); pg.evaluate('dirty=false'); pg.select_option('#radio', 'tdm8s')
+    r = check('tdm8s', 'good'); ok('check radio', 'The right radio' in r, r); r = check('tdm8s', 'bf888'); ok('check: a BF-888 isn’t one, and looks like a TD-V2', 'Another radio' in r and 'cable is a TD-V2' in r, r); r = check('uv13pro', 'good'); ok('and from another page', 'cable is a TD-M8S' in r, r); pg.evaluate('dirty=false'); pg.select_option('#radio', 'tdm8s')
     openf(IMGS[0]); pg.click('nav >> text=Channels'); pg.click('tr[data-i="8"]'); pg.screenshot(path='ch.png'); ok('no name field, no Medium', pg.get_by_label('Name', exact=True).count() == 0 and 'Medium' not in pg.inner_text('aside')); pg.click('tr[data-i="10"]', modifiers=['Shift']); ok('no Medium for several', 'Medium' not in pg.inner_text('aside')); pg.click('nav >> text=Help'); pg.screenshot(path='help.png', full_page=True)
     for r in pg.evaluate("RADIOS.map(r=>r.id)"):
         pg.select_option('#radio', r)

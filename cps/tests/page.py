@@ -1,5 +1,5 @@
 # The page itself, on every radio, with made-up channels: every page opens, channels are marked, moved, deleted and undone, a file and a CSV
-# give back what was saved, and files that belong to no radio, or to another one, are refused. The TD-M8S has no names, 22 slots and one band: there
+# give back what was saved, and files that belong to no radio, or to another one, are refused. The TD-M8S and TD-V2 have no names, 22 and 16 slots and one band: there
 # the frequencies are others and tell the channels apart. page.py; needs no radio and no files
 import os, subprocess, sys
 from playwright.sync_api import sync_playwright

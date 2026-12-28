@@ -1,11 +1,13 @@
 KITSUNE-CPS-UPDATE 1
-version 2.92
-bundle KITSUNE-CPS-2.92.bundle 1572732 c252b3f434cd3c701f3ebd4768441a1943f76aad4cd73569c3da6f646aac017c
+version 2.93
+bundle KITSUNE-CPS-2.93.bundle 1576897 4b5baedfa20a9dc8a069eb60d68b462aeae4a740837da15c37de6b4297f06216
 fw rt4d KITSUNE v2.28
 fw rt752 MIKA v2.8
 fw rt890 MIKA v3.15
 fw uv60d KITSUNE v2.22
-note RT-752, MIKA v2.8: A and B have a zone each, and the radio's menu is new: groups, larger letters, and a list of all the choices for each setting
-note RT-752: the Settings page has a zone for side A and one for side B. Each side goes to a channel of the zone you choose for it. With MIKA v2.7 or older there is one zone for both, as before, and a file from there gives its zone to both sides
-note The numbers behind the settings are the same as before. On the radio, press MENU and type one to go straight to it
-note Tried with the real firmware in an emulator, not on a real radio yet
+note New radio: TIDRADIO TD-V2 (TID TD-V2), with the firmware it came with: all 16 channels, all settings of its maker's program and its side key, CSV files, a backup before every write, and the full backup
+note TD-V2: opens and saves the .img files of CHIRP, where it is a Baofeng BF-888
+note TD-V2: its calibration is in the backup and is never written. Its maker's own program overwrites a part of that area with every write; this one leaves it alone
+note TD-V2: the frequencies can be changed, from 400 to 480 MHz. Its maker's program shows them but doesn't let you. How well the radio works outside FRS isn't known
+note The TD-V2 and the TD-M8S give the same answer on the cable. The program looks at the memory to tell them apart, and leaves the other one alone. Check radio says which of the two it is. A real BF-888 looks like a TD-V2
+note Reading and writing work as on the TD-M8S, where they are confirmed on a real one. The TD-V2 was tried with a simulated radio and against its maker's program, not on a real one yet

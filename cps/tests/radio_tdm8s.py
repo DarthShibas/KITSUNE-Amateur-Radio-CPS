@@ -1,3 +1,4 @@
+# V2=1: a TD-V2, whose channels begin at 0x10 and whose second settings are at 0x3c0.
 # A TD-M8S on a pseudo terminal, after what its maker's program and CHIRP's BF-888 driver do on the cable. radio_tdm8s.py memory.img namefile
 # DEAF=n: doesn't answer the first n times. CUT=n: stops answering at the nth block written, once. ID: another answer. BOOT: seconds it is away after E.
 # A session is for reading or for writing, whichever comes first, and E is answered with F: its maker's program leaves and begins again before it writes.
@@ -6,7 +7,7 @@
 # DROP=n: doesn't confirm the nth block, once. NOACK=n: never confirms the nth or a later one. STOP2=1: takes blocks with two stop bits only. LOSE=1: forgets one block. SLOW=1: a pause within its answer, as some BF-888 make. EAT=1: a write changes a byte of the calibration
 import os, pty, select, signal, sys, termios, time, tty
 F, NAME = sys.argv[1:3]; img = bytearray(open(F, 'rb').read()[:0x3e0]); E = lambda k, d='0': os.environ.get(k, d); NAMED = bytes.fromhex(E('ID', '5033313037f70000'))
-OK = {*range(0, 0x160, 8), 0x2b0, 0x2b8, 0x2c0}; m, s = pty.openpty(); tty.setraw(s); log = open(F + '.log', 'w'); buf = b''; on = 0; n = 0; last = -1; what = ''; left = 0; tired = False; greeted = 0; power = False
+V2 = E('V2') == '1'; OK = {*range(0x10, 0x110, 8), 0x2b0, 0x2b8, 0x3c0} if V2 else {*range(0, 0x160, 8), 0x2b0, 0x2b8, 0x2c0}; m, s = pty.openpty(); tty.setraw(s); log = open(F + '.log', 'w'); buf = b''; on = 0; n = 0; last = -1; what = ''; left = 0; tired = False; greeted = 0; power = False
 deaf, cut, lose, drop, noack = (int(E(k)) for k in ('DEAF', 'CUT', 'LOSE', 'DROP', 'NOACK')); open(NAME, 'w').write(os.ttyname(s))
 def say(t): log.write(t + '\n'); log.flush()
 def end():
@@ -59,8 +60,8 @@ while True:
             if a <= last: say('out of order %x' % a)
             last = a; n += 1
             if cut and n == cut: cut = 0; say('cut'); on = 0; n = 0; last = -1; continue
-            if lose and a == 8: lose = 0
+            if lose and a == (0x18 if V2 else 8): lose = 0
             else: img[a:a + 8] = d
-            if E('EAT') == '1': img[0x3c1] = 0x7f
+            if E('EAT') == '1': img[0x301 if V2 else 0x3c1] = 0x7f
             os.write(m, b'\x06')
         else: say('unexpected ' + buf[:4].hex() + ' in state %d' % on); buf = b''

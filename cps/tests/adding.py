@@ -57,7 +57,7 @@ with sync_playwright() as P:
             if len(c) != min(want, room): allbad.append((name, want, len(c)))
             for x in c:
                 if not x[7] and not (p.evaluate('f=>ham(Math.round(f*1e5))', x[2])) and not p.evaluate('!!R.fixed'): allbad.append(('transmits', x))
-        ok(f'{r}: every list goes in, and only ham and GMRS can transmit', not allbad and sum(n0.values()) > 20, (allbad, n0)); sums[r] = n0
+        ok(f'{r}: every list goes in, and only ham and GMRS can transmit', not allbad and sum(n0.values()) > min(20, p.evaluate('R.nch') - 1), (allbad, n0)); sums[r] = n0
     print('     ', {r: sum(v.values()) for r, v in sums.items()}); ok('SSB satellites only on radios with SSB', bool(sums['rt890']['Satellites with SSB']) and not sums['rt752']['Satellites with SSB'], sums['rt890'])
     # on paper
     p.select_option('#radio', 'qrz1'); p.evaluate("empty();tab='Add channels';FIND.rows=null;draw()"); src = open(ROOT + '/update/channels.txt', encoding='utf-8').read().split('\nset ')
@@ -109,7 +109,7 @@ with sync_playwright() as P:
         if len(allc) != min(full, n0 + 2): bad1.append(('number', len(allc), n0))
         if 'in the radio already' not in d or named and 'MY GMRS becomes GMRS 15' not in d: bad1.append(d)
         ok(f'{r}: SHTF 200 takes over channels that are the same, and only those', not bad1, bad1)
-        if r not in ('tdm8s', 'uv5rx3'):
+        if r not in ('tdm8s', 'tdv2', 'uv5rx3'):
             before = p.evaluate('[...img].join()'); p.evaluate("tab='Add channels';FIND.rows=null;draw()"); p.locator('.two .card:has-text("SHTF") >> text=Look and add…').click(); p.click('.bar button.go'); d = dlg(); p.click('#db button.go'); p.wait_for_timeout(120); ok('   adding it again adds nothing', len(ch()) == len(allc) and ('go into free slots' not in d) and 'becomes' not in d and 'transmit outside' not in d and ('left out' in d) == (len(allc) == full) and (r == 'rt4d' or p.evaluate('[...img].join()') == before), (d, len(ch())))
     p.select_option('#radio', 'uv60d'); p.evaluate("empty();setCh(0,{...newCh(),name:'MINE',rx:44600000,tx:44600000});R.picker('').done([0],new Set())"); p.evaluate("(()=>{const q=R.picker('');q.el.querySelector('select').value='1';q.done([0],new Set())})()"); z = p.evaluate('JSON.stringify(R.sets().map(s=>s.m))'); p.evaluate("tab='Add channels';FIND.rows=null;draw()"); p.locator('.two .card:has-text("SHTF") >> text=Look and add…').click(); p.click('.bar button.go'); dlg(); p.click('#db button.go'); p.wait_for_timeout(100); ok('UV60D: a channel stays in its zone', '0' in z and p.evaluate('JSON.stringify(R.sets().map(s=>s.m))') == z, z)
     p.evaluate("undo()"); ok('   Undo takes it all back', len(ch()) == 1 and ch()[0][0].strip() == 'MINE', ch()[:2]); p.select_option('#radio', 'rt4d'); p.evaluate("empty();tab='Add channels';FIND.rows=null;draw()"); p.locator('.two .card:has(h3:has-text("Weather")) >> text=Look and add…').click()

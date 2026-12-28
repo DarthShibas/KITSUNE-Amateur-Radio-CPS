@@ -1,4 +1,4 @@
-# Made-up radio memories for the emulators, without anybody's data: made.py rt4d|rt890|uv13pro|uv5rx3|rt900bt|uv9px|uv980p|tdm8s|qrz1|ft5d out.bin. A few channels, a zone, plausible settings.
+# Made-up radio memories for the emulators, without anybody's data: made.py rt4d|rt890|uv13pro|uv5rx3|rt900bt|uv9px|uv980p|tdm8s|tdv2|qrz1|ft5d out.bin. A few channels, a zone, plausible settings.
 # The RT-752's is fixture.py in MIKA-RT-752, the UV60D's comes from uv60d_keys.py. Start the firmware once with it before other tests
 import base64, os, subprocess, sys
 from playwright.sync_api import sync_playwright
@@ -7,6 +7,9 @@ S = subprocess.Popen(['perl', C + '/server.pl'], env={**os.environ, 'KITSUNE_NO_
 JS = """async k=>{use(RADIOS.find(r=>r.id===k));empty();[14652000,14694000,44600000,46256250,14600000,44900000].forEach((f,i)=>setCh(i,{...newCh(),name:'Test '+(i+1),rx:f,tx:f}));if(k==='rt4d')R.picker('Local').done([0,2,4]);
  if(k==='tdm8s'){empty();for(let i=0;i<22;i++){const f=i<7?46256250+i*2500:i<14?46756250+(i-7)*2500:46255000+(i-14)*2500;setCh(i,{...newCh(),rx:f,tx:f,narrow:true,high:i<7||i>13,txt:i===3?'100.0':'',rxt:i===3?'100.0':''});img[16*i+12]&=0xfd}
   img.fill(0,0x160,0x2b0);img.set([1,0,0,0,1,0,1,1,1],0x2b0);img.set([3,3,3,2],0x2c0);for(let a=0x370;a<0x3e0;a++)img[a]=a*7&127}
+ // A TD-V2 as its maker's program fills it: FRS 1 to 7, 15 to 22 and 1 again. 0x380 to 0x3bf as that program leaves it
+ if(k==='tdv2'){empty();for(let i=0;i<16;i++){const f=i<7?46256250+i*2500:i<15?46255000+(i-7)*2500:46256250;setCh(i,{...newCh(),rx:f,tx:f,narrow:true,high:true,txt:i===3?'131.8':i===8?'D743I':'',rxt:i===3?'131.8':i===8?'D743I':''});img[16*i+28]&=0xfd}
+  img.set([1,0,0,0,1,1,1,1,0],0x2b0);for(let a=0x300;a<0x380;a++)img[a]=a*7&127;img.set([3,3,1,4],0x3c0)}
  if(k==='uv13pro')img.fill(0,0x8040,0x8380);if(k==='rt900bt'){img.fill(0,0x8000,0x8040);img.fill(0,0x9000,0x9040);img.set([4,1,0,5,1,4,1,0],0x9000);img.set([4,5,7,0],0x902a);img.fill(255,0xa000,0xa140);img.set([1,2,3],0xa000);for(let a=0xf000;a<0xf240;a++)img[a]=a*7&255;img.set([1,1,0x36,1,0x80,1,4,0,5,0x20,1,2,0,2,0x60,255,1,3,0x30,4,0],0xf230)}if(k==='uv9px'){const T=(a,t)=>[...t].forEach((c,i)=>img[a+i]=c.charCodeAt(0)),W=(a,L)=>L.forEach((v,i)=>{img[a+2*i]=v>>8;img[a+2*i+1]=v&255});img.fill(0xa6,0,0x740);T(0x40,'000000');img.fill(255,0x46,0x48);T(0x48,'000000');img.fill(255,0x4e,0x50);T(0x50,'UV9PX+    ');W(0x60,[1080,1800,4000,5120,3500,3990,7000,9860,2190,2500,1360,1740,4000,5120,1360,1740]);
   W(0x740,[...Array(20).keys()].map(i=>881+10*i));[0x780,0x800].forEach(a=>img.set([0,0xdf,0x92,0x60,0,0,0xea,0x60,3,0xe8,0,0,3,0xd0,1,0],a));[0x790,0x810].forEach(a=>img.set([2,0xa8,0x8a,0xc0,0,0,0,0,0,0,0,0,3,0xd0,0,0],a));img.set([2,0x16,0xe,0xc0,0,0,0,0,0,0,0,0,3,0xc1,0,0],0x820);img.set([4,0x2c,0x1d,0x80,0,0,0,0,0,0,0,0,3,0xc1,0,0],0x830);img.set([1,0x55,8,0xb0,0,0,0,0,0,0,0,0,3,0xd0,0,0],0x840);
   img.set([3,0,1,0,0,5,0,1,1,1,2,5,5,5,5,5],0x860);img.set([3,0,2,0,0,5,1,1,1,0,2,5,5,5,5,5],0x870);img.set([1,1,0,0,0,255,1,1,0,0,255,3,1,2,0,0,11,5,0,1,2,0,0,2,3,0,0,0,30,1,0,0,1,1,0,0,0,1,0,0,0,1,0,0,0,0,1,10,4,56,38,122,5,80,20,0,0,0,0,0,1,1,0,0],0x880);
@@ -29,14 +32,14 @@ JS = """async k=>{use(RADIOS.find(r=>r.id===k));empty();[14652000,14694000,44600
   [0,2,3<<11,3<<11|1].forEach((v,i)=>P(0x1540+2*i,v>>8,v&255));T(0xef6,'MADE UP');P(0x540,0,0);P(0x588,0,0)}
  if(k==='uv5rx3'){const T=(a,t)=>[...t].forEach((c,i)=>img[a+i]=c.charCodeAt(0));img.set([0xaa,0x30,0x76,4,0,5,0x20,0xdd]);setCh(6,{...newCh(),name:'Test 7',rx:22350000,tx:22350000});for(let i=0;i<15;i++)img.fill(i%10,0xb08+16*i,0xb0d+16*i);img.fill(255,0xc88,0xcc8);img.set([1,1,9],0xc92);img[0xc97]=0;img.set([8,0,8,0,8,0xfe,255,255,3,3],0xcb2);
   img.set([3,1,0,4,0,0,24,1,0,3,0,0,0,0,0,0,3,0,1,0,5,1,1,0,0,0,0,0,0,1,3,2,0,0,0,1,5,0,1,0,1,0,0x1f,0,1,0,8,0],0xe28);img.fill(0,0xf08,0xf48);img.set([1,3,6,0,2,5,0,0],0xf10);img.set([4,7,0,6,2,5,0,0],0xf30);img[0xf42]=1;T(0x1818,'MADEUP 000000 ');T(0x1828,'KITSUNE  TEST ');T(0x1838,'HN5RV011');for(let a=0x1848;a<0x1908;a++)img[a]=a*7&127;img.set([1,1,0x36,2,0x60,1,4,0,5,0x20,0,14,15,16,17,21],0x1908)}
- const f=k==='ft5d'||k==='uv13pro'||k==='uv5rx3'||k==='rt900bt'||k==='uv9px'||k==='uv980p'||k==='tdm8s'||k==='qrz1'?new Uint8Array(await new Blob(R.build(img)).arrayBuffer()):img;
+ const f=k==='ft5d'||k==='uv13pro'||k==='uv5rx3'||k==='rt900bt'||k==='uv9px'||k==='uv980p'||k==='tdm8s'||k==='tdv2'||k==='qrz1'?new Uint8Array(await new Blob(R.build(img)).arrayBuffer()):img;
  let s='';for(const x of f)s+=String.fromCharCode(x);dirty=false;return btoa(s)}"""
 try:
     with sync_playwright() as P: b = P.chromium.launch(executable_path='/usr/bin/google-chrome'); g = b.new_page(); g.goto(url); g.wait_for_selector('.empty'); d = bytearray(base64.b64decode(g.evaluate(JS, K))); b.close()
 finally: S.kill()
 if K == 'rt4d':  # where the radio has what a file has: see fromDump in rt4d.js. DTCN marks the settings page
     m = bytearray(b'\xff' * (16 << 20)); m[0x4000:0x10000] = d[0x1000:0xd000]; m[0x5c000:0x6c000] = d[0xd000:0x1d000]; m[0x7c000:0x7f000] = d[0x1d000:0x20000]; m[0x1c000:0x3c000] = d[0x23000:0x43000]; m[0x2ffc:0x3000] = b'DTCN'
-elif K in ('uv13pro', 'uv5rx3', 'rt900bt', 'uv9px', 'uv980p', 'tdm8s', 'qrz1', 'ft5d'): m = d  # a CHIRP file, notes included, or the FT5D's BACKUP.dat
+elif K in ('uv13pro', 'uv5rx3', 'rt900bt', 'uv9px', 'uv980p', 'tdm8s', 'tdv2', 'qrz1', 'ft5d'): m = d  # a CHIRP file, notes included, or the FT5D's BACKUP.dat
 else:
     d[:0x60] = b'MADE UP'.ljust(16) + b'\0' * 16 + b'TEST'.ljust(16) + bytes([0x82, 0x32, 0x40, 6, 0, 12, 0x33, 0xe8, 3, 0, 0, 0x06, 0, 0, 2, 0]) + b'\0' * 32; d[0x37:0x39] = (1000).to_bytes(2, 'little')
     m = bytearray(b'\xff' * (4 << 20)); m[0x3bf000:0x3c0000] = b'\x9a' + b'\x40' * 0xfff; m[0x3c1000:0x3cb000] = d

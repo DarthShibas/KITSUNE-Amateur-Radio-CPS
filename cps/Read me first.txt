@@ -1,9 +1,10 @@
-KITSUNE CPS 2.92 for macOS
+KITSUNE CPS 2.93 for macOS
 Radtel RT-4D (KITSUNE, REFW), RT-890 (MIKA), RT-752 (MIKA)
 KSUN UV60D (KITSUNE), the same radio as the Quansheng UV-K5, and
 Baofeng UV-13 Pro V2 and UV-5RX3, Radtel RT-900 BT, Wouxun KG-UV9PX+
-and KG-UV980P, TIDRADIO TD-M8S, Explorer QRZ-1 and Yaesu FT5DR (their
-own firmware: channels and settings only; the FT5DR through its SD card)
+and KG-UV980P, TIDRADIO TD-M8S and TD-V2, Explorer QRZ-1 and Yaesu FT5DR
+(their own firmware: channels and settings only; the FT5DR through its
+SD card)
 
 1. Drag KITSUNE CPS onto Applications. If an older version is there, quit it
    first (Help > Quit KITSUNE CPS) and choose Replace.

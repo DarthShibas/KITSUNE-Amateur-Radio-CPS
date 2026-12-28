@@ -1,4 +1,4 @@
-# GMRS on every radio: the 30 channels are added and transmit, on the TD-M8S the first 22, which is all it has; other services stay receive only. gmrs.py CPS_DIR
+# GMRS on every radio: the 30 channels are added and transmit, on the TD-M8S the first 22 and on the TD-V2 the first 16, which is all they have; other services stay receive only. gmrs.py CPS_DIR
 import subprocess, os, sys
 from playwright.sync_api import sync_playwright
 C = os.path.abspath(sys.argv[1]); s = subprocess.Popen(['perl', 'server.pl'], cwd=C, env={**os.environ, 'KITSUNE_NO_OPEN': '1', 'KITSUNE_PORTS': '', 'KITSUNE_CHILD': '1'}, stdout=subprocess.PIPE, text=True); url = s.stdout.readline().strip(); bad = 0
@@ -10,7 +10,7 @@ with sync_playwright() as P:
         G = lambda t: (pg.click('.bar button:text-is("GMRS…")', timeout=4000), pg.click(f'dialog button:has-text("{t}")', timeout=4000))
         G('Add channels'); pg.click('dialog button:text-is("Add")', timeout=4000); pg.wait_for_timeout(200)
         g = pg.evaluate("all(R.nch,hasCh).map(i=>getCh(i)).map(c=>[c.name,c.rx,c.tx,rxOnly(c),c.high,c.narrow])")
-        N = min(30, pg.evaluate('R.nch')); ok = len(g) == N and not any(x[3] for x in g) and g[0][1:3] == [46256250, 46256250] and g[-1][1:3] == [46272500, 46772500 if N == 30 else 46272500] and g[-1][0] == (('GMRS 22R' if pg.evaluate('R.nameLen') > 7 else 'GMRS22R') if N == 30 else 'FRS 22') and not g[7][4]
+        N = min(30, pg.evaluate('R.nch')); last = {30: [46272500, 46772500], 22: [46272500] * 2, 16: [46257500] * 2}[N]; ok = len(g) == N and not any(x[3] for x in g) and g[0][1:3] == [46256250, 46256250] and g[-1][1:3] == last and g[-1][0] == (('GMRS 22R' if pg.evaluate('R.nameLen') > 7 else 'GMRS22R') if N == 30 else f'FRS {N}') and not g[7][4]
         if pg.evaluate('!!R.fixed'):  # the FT5D has no receive only for a channel, so there is nothing to set
             bad += not ok; print('ok  ' if ok else 'FAIL', r, len(g), 'no receive only', '' if ok else g); continue
         # set to receive only, then let transmit again; another service stays receive only
