@@ -149,6 +149,7 @@ has one side key: monitor, power, alarm or nothing. The buttons of the UV-5RX3, 
 | Startup beep, key beep, voice prompts | A switch for each. RT-890: all three. RT-752 and UV60D: both beeps, no voice. RT-4D: makes none of them yet |
 | Scan | Goes on when the signal ends. The lamp flashes meanwhile; "Scan lamp" switches that off. RT-890: "Standby lamp" for the flash in standby |
 | VOX, roger beep, weather alert, automatic key lock | Off |
+| Contrast | RT-4D: 4 of 15, lower if gray dots show in the background, higher if the letters are pale. The UV60D has it too |
 | FM broadcast | 40 stations with names, 87.5 to 108 MHz. RDS on the RT-752; the FM chips of the other three have none |
 
 ## Transmit power
