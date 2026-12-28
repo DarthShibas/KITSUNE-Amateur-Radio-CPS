@@ -21,8 +21,8 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - **Every setting and every button of the radio**, with the same names, groups and order for the four with our firmware
 - The **UV-13 Pro V2** and the **RT-900 BT** too, with their maker's firmware: channels and settings, and the side keys of the RT-900 BT, but not
   their FM stations. Reading and writing are confirmed on a real one of each
-- **RT-900 BT: puts Radtel's own firmware back on the radio**, from Radtel's file, and repairs it when an update broke off. Tried with Radtel's own update
-  programs on a computer, not on a real radio yet
+- **RT-900 BT: puts Radtel's own firmware back on the radio**, from Radtel's file, and repairs it when an update broke off. The whole way is confirmed on a real
+  radio that had this version already, so nothing had to be written. Writing another version was tried with Radtel's own update programs on a computer
 - The **KG-UV9PX+** with its maker's firmware: channels and all settings, its 20 FM stations, side keys, scan groups, call list and VFO.
   Reading, writing, the full backup and SHTF 200 as a scan group are confirmed on a real one
 - The **KG-UV980P**, a mobile radio for 10 m, 6 m, 2 m and 70 cm, the same way: channels and all settings, 20 FM stations, keys, scan groups and VFO.
