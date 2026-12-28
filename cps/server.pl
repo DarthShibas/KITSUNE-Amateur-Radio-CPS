@@ -276,7 +276,7 @@ sub cardput {	# over the old one, in its place, and read back. Gives back an err
 sub ser_close { if (defined $fd) { POSIX::close($fd); undef $fd; $openname = '' } }
 
 sub ser_open {
-	my ($name, $baud) = @_;
+	my ($name, $baud, $two) = @_;
 	ser_close();
 	return "That port isn't there any more. Plug the cable in and refresh the list." unless grep { $_ eq $name } ports();
 	$fd = POSIX::open($name, O_RDWR | O_NOCTTY | O_NONBLOCK);
@@ -285,7 +285,7 @@ sub ser_open {
 	unless ($t->getattr($fd)) { my $e = "$!"; ser_close(); return "Not a serial port: $e" }
 	my $sp = $mac ? $baud : { 115200 => 0010002, 57600 => 0010001, 38400 => 0000017, 19200 => 0000016, 9600 => 0000015 }->{$baud};	# the BSD speeds are the plain numbers
 	$t->setiflag(0); $t->setoflag(0); $t->setlflag(0);
-	$t->setcflag(POSIX::CS8() | POSIX::CREAD() | POSIX::CLOCAL());	# 8N1, no flow control
+	$t->setcflag(POSIX::CS8() | POSIX::CREAD() | POSIX::CLOCAL() | ($two ? POSIX::CSTOPB() : 0));	# 8N1, or 8N2 if asked for; no flow control
 	$t->setcc(POSIX::VMIN(), 0); $t->setcc(POSIX::VTIME(), 0);
 	$t->setispeed($sp); $t->setospeed($sp);
 	unless ($t->setattr($fd, POSIX::TCSANOW())) { my $e = "$!"; ser_close(); return "Couldn't set the port up: $e" }
@@ -412,7 +412,7 @@ sub handle {
 		my $b = slurp($f);
 		return defined $b ? reply($c, '200 OK', 'application/octet-stream', $b) : fail($c, $denied);
 	}
-	if ($path eq '/open') { my $b = arg($q, 'baud') =~ /^(9600|19200|38400|57600)$/ ? $1 : 115200; my $e = ser_open(arg($q, 'port'), $b); return $e ? fail($c, $e) : reply($c, '200 OK', 'text/plain', '') }
+	if ($path eq '/open') { my $b = arg($q, 'baud') =~ /^(9600|19200|38400|57600)$/ ? $1 : 115200; my $e = ser_open(arg($q, 'port'), $b, (arg($q, 'stop') // '') eq '2'); return $e ? fail($c, $e) : reply($c, '200 OK', 'text/plain', '') }
 	if ($path eq '/close') { ser_close(); return reply($c, '200 OK', 'text/plain', '') }
 	if ($path eq '/xfer') {
 		my ($n, $ms) = (int(arg($q, 'n') || 0), int(arg($q, 'ms') || 1000));

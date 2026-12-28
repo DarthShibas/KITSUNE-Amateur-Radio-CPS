@@ -3,6 +3,14 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.76
+
+- **TD-M8S: writing changed.** Reading a real one worked, but Write radio stopped with "The radio didn't confirm a block". Its maker's program always begins a
+  new session with the radio before it writes. This program sent the channels in the one it had just read in, and now begins a new one too
+- **TD-M8S:** if the radio leaves a block unanswered, the program connects again and goes on from there, instead of giving up at once
+- **TD-M8S:** if it stops all the same, the message says how many blocks the radio took. When it took none, nothing on the radio was changed
+- The new writing was tried with a simulated radio that behaves the same way, and gave the same error before. It isn't confirmed on a real TD-M8S yet
+
 ## CPS 2.75
 
 - **UV60D: the three zones have names,** 10 letters each, on the Zones page. They show in every list of zones here, and on the radio with KITSUNE v2.22,

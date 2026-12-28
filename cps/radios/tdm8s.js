@@ -60,7 +60,7 @@ async function knock(){other='';await xf([2],0,1,true);await nap(100);if((await 
  const id=await xf([2],8,1500,true);if(id.length<5)return false;if(!/P3107/.test(text(id))){other=`This radio calls itself “${text(id)||'?'}”, and not P3107 as the TD-M8S does. Its answer: ${hex(id)}`;return false}
  return(await xf(ACK,1,700))[0]===6}
 const enter=async n=>{for(let t=0;t<n;t++){if(stop)throw new Err('');if(await knock())return true;if(other)throw new Err(other+'\n\nIt is left alone. Nothing was changed.');try{await xf([0x45],0,1)}catch(e){}await nap(500)}return false};
-const open=p=>api('/open?baud=9600&port='+encodeURIComponent(p));
+let cable='';const open=(p,two)=>{cable=p;return api(`/open?baud=9600${two?'&stop=2':''}&port=`+encodeURIComponent(p))};
 const bye=async()=>{try{await xf([0x45],0,1)}catch(e){}try{await api('/close')}catch(e){}};
 async function rd(a){const h=[0x57,a>>8,a&255,BL];for(let t=0;t<4;t++){const r=await xf([0x52,a>>8,a&255,BL],BL+4,700,true);if(r.length===BL+4&&h.every((x,i)=>x===r[i])){if((await xf(ACK,1,500))[0]===6)return r.slice(4)}await nap(300);await enter(2)}
  throw new Err('The radio stopped answering. Switch it off and on, push the plug all the way in and try again.')}
@@ -72,9 +72,14 @@ async function readAll(name,f0,f1){const d=new Uint8Array(SIZE);for(let a=0;a<SI
  if(!layout(d))throw new Err('What the radio sent doesn’t look like a TD-M8S’s memory, so it is left alone.');return d}
 // The channels and the settings, block by block in order, as its maker's program does it. Nothing else: not the password, and never the calibration
 const OUT=[...Array(CEND/BL).keys()].map(k=>k*BL).concat(0x2b0,0x2b8,0x2c0);
-async function put(d,f0,f1){for(let k=0;k<OUT.length;k++){const a=OUT[k];if(!(k&3))step('Writing… Don’t touch the cable.',f0+(f1-f0)*k/OUT.length);const r=await xf([0x57,a>>8,a&255,BL,...d.slice(a,a+BL)],1,3000,true);
-  if(r[0]!==6)throw new Err('The radio didn’t confirm a block, so only some of the channels are changed now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.')}
- step('Asking the radio again…',f1);await xf([0x45],0,1);await nap(1500);if(!await enter(10))throw new Err('Everything was sent, but the radio didn’t answer afterwards, so it couldn’t be checked. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.')}
+// A session is for reading or for writing: its maker's program leaves the first with E, waits for F and begins again before it writes, and CHIRP writes
+// in a session of its own too. In the one that has just read, the radio confirms no block
+async function fresh(two){await xf([0x45],1,1000,true);if(two){await api('/close');await open(cable,true)}return enter(8)}
+async function put(d,f0,f1){let k=0,bad=0;step('Writing… Don’t touch the cable.',f0);if(!await fresh())throw new Err('The radio didn’t answer when writing should begin. Nothing was changed. Switch it off and on and choose Write radio again.');
+ while(k<OUT.length){const a=OUT[k];if(!(k&3))step('Writing… Don’t touch the cable.',f0+(f1-f0)*k/OUT.length);const r=await xf([0x57,a>>8,a&255,BL,...d.slice(a,a+BL)],1,1500,true);if(r[0]===6){k++;bad=0;continue}
+  // The same block once more in a new session, and then with two stop bits, as its maker's program has them
+  if(++bad>3||!await fresh(bad>1))throw new Err((k?`The radio took ${k} of ${OUT.length} blocks and then no more, so only a part is changed now. Switch it off and on and choose Write radio again. Backups… at the top has the copy from just before.`:'The radio took none of the blocks, so nothing was changed. Switch it off and on and choose Write radio again.')+`\n\nIf it happens again, this helps to find out why: block ${a.toString(16)}, answer ${r.length?hex(r):'none'}.`)}
+ step('Asking the radio again…',f1);await xf([0x45],1,1000,true);await nap(1000);if(!await enter(10))throw new Err('Everything was sent, but the radio didn’t answer afterwards, so it couldn’t be checked. Switch it off and on, then choose Write radio once more: if all is well, it says that there is nothing to write.')}
 // Channels and known settings come from the file; everything else stays as it is on the radio, and is compared as well afterwards
 const KNOWN=[...SETS.flatMap(([,R])=>R).filter(r=>r[1]!==null).map(at),[SIDE,0,8]];
 function plan(old){const want=old.slice();want.set(img.subarray(0,CEND));if(hasSet())for(const[a,l,n]of KNOWN){const k=(1<<n)-1<<l;want[a]=want[a]&~k|img[a]&k}

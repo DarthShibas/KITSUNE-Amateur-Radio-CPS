@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.75
+# KITSUNE CPS 2.76
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -24,7 +24,8 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - The **KG-UV9PX+** with its maker's firmware: channels and all settings, its 20 FM stations, side keys, scan groups, call list and VFO
 - The **KG-UV980P**, a mobile radio for 10 m, 6 m, 2 m and 70 cm, the same way: channels and all settings, 20 FM stations, keys, scan groups and VFO
 - The **UV-5RX3** for 2 m, 1.25 m and 70 cm, with its maker's firmware: channels, all settings, DTMF codes, band limits and VFO
-- The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key
+- The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key.
+  Reading is confirmed on a real one, writing not yet
 - The **QRZ-1** with its maker's firmware: its 200 channels, settings, 24 FM stations and VFO, and files from RT Systems.
   Reading and writing are confirmed on a real one
 - The **FT5DR** through its SD card: channels, banks, home channels, scan limits, APRS, WIRES-X and most settings
@@ -40,14 +41,13 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.75
+## New in CPS 2.76
 
-- **UV60D: the three zones have names,** 10 letters each, on the Zones page. They show in every list of zones here, and on the radio with KITSUNE v2.22,
-  which is new on the Firmware page. A zone without a name stays Zone 1, 2 or 3
-- **UV60D: Add channels offers the name of the list** for a zone that has none, such as SHTF, as on the RT-752. It can be changed before adding
-- **How many channels fit is said more clearly.** A zone of the UV60D has no limit of its own, but the radio holds 200 channels in all. When few slots
-  are free, Add channels now says how many the radio holds and how many are used. The same sentence helps on every radio
-- On a real UV60D, reading, writing and adding SHTF 200 worked with CPS 2.72. The names were tried with an emulated radio running the real firmware
+- **TD-M8S: writing changed.** Reading a real one worked, but Write radio stopped with "The radio didn't confirm a block". Its maker's program always begins a
+  new session with the radio before it writes. This program sent the channels in the one it had just read in, and now begins a new one too
+- **TD-M8S:** if the radio leaves a block unanswered, the program connects again and goes on from there, instead of giving up at once
+- **TD-M8S:** if it stops all the same, the message says how many blocks the radio took. When it took none, nothing on the radio was changed
+- The new writing was tried with a simulated radio that behaves the same way, and gave the same error before. It isn't confirmed on a real TD-M8S yet
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -55,8 +55,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.75.dmg](downloads/KITSUNE-CPS-2.75.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.75-mac.zip](downloads/KITSUNE-CPS-2.75-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.76.dmg](downloads/KITSUNE-CPS-2.76.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.76-mac.zip](downloads/KITSUNE-CPS-2.76-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).

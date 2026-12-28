@@ -11,7 +11,7 @@ def radio(n, mem, **env):
     return L, open(n + '.pty').read()
 k888 = b'\xff' * 16 + a[:0x100] + b'\xff' * (0x2b0 - 0x110) + bytes([1, 0, 0, 0, 2, 0, 1, 1, 0, 0]) + b'\xff' * 0x106 + bytes([3, 3, 1, 10]) + b'\xff' * 12 + bytes.fromhex('0000f7373031335 0'.replace(' ', '')) + b'\xff' * 8  # as a BF-888 has it
 assert len(k888) == N, len(k888)
-R = {k: radio(k, *v[:1], **v[1]) for k, v in {'good': (a, {'DEAF': '1'}), 'slow': (a, {'SLOW': '1', 'BOOT': '4'}), 'bf888': (k888, {}), 'other': (a, {'ID': '5033323037332100'}), 'cut': (a, {'CUT': '20'}), 'lose': (a, {'LOSE': '1'}), 'eat': (a, {'EAT': '1'}), 'dead': (a, {'DEAF': '999'})}.items()}
+R = {k: radio(k, *v[:1], **v[1]) for k, v in {'good': (a, {'DEAF': '1'}), 'slow': (a, {'SLOW': '1', 'BOOT': '4'}), 'bf888': (k888, {}), 'other': (a, {'ID': '5033323037332100'}), 'cut': (a, {'CUT': '20'}), 'lose': (a, {'LOSE': '1'}), 'eat': (a, {'EAT': '1'}), 'drop': (a, {'DROP': '30'}), 'none': (a, {'NOACK': '1'}), 'part': (a, {'NOACK': '12'}), 'stop2': (a, {'STOP2': '1'}), 'dead': (a, {'DEAF': '999'})}.items()}
 S = subprocess.Popen(['perl', C + '/server.pl'], env={**os.environ, 'KITSUNE_NO_OPEN': '1', 'KITSUNE_PORTS': ':'.join(p for _, p in R.values()), 'KITSUNE_STORE': T + '/store', 'KITSUNE_UPDATES': T + '/upd', 'KITSUNE_FROM': 'http://127.0.0.1:9/'}, stdout=subprocess.PIPE, text=True); url = S.stdout.readline().strip()
 atexit.register(lambda: (S.kill(), [L.kill() for L, _ in R.values()]))
 with sync_playwright() as P:
@@ -42,12 +42,14 @@ with sync_playwright() as P:
     pg.click('nav >> text=Buttons'); pg.get_by_label('Side key, pressed').select_option('2'); pg.screenshot(path='buttons.png'); w = img(); ch = {i: w[i] for i in range(N) if w[i] != s0[i]}; ok('only what was set', ch == {0x2c1: 5, 0x2c3: 6, 0x2b4: 4, 0x2c0: s0[0x2c0] ^ 1, 0x2b2: s0[0x2b2] ^ 1, 0x2c2: 2}, ch)
     for k in ('good', 'slow', 'lose'):
         t = time.time(); cable('Write radio', k); r = fin(); print('     %.1f s' % (time.time() - t)); l = open(k + '.log').read()
-        ok('written and checked: ' + k, 'without a difference' in r, r); ok('the radio holds what was edited, and the rest untouched: ' + k, rd(k + '.out') == w, [(hex(i), x, y) for i, (x, y) in enumerate(zip(rd(k + '.out'), w)) if x != y]); ok('nothing the radio doesn’t expect: ' + k, not any(x in l for x in ('out of order', 'unexpected', 'bad', 'speed')) and 'written 47' in l, l[:400])
+        ok('written and checked: ' + k, 'without a difference' in r, r); ok('the radio holds what was edited, and the rest untouched: ' + k, rd(k + '.out') == w, [(hex(i), x, y) for i, (x, y) in enumerate(zip(rd(k + '.out'), w)) if x != y]); ok('nothing the radio doesn’t expect: ' + k, not any(x in l for x in ('out of order', 'unexpected', 'bad', 'speed', 'while')) and 'written 47' in l, l[:400])
         cable('Write radio', k); r = fin(); ok('a second time there is nothing to write', 'Nothing to write' in r, r)
     cable('Write radio', 'eat'); r = fin(); ok('a change in the calibration is noticed', 'difference' in r and 'without' not in r, r)
     cable('Write radio', 'bf888'); r = fin(); ok('a BF-888 is left alone', 'BF-888' in r and not os.path.exists('bf888.out'), r)
     cable('Write radio', 'other'); r = fin(); ok('a radio with another name is left alone', 'P32073' in r and not os.path.exists('other.out'), r)
-    cable('Write radio', 'cut'); r = fin(); ok('a write that breaks off is said', 'didn’t confirm' in r, r); cable('Write radio', 'cut'); r = fin(); ok('and repeated', 'without a difference' in r and rd('cut.out') == w, r)
+    for k in ('cut', 'drop', 'stop2'): cable('Write radio', k); r = fin(); ok('picked up again: ' + k, 'without a difference' in r and rd(k + '.out') == w and 'write while reading' not in open(k + '.log').read(), r)
+    cable('Write radio', 'none'); r = fin(); ok('no block taken: says that nothing was changed', 'took none' in r and 'nothing was changed' in r and 'block 0, answer none' in r and not os.path.exists('none.out'), r)
+    cable('Write radio', 'part'); r = fin(); ok('a part taken: says how much', 'took 11 of 47' in r and 'block 58, answer none' in r, r)
     cable('Read radio', 'dead'); r = fin(); ok('no answer', 'No answer' in r, r); ok('backups of what was there', any(rd('store/' + f)[:N] == a for f in os.listdir('store')), os.listdir('store'))
     pg.evaluate("()=>{empty();newAt(0)}"); c = pg.evaluate("getCh(0)"); ok('a new channel is FRS 1, narrow', c['name'] == 'FRS 1' and c['narrow'] and c['tx'] == 46256250, c)
     for t in ('Settings', 'Buttons'): pg.click('nav >> text=' + t); ok('no settings in an empty file: ' + t, 'no radio settings' in pg.inner_text('.page'))
