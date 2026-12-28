@@ -138,7 +138,7 @@ Newest first. What the current version does as a whole is on the [front page](RE
 - **QRZ-1:** the check after Write radio works through the radio's restart. The QRZ-1 restarts when it has been written, and the program talked to it while it did. So it ended with
   "Write radio didn't finish", although everything had been written
 - **QRZ-1:** if it still doesn't answer after its restart, the program asks you to switch it off and on, and then goes on with the check. Before, you had to start again
-- The new check was tried with a simulated QRZ-1 that restarts in the same way, and not with a real one yet
+- The new check was tried with a simulated QRZ-1 that restarts in the same way. Reading, writing and the check were confirmed on a real one later the same day
 - Nothing changed for the other radios
 
 ## CPS 2.72
