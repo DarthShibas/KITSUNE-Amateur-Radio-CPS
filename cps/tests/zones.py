@@ -1,6 +1,6 @@
-# Zones against the real firmware: the zone the radio starts in, chosen on the Settings page, two zones for a channel on the RT-752,
-# several on the RT-890 and a zone each for A and B, and what an older MIKA there gets.
-#   zones.py rt4d EMU4D FIRMWARE.bin | rt752 EMU752 FIRMWARE.bin FIXTURE752.py | rt890 EMU890 FIRMWARE.bin      (needs KITSUNE v2.26, MIKA v2.7 and v3.15. Made-up memories; EMU4D built with -DHZ=144000000ull)
+# Zones against the real firmware: the zone the radio starts in, chosen on the Settings page, a zone each for A and B on the RT-752 and
+# the RT-890, two zones for a channel or several, and what an older MIKA gets.
+#   zones.py rt4d EMU4D FIRMWARE.bin | rt752 EMU752 FIRMWARE.bin FIXTURE752.py | rt890 EMU890 FIRMWARE.bin      (needs KITSUNE v2.26, MIKA v2.8 and v3.15. Made-up memories; EMU4D built with -DHZ=144000000ull)
 import os, shutil, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 H = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(H); K, A = sys.argv[1], [os.path.abspath(x) for x in sys.argv[2:]]; T = '/tmp/zones-' + K; shutil.rmtree(T, ignore_errors=True); os.makedirs(T); os.chdir(T); bad = 0; rd = lambda f: open(f, 'rb').read(); errs = []
@@ -31,7 +31,7 @@ def session(work, shot):
     finally: s.kill(); p.kill()
     shutil.copy('after.bin', 'mem')
 def write(g): g.click('header >> text=Write radio'); g.click('dialog >> text=Continue'); g.wait_for_selector('dialog >> text=/^(Done|OK|Close)$/', timeout=400000); r = g.inner_text('#dlg'); g.click('dialog button.go'); ok('written, read back the same', 'without a difference' in r, r.replace('\n', ' | '))
-def zone(g, side='A'): g.click('nav >> text=Settings'); return g.get_by_label('Zone', exact=True) if K == 'rt4d' else g.locator(f'.set label:has-text("Zone on side {side}") + select') if K == 'rt890' else g.locator('.set label:has-text("Zone") + select').first
+def zone(g, side='A'): g.click('nav >> text=Settings'); return g.get_by_label('Zone', exact=True) if K == 'rt4d' else g.locator(f'.set label:has-text("Zone on side {side}") + select') if K in ('rt890', 'rt752') else 0
 said = lambda g, *side: zone(g, *side).evaluate('e=>e.selectedOptions[0].textContent')
 # The list SHTF 200 as the page Add channels makes it, for this radio
 LIST = [l.split('|')[0].split(' ', 5)[1:] for l in open(C + '/channels.txt', encoding='utf-8').read().split('SHTF 200', 1)[1].split('\nset ')[0].split('\n') if l.startswith('ch ')]
@@ -66,12 +66,18 @@ elif K == 'rt890':
 else:
     def first(g):
         ok('the radio takes all 200 of SHTF 200', g.evaluate(PUT, LIST) == [200, 0]); ok('two zones are possible', g.evaluate("(()=>{const many=%s,L=many(3,14500000,'L'),X=shtf;pname(32992+8,12,'LOCAL',0);pname(32992+20,12,'SHTF',0);for(const i of L)setCh(i,{...getCh(i),zone:1});for(const i of X)setCh(i,{...getCh(i),zone:2});setCh(L[1],{...getCh(L[1]),zone2:2});touch();draw();return [getCh(L[1]).zone,getCh(L[1]).zone2]})()" % MANY) == [1, 2])
-        zone(g).select_option(label='SHTF'); g.click('nav >> text=Zones'); f = g.locator('.set input'); f.nth(5).fill('5'); f.nth(5).press('Tab'); f.nth(7).fill('6'); f.nth(7).press('Tab')
+        zone(g).select_option(label='SHTF'); zone(g, 'B').select_option(label='LOCAL'); g.click('nav >> text=Zones'); f = g.locator('.set input'); f.nth(5).fill('5'); f.nth(5).press('Tab'); f.nth(7).fill('6'); f.nth(7).press('Tab')
         g.wait_for_timeout(200); g.screenshot(path='page.png'); print('  ', g.evaluate('[1,2,3,4].map(z=>all(R.nch,hasCh).filter(i=>getCh(i).zone===z||getCh(i).zone2===z).length)')); want['n'] = g.evaluate('R.sets().map(z=>[z.name,z.m])'); write(g)
     want = {}
-    def second(g): ok('the radio is in SHTF', said(g) == 'SHTF', said(g)); ok('both zones of every channel are there', g.evaluate('R.sets().map(z=>[z.name,z.m])') == want['n'], g.evaluate('R.sets().map(z=>[z.name,z.m])'))
+    def second(g):
+        ok('A is in SHTF, B in LOCAL', (said(g), said(g, 'B')) == ('SHTF', 'LOCAL'), (said(g), said(g, 'B'))); c = g.evaluate('[rd16(33120+32),rd16(33120+34),img[33120+36],img[33120+37]]'); m = dict((n, m) for n, m in want['n']); ok('and each side is on a channel of its zone', c[0] in m['SHTF'] and c[1] in m['LOCAL'] and c[2:] == [1, 1], c)
+        ok('both zones of every channel are there', g.evaluate('R.sets().map(z=>[z.name,z.m])') == want['n'], g.evaluate('R.sets().map(z=>[z.name,z.m])'))
     def third(g):
         w = g.evaluate("(()=>{const old=img.slice();old[33120+41]=8;const i=all(R.nch,hasCh).find(i=>getCh(i).zone2),a=i<500?32*i:0,L=[],q=R.plan(old).map(t=>t.name);return [img[a+17]>15,q]})()"); ok('a radio with v2.6 would get one zone for each channel', w[0] and any('Channels' in x for x in w[1]), w)
+        # What Write radio would send when the file or else the radio is of v2.7, with one zone for both sides: is it the zone of A, of B, and which side goes to channels?
+        P = "([mine,old])=>{const keep=img.slice(),M=33120,sum=n=>{let c=0x5aa5;for(let i=0;i<148;i++)c=((c<<1|c>>15)&0xffff)+n[M+i]&0xffff;n[M+148]=c&255;n[M+149]=c>>8},put=(n,[r,a,b])=>{n[M+41]=r;n[M+28]=a;n[M+42]=b;n[M+36]=n[M+37]=0;sum(n)};const o=img.slice();put(o,old);put(img,mine);const p=R.plan(o).find(t=>/Settings/.test(t.name)),r=[];for(let a=0;a<4;a++)for(let b=0;b<4;b++){const n=o.slice();n[M+28]=a;n[M+42]=b;if(p&&p.good(n))r.push([a,b])}img.set(keep);return p?r:'nothing'}"
+        for t, a, r0 in (('a file of v2.7, a radio of v2.8: both sides get its zone', [[9, 2, 0], [10, 1, 3]], [[2, 2]]), ('both v2.8', [[10, 2, 3], [10, 1, 1]], [[2, 3]]), ('   nothing to do', [[10, 2, 3], [10, 2, 3]], 'nothing'), ('   only B', [[10, 2, 3], [10, 2, 1]], [[2, 3]]),
+                         ('a radio of v2.7: the zone of A, and the byte for B is not looked at', [[10, 2, 3], [9, 1, 0]], [[2, 0], [2, 1], [2, 2], [2, 3]])): r = g.evaluate(P, a); ok(t, r == r0, r)
 session(first, 'one'); session(second, 'two'); session(third, 'three')
 if K != 'rt4d':	# a list goes into a zone and names it, all in one window
     def add(g, card):

@@ -3,11 +3,13 @@ fw rt4d KITSUNE_v2.28_RT-4D.bin 219968 7f48f170f33f2927f2a30a65b8726487ca7d2b129
 note rt4d Contrast is 4 as standard, instead of 8: on a real radio 8 still showed gray dots in the background, and 4 looks better
 note rt4d A contrast you have chosen yourself stays. To change it: Menu, Screen, Contrast, or here on the Settings page, in the group Screen
 note rt4d Nothing else changed
-fw rt752 MIKA_v2.7_RT-752.bin 122880 b27985cda3803ed6ca289229024d6ed843aff4408220980fb2a91b6f447555fe 2.68 MIKA v2.7
-note rt752 A channel can be in two zones, such as Local and SHTF. Menu 14 puts it in or takes it out
-note rt752 Switched on, the radio starts on a channel of the zone you chose. An empty zone changes to All channels
-note rt752 The main screen shows the zone's name instead of its number
-note rt752 Runs on a real radio: reading, writing and adding SHTF 200 worked there. Starting in the zone and two zones for a channel were tried in an emulator
+fw rt752 MIKA_v2.8_RT-752.bin 122880 5d1e7bd0de61e100426014aa6565b92cd6bd40a308bca24e2c8db4108798f538 2.92 MIKA v2.8
+note rt752 A and B have a zone each, such as LOCAL on A and SHTF on B. Hold yellow right for the zone of the side in use; its name is on that side of the screen
+note rt752 New menu, in groups with larger letters: Channel, Receiving, Transmitting, Sounds, Screen, Buttons, About
+note rt752 MENU shows all the choices for a setting, with a mark at the one that is set. Settings with only On and Off change at once. The numbers are the same as before
+note rt752 Tones can be typed, such as 885 for 88.5 Hz, and the zones of a channel are a list to tick
+note rt752 After the update both sides start in the zone you had
+note rt752 Tested in an emulator, not on a real radio yet
 fw rt890 MIKA_v3.15_RT-890.bin 60416 ee884319841dd7a9ce578d608d5c68f5340ed5af6a823e34812e5aad4193a676 2.85 MIKA v3.15
 note rt890 A and B have a zone each, such as Local on A and SHTF on B. Hold the star key for the zone of the side in use: the screen says Zone A or Zone B
 note rt890 When you choose All, that side says ALL CHANNELS. Before, it still showed the name of a zone

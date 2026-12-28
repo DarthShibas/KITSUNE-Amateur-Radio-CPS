@@ -1,11 +1,11 @@
 KITSUNE-CPS-UPDATE 1
-version 2.91
-bundle KITSUNE-CPS-2.91.bundle 1571514 2c105467e9a0a46c23ef25eb04faf757e5d2640ef1bef83a899dab7363f6fbca
+version 2.92
+bundle KITSUNE-CPS-2.92.bundle 1572732 c252b3f434cd3c701f3ebd4768441a1943f76aad4cd73569c3da6f646aac017c
 fw rt4d KITSUNE v2.28
-fw rt752 MIKA v2.7
+fw rt752 MIKA v2.8
 fw rt890 MIKA v3.15
 fw uv60d KITSUNE v2.22
-note The date and time of the last backup of the whole radio are beside Backups… at the top, for the radio you chose, and on the Firmware page beside the button that makes one. A click on the date opens that page
-note Backups you made before are found too: the date comes from the files in the backups folder. It is one date for each kind of radio, so two radios of the same kind share it. The copies that Write radio makes by itself don't count
-note A backup is saved under its name only when it is complete, so a full disk can't leave half of one
-note Tried in the program with all twelve radios and made-up backups
+note RT-752, MIKA v2.8: A and B have a zone each, and the radio's menu is new: groups, larger letters, and a list of all the choices for each setting
+note RT-752: the Settings page has a zone for side A and one for side B. Each side goes to a channel of the zone you choose for it. With MIKA v2.7 or older there is one zone for both, as before, and a file from there gives its zone to both sides
+note The numbers behind the settings are the same as before. On the radio, press MENU and type one to go straight to it
+note Tried with the real firmware in an emulator, not on a real radio yet

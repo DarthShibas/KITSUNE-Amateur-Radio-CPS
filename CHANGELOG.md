@@ -3,6 +3,14 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.92
+
+- **RT-752, MIKA v2.8:** A and B have a zone each, and the radio's menu is new: groups, larger letters, and a list of all the choices for each setting
+- **RT-752:** the Settings page has a zone for side A and one for side B. Each side goes to a channel of the zone you choose for it. With MIKA v2.7 or older there is one zone for both, as
+  before, and a file from there gives its zone to both sides
+- The numbers behind the settings are the same as before. On the radio, press MENU and type one to go straight to it
+- Tried with the real firmware in an emulator, not on a real radio yet
+
 ## CPS 2.91
 
 - **The date and time of the last backup of the whole radio** are beside Backups… at the top, for the radio you chose, and on the Firmware page beside the button that makes one.

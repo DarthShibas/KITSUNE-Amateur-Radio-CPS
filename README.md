@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.91
+# KITSUNE CPS 2.92
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -48,14 +48,13 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.91
+## New in CPS 2.92
 
-- **The date and time of the last backup of the whole radio** are beside Backups… at the top, for the radio you chose, and on the Firmware page beside the button that makes one.
-  A click on the date opens that page
-- Backups you made before are found too: the date comes from the files in the backups folder. It is one date for each kind of radio, so two radios of the same kind share it. The copies
-  that Write radio makes by itself don't count
-- A backup is saved under its name only when it is complete, so a full disk can't leave half of one
-- Tried in the program with all twelve radios and made-up backups
+- **RT-752, MIKA v2.8:** A and B have a zone each, and the radio's menu is new: groups, larger letters, and a list of all the choices for each setting
+- **RT-752:** the Settings page has a zone for side A and one for side B. Each side goes to a channel of the zone you choose for it. With MIKA v2.7 or older there is one zone for both, as
+  before, and a file from there gives its zone to both sides
+- The numbers behind the settings are the same as before. On the radio, press MENU and type one to go straight to it
+- Tried with the real firmware in an emulator, not on a real radio yet
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -63,8 +62,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.91.dmg](downloads/KITSUNE-CPS-2.91.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.91-mac.zip](downloads/KITSUNE-CPS-2.91-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.92.dmg](downloads/KITSUNE-CPS-2.92.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.92-mac.zip](downloads/KITSUNE-CPS-2.92-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).
