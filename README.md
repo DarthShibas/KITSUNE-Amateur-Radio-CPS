@@ -1,11 +1,11 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.86
+# KITSUNE CPS 2.88
 
 A free, open-source Mac program for twelve radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
 **Radtel RT-900 BT**, the **Wouxun KG-UV9PX+** and **KG-UV980P**, the **TIDRADIO TD-M8S**, the **Explorer QRZ-1** and the **Yaesu FT5DR**, which keep
-their maker's firmware.
+their maker's firmware. On the RT-900 BT it can also put Radtel's own firmware back.
 
 **This is a personal project.** Anyone is welcome to use the program and the custom firmware, at their own risk. I only add radios that I own.
 
@@ -20,7 +20,9 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 
 - **Every setting and every button of the radio**, with the same names, groups and order for the four with our firmware
 - The **UV-13 Pro V2** and the **RT-900 BT** too, with their maker's firmware: channels and settings, and the side keys of the RT-900 BT, but not
-  their FM stations
+  their FM stations. Reading and writing are confirmed on a real one of each
+- **RT-900 BT: puts Radtel's own firmware back on the radio**, from Radtel's file, and repairs it when an update broke off. Tried with Radtel's own update
+  programs on a computer, not on a real radio yet
 - The **KG-UV9PX+** with its maker's firmware: channels and all settings, its 20 FM stations, side keys, scan groups, call list and VFO.
   Reading and writing are confirmed on a real one
 - The **KG-UV980P**, a mobile radio for 10 m, 6 m, 2 m and 70 cm, the same way: channels and all settings, 20 FM stations, keys, scan groups and VFO.
@@ -44,14 +46,17 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.86
+## New in CPS 2.88
 
-- **KG-UV9PX+ and KG-UV980P: a list as a scan group.** These radios have no zones, and a scan group is all channels from one number to another. When you add a list such as
-  SHTF 200, choose one of the 10 groups and its name. The program puts the list into one block, and the radio can scan it alone
-- **The other scan groups keep their channels.** A channel that another group has too is copied, or moved if you prefer that. If channels have to make room, they get new numbers
-  and their groups follow. The window says all of it before anything changes, and Undo takes it back
-- A list you add again goes into its group again, without anything twice. With None, the channels go into free slots as before
-- Tried with simulated radios, written and read back. Not on a real one yet
+- **RT-900 BT: the Firmware page can put Radtel's own firmware on the radio,** from Radtel's update file. Its name ends with .anc. Until now that took a Windows program from
+  Radtel. It is for repairs, and for the way back once there is a MIKA for this radio
+- **An update that broke off can be repaired.** The radio then waits for the file with an empty screen, as often as needed. The program recognizes that and starts from there.
+  One moment isn't covered: about a thousandth of a second near the end, and only if the battery fails right then. A pulled plug can't do it
+- **The file is checked first, every part of it.** A damaged file is refused, and so is one for another radio or for other hardware than V1.1B. Radtel's file isn't part of this
+  program, because it belongs to Radtel: you choose your own copy
+- Tried with Radtel's own update programs, run on a computer: a whole update, the same version again, a cable with faults, the plug pulled out in the middle, and the power cut
+  off at 76 different moments. In the end the right firmware was on the radio every time. **It was not tried on a real radio yet**
+- RT-900 BT: reading and writing channels and settings are confirmed on a real radio
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -59,8 +64,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.86.dmg](downloads/KITSUNE-CPS-2.86.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.86-mac.zip](downloads/KITSUNE-CPS-2.86-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.88.dmg](downloads/KITSUNE-CPS-2.88.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.88-mac.zip](downloads/KITSUNE-CPS-2.88-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).
@@ -101,8 +106,13 @@ yet, then hold 1 to clear it. EXIT starts without it, and then nothing is saved.
 | Lamp during the update | Up to the maker's loader | Flashes | Up to the maker's loader | On: the maker's loader |
 | Reading and writing channels | Switch on normally. KITSUNE v1.5 and older: hold DOWN while switching on | Switch on normally | Switch on normally | Switch on normally |
 
-The UV-13 Pro V2, the UV-5RX3, the RT-900 BT, the KG-UV9PX+, the KG-UV980P, the TD-M8S, the QRZ-1 and the FT5DR aren't in the table: there is no firmware of ours for them, and the program installs none. For
-their channels, switch them on normally. The FT5DR goes another way:
+The UV-13 Pro V2, the UV-5RX3, the RT-900 BT, the KG-UV9PX+, the KG-UV980P, the TD-M8S, the QRZ-1 and the FT5DR aren't in the table: there is no firmware of ours for them. For
+their channels, switch them on normally. Two of them have something of their own:
+
+**RT-900 BT:** the page can put Radtel's own firmware back. Choose Radtel's file; the program checks it, and then the radio, switched on normally. When it says so, pull the plug
+out of the radio and switch it off. Hold both keys under PTT, the orange one and the one below it, and switch it on until the screen shows UPDATE… Then push the plug in and choose Continue.
+It takes half a minute if the radio has this version already, and about three minutes if not. If it breaks off, the screen stays empty when the radio is switched on: choose the file
+again and **The radio doesn't start**. Charge the battery first: a power failure in one thousandth of a second near the end is the only thing the cable can't repair.
 
 **FT5DR:** hold F MENU, touch SD CARD, choose 1 BACKUP and Write to SD. Put the card into the Mac, choose Read SD card, edit, and Write SD card. Back in the
 radio, the same menu has Read from SD. The first time, macOS asks whether KITSUNE CPS SD Card
@@ -182,8 +192,8 @@ Transmit only where you are licensed to.
 ## What it can't do
 
 - It runs on Macs only
-- It installs firmware on four radios. The other eight keep their maker's firmware, and only their channels and settings can be changed. What each firmware can't do is on
-  its own page
+- It installs our firmware on four radios. The other eight keep their maker's firmware, and only their channels and settings can be changed. On the RT-900 BT the maker's
+  firmware can be put back as well. What each firmware can't do is on its own page
 - Channels for P25, D-STAR, NXDN and other digital modes: none of these radios has them. DMR is on the RT-4D, C4FM on the FT5DR
 - RepeaterBook and RadioReference can be searched from the program only after those sites have approved it. Until then it opens the CSV files you download there
 - It can't tell whether firmware from elsewhere is safe, only whether a file is one of ours, unchanged
@@ -206,7 +216,7 @@ Transmit only where you are licensed to.
 | KSUN UV60D (Quansheng UV-K5) | [KITSUNE-UV-60D](https://github.com/DarthShibas/KITSUNE-UV-60D) |
 | Baofeng UV-13 Pro V2 (board UV13S) | None, its maker's firmware stays. Channels and settings in KITSUNE CPS |
 | Baofeng UV-5RX3, with 1.25 m | None: it can't be updated. Channels and all settings in KITSUNE CPS |
-| Radtel RT-900 BT | None so far, its maker's firmware stays. Channels, settings and side keys in KITSUNE CPS. [MIKA-RT-900-BT](https://github.com/DarthShibas/MIKA-RT-900-BT) |
+| Radtel RT-900 BT | None so far, its maker's firmware stays, and can be put back. Channels, settings and side keys in KITSUNE CPS. [MIKA-RT-900-BT](https://github.com/DarthShibas/MIKA-RT-900-BT) |
 | Wouxun KG-UV9PX+ | None, its maker's firmware stays. Channels and all settings in KITSUNE CPS |
 | Wouxun KG-UV980P, a mobile radio | None, its maker's firmware stays. Channels and all settings in KITSUNE CPS |
 | TIDRADIO TD-M8S | None, its maker's firmware stays. Channels, all settings and the side key in KITSUNE CPS |

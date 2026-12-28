@@ -26,6 +26,8 @@
 - After a change in the program run `cps/tests/page.py` and `same.py`. They need no private files
 - A new radio needs `who(port)` in its file: it tells whether this radio is on the cable, without changing anything. One that works through its
   memory card needs `card` instead: `ft5d.js`
+- The RT-900 BT's page puts Radtel's own firmware on the radio (`mk` in `cps/radios/rt900bt.js`), from the owner's copy of Radtel's file. That file, and parts of it, never go into the
+  repository: the tests use a made-up one. How the radio takes it is in `docs/hardware.md` of MIKA-RT-900-BT
 - **Don't build `cps/sdcard/` again without need.** It is the small signed app that asks macOS for the SD card, because macOS refuses a script without asking. macOS remembers the
   answer for exactly this file: any change, also to its `Info.plist` or to `cps/AppIcon.icns`, brings the question back. `cps/sdcard/build.py check` says whether its parts still belong together
 - **This page is the overview of the family.** The tables for buttons, settings, power and update mode cover all radios

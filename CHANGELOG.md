@@ -3,6 +3,18 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.88
+
+- **RT-900 BT: the Firmware page can put Radtel's own firmware on the radio,** from Radtel's update file. Its name ends with .anc. Until now that took a Windows program from
+  Radtel. It is for repairs, and for the way back once there is a MIKA for this radio
+- **An update that broke off can be repaired.** The radio then waits for the file with an empty screen, as often as needed. The program recognizes that and starts from there.
+  One moment isn't covered: about a thousandth of a second near the end, and only if the battery fails right then. A pulled plug can't do it
+- **The file is checked first, every part of it.** A damaged file is refused, and so is one for another radio or for other hardware than V1.1B. Radtel's file isn't part of this
+  program, because it belongs to Radtel: you choose your own copy
+- Tried with Radtel's own update programs, run on a computer: a whole update, the same version again, a cable with faults, the plug pulled out in the middle, and the power cut
+  off at 76 different moments. In the end the right firmware was on the radio every time. **It was not tried on a real radio yet**
+- RT-900 BT: reading and writing channels and settings are confirmed on a real radio
+
 ## CPS 2.86
 
 - **KG-UV9PX+ and KG-UV980P: a list as a scan group.** These radios have no zones, and a scan group is all channels from one number to another. When you add a list such as
