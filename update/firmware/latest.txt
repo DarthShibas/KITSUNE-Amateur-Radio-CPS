@@ -13,7 +13,7 @@ note rt890 A and B have a zone each, such as Local on A and SHTF on B. Hold the 
 note rt890 When you choose All, that side says ALL CHANNELS. Before, it still showed the name of a zone
 note rt890 A plus behind the name means that the channel is in other zones too
 note rt890 After the update both sides start in the zone you had
-note rt890 Tried in an emulator, not on a real radio yet
+note rt890 Runs on a real radio: A and B show different zones there
 fw uv60d KITSUNE_v2.22_UV60D.bin 60842 ad66c9d352ffc395923ba20aeb43b6f501fd6267d69e310bacb07b8cf422535f 2.44 KITSUNE v2.22
 note uv60d Zones have names: SHTF, LOCAL and so on. Give them on the Zones page of KITSUNE CPS 2.75
 note uv60d The radio shows the name in the list of zones, at the top of the main screen and above the channel list
