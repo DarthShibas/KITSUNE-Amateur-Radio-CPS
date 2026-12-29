@@ -9,7 +9,7 @@ note rt4d Works on a real radio
 fw rt752 MIKA_v2.14_RT-752.bin 122880 b51215907dee5dbfbb525f736aa245aeace8c495c210c29ef864677df3f6b4d9 2.94 MIKA v2.14
 note rt752 The top line is easy to read. The edge of the case covers the first rows of the screen, so the line at the top is six rows lower now, on every screen
 note rt752 Everything else has moved together a little, so nothing is missing: as many lines in every list, and letters of the same size
-note rt752 Tested in an emulator, not on a real radio yet
+note rt752 Confirmed on a real radio
 fw rt890 MIKA_v3.17_RT-890.bin 60416 06f3ebb0238275e261366f669f9ea8dab5dbaec081504c38b8f6cac05dacab82 2.85 MIKA v3.17
 note rt890 The weather alert listens better. This radio missed a real alert that an RT-752 with MIKA opened for. Now it listens in the same way: longer on each weather station, and for a tone that is a little off
 note rt890 Repaired: with the weather alert on, the weather station could come on after a call, without an alert, and stay on
