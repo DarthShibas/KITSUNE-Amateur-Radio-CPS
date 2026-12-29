@@ -161,12 +161,12 @@ the radio has. This is the rule for new versions and new radios too.
 
 | 2 m / 70 cm | Low | Medium | High |
 |---|---|---|---|
-| RT-752 | **1.1 / 2.95 W** | **6.95 / 6.65 W** | **12.5 / 10.92 W** |
+| RT-752 | **1.1** / 1 W | **6.95 / 6.65 W** | **12.5 / 10.92 W** |
 | RT-890 | **1.1 / 1.1 W** | **2.5 / 1.88 W** | **4.5 / 3.7 W** |
 | UV60D | **1.08 / 1.01 W** | 2.4 / 2.1 W | **4.85 / 4.2 W** |
 | RT-4D, FM | **0.86 / 1.05 W** | **3.0 / 1.88 W** | **5.8 / 3.6 W** |
 
-Bold: measured on one radio. The others are calculated. Low of the RT-752 on 70 cm is higher than it should be, and is being checked. Two exceptions: DMR on the RT-4D has only Low and High,
+Bold: measured on one radio. The others are calculated. Two exceptions: DMR on the RT-4D has only Low and High,
 because its DMR module knows only these: 1.65 and 5.4 W, measured on one radio. GMRS channels 8 to 14 always get half a watt at most, narrow (FCC 95.1767).
 
 The FT5DR keeps its maker's four powers. The program uses three of them: Low 1 W (its L2), Medium 2.5 W (L3) and High 5 W, as Yaesu gives them.
