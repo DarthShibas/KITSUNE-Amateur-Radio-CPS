@@ -12,7 +12,7 @@ Newest first. What the current version does as a whole is on the [front page](RE
 - **TD-H8:** nothing here ever writes the power settings, or changes the mode of the radio: open, amateur radio or GMRS
 - **TD-H8:** opens and saves the .img files of CHIRP. A TD-H3 and a TD-H8 of the third generation, with versions that begin with 25, are recognized on the cable and left alone
 - **TD-H8:** transmit time limit, microphone gain, language and Bluetooth stay in the radio's own menu, because where its firmware keeps them isn't confirmed
-- **TD-H8:** tried with a simulated radio and against CHIRP's own driver. Reading and writing were confirmed on a real TD-H8 the same day
+- **TD-H8:** tried with a simulated radio and against CHIRP's own driver. Reading, writing and the full backup were confirmed on a real TD-H8 the same day
 
 ## CPS 2.96
 
