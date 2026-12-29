@@ -6,7 +6,7 @@ note rt4d Nothing else changed
 fw rt752 MIKA_v2.11_RT-752.bin 122880 a380bf33304b9c684a5bf90a36d0e5bbfdf2b7183a52eceb8612ff149fe0c3c5 2.94 MIKA v2.11
 note rt752 Low on 70 cm is about 1 W. It measured 2.95 W with v2.9 and 0.59 W with v2.10, and the new level lies between those two
 note rt752 All other powers are as before
-note rt752 Tested in an emulator. The new level is calculated and hasn't been measured yet
+note rt752 Runs on a real radio, and Low on 70 cm measured 1.17 W there
 fw rt890 MIKA_v3.15_RT-890.bin 60416 ee884319841dd7a9ce578d608d5c68f5340ed5af6a823e34812e5aad4193a676 2.85 MIKA v3.15
 note rt890 A and B have a zone each, such as Local on A and SHTF on B. Hold the star key for the zone of the side in use: the screen says Zone A or Zone B
 note rt890 When you choose All, that side says ALL CHANNELS. Before, it still showed the name of a zone
