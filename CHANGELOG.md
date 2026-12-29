@@ -27,7 +27,7 @@ Newest first. What the current version does as a whole is on the [front page](RE
   and save them as .wav files, one at a time or all in a .zip. It works with every MIKA that records, since v1.4
 - Getting them only reads: nothing on the radio is changed. A full recorder takes about three minutes. The newest come first, and Cancel keeps the ones that are here already
 - The radio has no clock, so a recording has no date or time
-- Tried with MIKA v2.9 in an emulator, not with a real radio yet
+- Confirmed on a real RT-752 the same day
 
 ## CPS 2.94
 
