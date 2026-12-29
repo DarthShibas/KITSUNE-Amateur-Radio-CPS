@@ -1,6 +1,6 @@
 ad66c9d352ffc395923ba20aeb43b6f501fd6267d69e310bacb07b8cf422535f  cps/firmware/KITSUNE_v2.22_UV60D.bin
 7f48f170f33f2927f2a30a65b8726487ca7d2b12986a81cf43696eebddb35995  cps/firmware/KITSUNE_v2.28_RT-4D.bin
-a380bf33304b9c684a5bf90a36d0e5bbfdf2b7183a52eceb8612ff149fe0c3c5  cps/firmware/MIKA_v2.11_RT-752.bin
+65946e2cce53bda260a9b5be857b8da5e62ea96f4f72a7f5c8e3c7298c5edb32  cps/firmware/MIKA_v2.12_RT-752.bin
 ee884319841dd7a9ce578d608d5c68f5340ed5af6a823e34812e5aad4193a676  cps/firmware/MIKA_v3.15_RT-890.bin
 a8286e88e317f1517d7e1d6b7c37a0d906ccbdbcc999587e10cd7552a4282542  downloads/KITSUNE-CPS-2.98-mac.zip
 2eb18eb4b707e93a31c5a364428aace56306e17a2a4d81f4b9e1e98035a0d436  downloads/KITSUNE-CPS-2.98.dmg
@@ -14,4 +14,5 @@ b48f873ce97c4fa17f0f35326110a3882b92b3097e8619068c9139d32eb4f5cf  update/firmwar
 a27864e92af7b616f4b6c2839c315ccb3992b759467dad27b06878f8690f7ad5  update/firmware/MIKA_v0.2_RT-900-BT-test.bin
 275ae804f6ad92c9b23d35e90ca4bf5171c93216d74c45d5d5dc692144fd822f  update/firmware/MIKA_v0.3_RT-900-BT-test.bin
 a380bf33304b9c684a5bf90a36d0e5bbfdf2b7183a52eceb8612ff149fe0c3c5  update/firmware/MIKA_v2.11_RT-752.bin
+65946e2cce53bda260a9b5be857b8da5e62ea96f4f72a7f5c8e3c7298c5edb32  update/firmware/MIKA_v2.12_RT-752.bin
 ee884319841dd7a9ce578d608d5c68f5340ed5af6a823e34812e5aad4193a676  update/firmware/MIKA_v3.15_RT-890.bin
