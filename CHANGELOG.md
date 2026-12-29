@@ -3,6 +3,17 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.97
+
+- **New radio: TIDRADIO TD-H8**, first and second generation, with the firmware it came with: all 199 channels with their names, 25 FM stations, settings, its three keys, DTMF codes, CSV files, and a
+  backup before every write
+- **TD-H8: the full backup reads the whole memory, 8 KB, with the factory power settings.** They are different on every radio, and CHIRP's files don't have them. The program checks whether the radio handed
+  them over. If not, it says that the backup is not complete, and doesn't count it as one
+- **TD-H8:** nothing here ever writes the power settings, or changes the mode of the radio: open, amateur radio or GMRS
+- **TD-H8:** opens and saves the .img files of CHIRP. A TD-H3 and a TD-H8 of the third generation, with versions that begin with 25, are recognized on the cable and left alone
+- **TD-H8:** transmit time limit, microphone gain, language and Bluetooth stay in the radio's own menu, because where its firmware keeps them isn't confirmed
+- **TD-H8:** tried with a simulated radio and against CHIRP's own driver, but not on a real radio yet
+
 ## CPS 2.96
 
 - **RT-900 BT: test programs for MIKA.** The Firmware page can start a small program on the radio that finds out how the radio is built. It runs from the radio's memory, never

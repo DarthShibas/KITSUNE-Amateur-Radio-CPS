@@ -17,7 +17,8 @@ page's menu lists what they register. The file calls addRadio({...}) once, with:
   hello(port) bye() readAll(text, from, to)             the cable
   summary, after a file is opened or read; help is a list of [heading, paragraph, ...]
   problems() askWrite() plan(old, how)                  writing: a list of {name, size, write(from, to), good(now)}
-  memory {size, unit, read(i), say}                     the full backup; why: another first sentence than "do this once"
+  memory {size, unit, read(i), say}                     the full backup; why: another first sentence than "do this once". complete(bytes): is everything in it?
+                         If not, the file isn't called a full backup and has no date at the top. more(bytes): what else to say when it is saved. tdh8.js
   who(port)              is this radio on the cable? {fw: its version or ''}, 'update' in an update mode, another radio's id if the answer was like its, null if not. Writes nothing
   fwOn()                 if the radio tells its version whenever it is connected: that version, after hello(). uv60d.js
   noMid, fresh           the radio has only High and Low; what a new channel is there. nameLen 0: the radio keeps no names

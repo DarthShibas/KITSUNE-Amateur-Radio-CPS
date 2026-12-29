@@ -1,9 +1,13 @@
 KITSUNE-CPS-UPDATE 1
-version 2.96
-bundle KITSUNE-CPS-2.96.bundle 1592534 1ae5e3df082c9b15a1d302b1c2ebc6d346b8811a3f92da5f003790bdf66fcc7e
+version 2.97
+bundle KITSUNE-CPS-2.97.bundle 1617144 cab4e2a1d12840179830a9e30393fbe22838f0766be46e94d87988c868230bce
 fw rt4d KITSUNE v2.28
-fw rt752 MIKA v2.9
+fw rt752 MIKA v2.10
 fw rt890 MIKA v3.15
 fw uv60d KITSUNE v2.22
-note RT-900 BT: test programs for MIKA. The Firmware page can start a small program on the radio that finds out how the radio is built. It runs from the radio's memory, never transmits and replaces nothing: switched off and on, the radio has Radtel's firmware again, as it was. What the radio finds appears in a window, ready to copy. Tried with Radtel's own update mode, run on a computer, but not on a real radio yet
-note RT-900 BT: putting Radtel's firmware back is confirmed on a real radio that had this version already. The whole way worked, and nothing had to be written
+note New radio: TIDRADIO TD-H8, first and second generation, with the firmware it came with: all 199 channels with their names, 25 FM stations, settings, its three keys, DTMF codes, CSV files, and a backup before every write
+note TD-H8: the full backup reads the whole memory, 8 KB, with the factory power settings. They are different on every radio, and CHIRP's files don't have them. The program checks whether the radio handed them over. If not, it says that the backup is not complete, and doesn't count it as one
+note TD-H8: nothing here ever writes the power settings, or changes the mode of the radio: open, amateur radio or GMRS
+note TD-H8: opens and saves the .img files of CHIRP. A TD-H3 and a TD-H8 of the third generation, with versions that begin with 25, are recognized on the cable and left alone
+note TD-H8: transmit time limit, microphone gain, language and Bluetooth stay in the radio's own menu, because where its firmware keeps them isn't confirmed
+note TD-H8: tried with a simulated radio and against CHIRP's own driver, but not on a real radio yet

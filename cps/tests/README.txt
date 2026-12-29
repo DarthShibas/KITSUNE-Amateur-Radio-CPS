@@ -4,7 +4,7 @@ emulators that run the real firmware. Results that need a real radio are in CHAN
 Emulators, all built with  gcc -O2 -o NAME FILE.c -lm
   emu4d    KITSUNE-RT-4D, source/tools-kitsune        emu752   MIKA-RT-752, source/emulator
   emu890   MIKA-RT-890, source/toolchain          emuk5    KITSUNE-UV-60D, emulator
-Memories: made.py for the RT-4D, RT-890, RT-900 BT, UV-13 Pro, UV-5RX3, KG-UV9PX+, KG-UV980P, TD-M8S, TD-V2, QRZ-1 and FT5D, fixture.py in MIKA-RT-752 (source/tools), uv60d_keys.py for the UV60D. Start the
+Memories: made.py for the RT-4D, RT-890, RT-900 BT, UV-13 Pro, UV-5RX3, KG-UV9PX+, KG-UV980P, TD-M8S, TD-V2, QRZ-1, FT5D and TD-H8, fixture.py in MIKA-RT-752 (source/tools), uv60d_keys.py for the UV60D. Start the
 firmware once with a new memory and save it before same.py. How each test is started is in its first lines.
 
 The program alone, no radio:
@@ -46,5 +46,6 @@ With a radio:
   uv9px.py         KG-UV9PX+ (radio_uv9px.py), every setting, with faults
   uv980p.py        KG-UV980P (radio_uv980p.py), every setting, with faults
   tdm8s.py         TD-M8S (radio_tdm8s.py), with faults, and a BF-888 that has to be refused
+  tdh8.py          TD-H8 (radio_tdh8.py), every setting, with faults, radios that have to be refused, the full backup with and without the power settings, and against CHIRP's own driver
   tdv2.py          TD-V2 (radio_tdm8s.py with V2=1), with faults, against the bytes of its maker's program, and a TD-M8S that has to be refused
   qrz1.py          QRZ-1 (radio_qrz1.py), every setting, files of RT Systems, with faults, and against CHIRP's own driver
