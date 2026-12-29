@@ -1,6 +1,6 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.97
+# KITSUNE CPS 2.98
 
 A free, open-source Mac program for fourteen radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
@@ -31,7 +31,8 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - The **UV-5RX3** for 2 m, 1.25 m and 70 cm, with its maker's firmware: channels, all settings, DTMF codes, band limits and VFO.
   Reading and writing are confirmed on a real one, and it transmits on all three bands
 - The **TD-H8**, first and second generation, with its maker's firmware: its 199 channels, 25 FM stations, settings, three keys and DTMF codes. The full backup
-  checks whether the factory power settings of the radio came along. Reading, writing and the full backup are confirmed on a real one
+  checks whether the factory power settings of the radio came along. Reading, writing and the full backup are confirmed on a real one. It can also put a first, receive-only test version of MIKA on it, and
+  TIDRADIO's own firmware back; that was tried with a simulated radio only
 - The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key.
   Reading and writing are confirmed on a real one
 - The **TD-V2** with its maker's firmware: its 16 channels, all settings and its side key.
@@ -53,16 +54,16 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.97
+## New in CPS 2.98
 
-- **New radio: TIDRADIO TD-H8**, first and second generation, with the firmware it came with: all 199 channels with their names, 25 FM stations, settings, its three keys, DTMF codes, CSV files, and a
-  backup before every write
-- **TD-H8: the full backup reads the whole memory, 8 KB, with the factory power settings.** They are different on every radio, and CHIRP's files don't have them. The program checks whether the radio handed
-  them over. If not, it says that the backup is not complete, and doesn't count it as one
-- **TD-H8:** nothing here ever writes the power settings, or changes the mode of the radio: open, amateur radio or GMRS
-- **TD-H8:** opens and saves the .img files of CHIRP. A TD-H3 and a TD-H8 of the third generation, with versions that begin with 25, are recognized on the cable and left alone
-- **TD-H8:** transmit time limit, microphone gain, language and Bluetooth stay in the radio's own menu, because where its firmware keeps them isn't confirmed
-- **TD-H8:** tried with a simulated radio and against CHIRP's own driver. Reading, writing and the full backup were confirmed on a real TD-H8 the same day
+- **TD-H8: a first test version of MIKA** can be installed from the Firmware page, for radios of the first and second generation with version 230923. It receives only: there is nothing in it that could
+  transmit. It shows whether MIKA runs on this hardware
+- **TD-H8: puts TIDRADIO's own firmware back**, from the file H8_230923.BIN, to go back from MIKA or to repair the radio. The program takes only this file, unchanged, and refuses versions for other
+  hardware. TIDRADIO doesn't offer it any more, so keep your copy
+- **TD-H8:** the update mode is the flashlight key held while switching on, not PTT. If an update breaks off, the same steps can be done again: the part that takes the update is never overwritten
+- **TD-H8:** the test version asks for the full backup first, because the factory power settings are in it
+- **A full backup you gave a number counts too**, such as TD-H8-1, and its date shows at the top
+- Installing and going back were tried with a simulated radio that loses and damages data and breaks off, but not on a real radio yet
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -70,8 +71,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.97.dmg](downloads/KITSUNE-CPS-2.97.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.97-mac.zip](downloads/KITSUNE-CPS-2.97-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-2.98.dmg](downloads/KITSUNE-CPS-2.98.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-2.98-mac.zip](downloads/KITSUNE-CPS-2.98-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).
@@ -113,7 +114,7 @@ yet, then hold 1 to clear it. EXIT starts without it, and then nothing is saved.
 | Reading and writing channels | Switch on normally. KITSUNE v1.5 and older: hold DOWN while switching on | Switch on normally | Switch on normally | Switch on normally |
 
 The UV-13 Pro V2, the UV-5RX3, the RT-900 BT, the KG-UV9PX+, the KG-UV980P, the TD-H8, the TD-M8S, the TD-V2, the QRZ-1 and the FT5DR aren't in the table: there is no firmware of ours for them. For
-their channels, switch them on normally. Two of them have something of their own:
+their channels, switch them on normally. Three of them have something of their own:
 
 **RT-900 BT:** the page can put Radtel's own firmware back. Choose Radtel's file; the program checks it, and then the radio, switched on normally. When it says so, pull the plug
 out of the radio and switch it off. Hold both keys under PTT, the orange one and the one below it, and switch it on until the screen shows UPDATE… Then push the plug in and choose Continue.
@@ -122,6 +123,9 @@ again and **The radio doesn't start**. Charge the battery first: a power failure
 
 A MIKA **test program** gets into this radio the same way, but it runs from the memory only and replaces nothing. Choose **Get the newest test program…**, and the page says what to do. The first one
 works on a real radio; [MIKA-RT-900-BT](https://github.com/DarthShibas/MIKA-RT-900-BT) says what the newest one tries.
+
+**TD-H8:** the update mode is the flashlight key held while switching the radio on, not PTT, because PTT shares its line with the cable. The page can install the MIKA test version and put TIDRADIO's
+firmware back, from H8_230923.BIN. If it breaks off, do the same again and choose **The radio doesn't start**.
 
 **FT5DR:** hold F MENU, touch SD CARD, choose 1 BACKUP and Write to SD. Put the card into the Mac, choose Read SD card, edit, and Write SD card. Back in the
 radio, the same menu has Read from SD. The first time, macOS asks whether KITSUNE CPS SD Card
@@ -205,7 +209,7 @@ Transmit only where you are licensed to.
 ## What it can't do
 
 - It runs on Macs only
-- It installs our firmware on four radios. The other ten keep their maker's firmware, and only their channels and settings can be changed. On the RT-900 BT the maker's
+- It installs our firmware on four radios. The other ten keep their maker's firmware, and only their channels and settings can be changed. On the RT-900 BT and the TD-H8 the maker's
   firmware can be put back as well. What each firmware can't do is on its own page
 - Channels for P25, D-STAR, NXDN and other digital modes: none of these radios has them. DMR is on the RT-4D, C4FM on the FT5DR
 - RepeaterBook and RadioReference can be searched from the program only after those sites have approved it. Until then it opens the CSV files you download there
@@ -232,7 +236,7 @@ Transmit only where you are licensed to.
 | Radtel RT-900 BT | None so far, its maker's firmware stays, and can be put back. Channels, settings and side keys in KITSUNE CPS. [MIKA-RT-900-BT](https://github.com/DarthShibas/MIKA-RT-900-BT) |
 | Wouxun KG-UV9PX+ | None, its maker's firmware stays. Channels and all settings in KITSUNE CPS |
 | Wouxun KG-UV980P, a mobile radio | None, its maker's firmware stays. Channels and all settings in KITSUNE CPS |
-| TIDRADIO TD-H8, first and second generation | None so far, its maker's firmware stays. Channels, settings, FM stations and keys in KITSUNE CPS. [MIKA-TD-H8](https://github.com/DarthShibas/MIKA-TD-H8) |
+| TIDRADIO TD-H8, first and second generation | So far a test version that receives only. Its maker's firmware can be put back. Channels, settings, FM stations and keys in KITSUNE CPS. [MIKA-TD-H8](https://github.com/DarthShibas/MIKA-TD-H8) |
 | TIDRADIO TD-M8S | None, its maker's firmware stays. Channels, all settings and the side key in KITSUNE CPS |
 | TIDRADIO TD-V2 | None, its maker's firmware stays. Channels, all settings and the side key in KITSUNE CPS |
 | Explorer QRZ-1 | None, its maker's firmware stays. Channels, settings, FM stations and VFO in KITSUNE CPS |
@@ -242,5 +246,6 @@ Transmit only where you are licensed to.
 ## License
 
 MIT, see [LICENSE](LICENSE). The firmware inside the program has its own licenses, in `cps/licenses/`: KITSUNE for the RT-4D is MIT, based on
-[RadioFoundry](https://github.com/radiofoundry/radiofoundry), and MIKA and the UV60D's KITSUNE are under the Apache License 2.0. The places of the ZIP codes are from the U.S. Census Bureau. The weather transmitters are from the National Weather
+[RadioFoundry](https://github.com/radiofoundry/radiofoundry), and MIKA and the UV60D's KITSUNE are under the Apache License 2.0. The test version of MIKA for the TD-H8 is MIT, with parts under the Apache License 2.0,
+based on [td-h3-fw](https://github.com/limehawk/td-h3-fw) and its [TD-H8 port](https://github.com/EA5JQP/td-h3-fw). The places of the ZIP codes are from the U.S. Census Bureau. The weather transmitters are from the National Weather
 Service, by way of the table in [watchpost](https://github.com/branden-thompson/watchpost).

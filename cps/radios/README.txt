@@ -34,6 +34,9 @@ page's menu lists what they register. The file calls addRadio({...}) once, with:
                          part of the program. read(bytes) checks it and gives {name, say, ...} or throws an Err; write(that, port) does the rest, with
                          the cable too, and gives the last sentence. how is for a radio that works, dark for one that doesn't start. rt900bt.js
 
+  lab {id, read, run}    test programs from the list on GitHub. With write(that, port) instead of run it is a test version that is installed: then also title, button,
+                         first (what to say without a full backup), say, how and dark as for mk. tdh8.js
+
 A radio with a memory card instead of a cable has card {pick, none, saved}: hello() then gets the file's path on the card, or pick when it is
 chosen by hand, readAll() and write() go through /card and /cardput (which files: cards() in ../server.pl), and who isn't needed. ft5d.js is
 the example. fixed(c) is for a radio that has no receive only: what to say in its place. low is the lowest frequency if it is under 10 MHz, backExt

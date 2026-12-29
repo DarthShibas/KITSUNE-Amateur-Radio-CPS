@@ -47,5 +47,6 @@ With a radio:
   uv980p.py        KG-UV980P (radio_uv980p.py), every setting, with faults
   tdm8s.py         TD-M8S (radio_tdm8s.py), with faults, and a BF-888 that has to be refused
   tdh8.py          TD-H8 (radio_tdh8.py), every setting, with faults, radios that have to be refused, the full backup with and without the power settings, and against CHIRP's own driver
+  tdh8_fw.py       TD-H8: the maker's firmware and the MIKA test version on a simulated loader, with faults and repairs. Needs the maker's file, which isn't here
   tdv2.py          TD-V2 (radio_tdm8s.py with V2=1), with faults, against the bytes of its maker's program, and a TD-M8S that has to be refused
   qrz1.py          QRZ-1 (radio_qrz1.py), every setting, files of RT Systems, with faults, and against CHIRP's own driver

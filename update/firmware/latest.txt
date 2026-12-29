@@ -18,6 +18,12 @@ note rt900bttest Turn the volume low first. This one tries MIKA's own update mod
 note rt900bttest Then it plays the strongest weather station. Up and Down change the station, 0 switches the sound off and on. The report names the stations and how strong they are
 note rt900bttest Hold PTT for a second. The radio only shows it, it doesn't transmit. Then turn the channel knob three clicks to the right and three to the left
 note rt900bttest At the end switch the radio off with its knob, with the cable still in. It should go off by itself now. Then choose Copy
+fw tdh8test MIKA_v0.1_TD-H8-test.bin 58802 b48f873ce97c4fa17f0f35326110a3882b92b3097e8619068c9139d32eb4f5cf 2.98 MIKA v0.1
+note tdh8test Receives only. PTT shows TX NOT ALLOWED
+note tdh8test Look whether the screen is right and upright, and whether every key does something
+note tdh8test Listen to a weather station: type 162550. Try the volume, and squelch in the menu
+note tdh8test Hold 0 for FM broadcast. MENU opens the menu, V/M goes back
+note tdh8test Don't save channels or change settings with it yet. Your channels stay as they are
 fw uv60d KITSUNE_v2.22_UV60D.bin 60842 ad66c9d352ffc395923ba20aeb43b6f501fd6267d69e310bacb07b8cf422535f 2.44 KITSUNE v2.22
 note uv60d Zones have names: SHTF, LOCAL and so on. Give them on the Zones page of KITSUNE CPS 2.75
 note uv60d The radio shows the name in the list of zones, at the top of the main screen and above the channel list

@@ -3,6 +3,17 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.98
+
+- **TD-H8: a first test version of MIKA** can be installed from the Firmware page, for radios of the first and second generation with version 230923. It receives only: there is nothing in it that could
+  transmit. It shows whether MIKA runs on this hardware
+- **TD-H8: puts TIDRADIO's own firmware back**, from the file H8_230923.BIN, to go back from MIKA or to repair the radio. The program takes only this file, unchanged, and refuses versions for other
+  hardware. TIDRADIO doesn't offer it any more, so keep your copy
+- **TD-H8:** the update mode is the flashlight key held while switching on, not PTT. If an update breaks off, the same steps can be done again: the part that takes the update is never overwritten
+- **TD-H8:** the test version asks for the full backup first, because the factory power settings are in it
+- **A full backup you gave a number counts too**, such as TD-H8-1, and its date shows at the top
+- Installing and going back were tried with a simulated radio that loses and damages data and breaks off, but not on a real radio yet
+
 ## CPS 2.97
 
 - **New radio: TIDRADIO TD-H8**, first and second generation, with the firmware it came with: all 199 channels with their names, 25 FM stations, settings, its three keys, DTMF codes, CSV files, and a
