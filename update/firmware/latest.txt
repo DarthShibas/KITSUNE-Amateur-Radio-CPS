@@ -3,10 +3,12 @@ fw rt4d KITSUNE_v2.28_RT-4D.bin 219968 7f48f170f33f2927f2a30a65b8726487ca7d2b129
 note rt4d Contrast is 4 as standard, instead of 8: on a real radio 8 still showed gray dots in the background, and 4 looks better
 note rt4d A contrast you have chosen yourself stays. To change it: Menu, Screen, Contrast, or here on the Settings page, in the group Screen
 note rt4d Nothing else changed
-fw rt752 MIKA_v2.12_RT-752.bin 122880 65946e2cce53bda260a9b5be857b8da5e62ea96f4f72a7f5c8e3c7298c5edb32 2.94 MIKA v2.12
-note rt752 Spectrum, 6 and 9: the level a signal must have changes at once, by 3 dB for each press. The red line moves, and the number is at the top right for a moment
-note rt752 Spectrum, 2 and 5: in another band it looks for a signal by itself, plays it, and keeps looking until there is one
-note rt752 Spectrum, UP and DOWN held: a new search. It leaves the signal that plays and goes on in that direction until it finds another one
+fw rt752 MIKA_v2.13_RT-752.bin 122880 b556a092402944b2d2ae2527c1f9a6d8087b0625af358b9d384aebfcf189e102 2.94 MIKA v2.13
+note rt752 The spectrum scans the whole band, and then stops. No signal stops it before the end. It says how far it is, and then how many peaks there are
+note rt752 UP and DOWN go from peak to peak of the finished picture and play them
+note rt752 UP or DOWN held: a new scan of the whole band, from its start. So do 2 and 5 for another band, and opening the spectrum
+note rt752 6 and 9 go down to 0 dB, instead of 7. SEARCH is now called SCAN
+note rt752 Fixed: UP or DOWN pressed too early while a signal played left it at SEARCH for good
 note rt752 Tested in an emulator, not on a real radio yet
 fw rt890 MIKA_v3.15_RT-890.bin 60416 ee884319841dd7a9ce578d608d5c68f5340ed5af6a823e34812e5aad4193a676 2.85 MIKA v3.15
 note rt890 A and B have a zone each, such as Local on A and SHTF on B. Hold the star key for the zone of the side in use: the screen says Zone A or Zone B
