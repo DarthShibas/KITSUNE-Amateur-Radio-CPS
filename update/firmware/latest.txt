@@ -24,12 +24,13 @@ note rt900bttest Turn the volume low first. This one tries MIKA's own update mod
 note rt900bttest Then it plays the strongest weather station. The radio's speaker is off while the plug is in, so pull the plug out of the radio when its screen says so. Leave this window open: the radio keeps the report meanwhile
 note rt900bttest With the plug out, press OK if you hear the weather radio clearly, or the star key if you don't. Up and Down change the station, 0 switches the sound off and on. Hold PTT for a second: the radio only shows it, it doesn't transmit. Turn the channel knob three clicks to the right and three to the left
 note rt900bttest Put the plug back in and wait ten seconds, so the rest of the report arrives. Then switch the radio off with its knob and choose Copy. The report names the weather stations and how strong they are
-fw tdh8test MIKA_v0.1_TD-H8-test.bin 58802 b48f873ce97c4fa17f0f35326110a3882b92b3097e8619068c9139d32eb4f5cf 2.98 MIKA v0.1
-note tdh8test Receives only. PTT shows TX NOT ALLOWED
-note tdh8test Look whether the screen is right and upright, and whether every key does something
-note tdh8test Listen to a weather station: type 162550. Try the volume, and squelch in the menu
-note tdh8test Hold 8 for FM broadcast, V/M goes back. The held digits aren't the ones of other MIKA radios yet: 1 monitor, 2 power, 3 spectrum, 9 dual watch, 0 width
-note tdh8test To go back, use step 3 with H8_230923.BIN, and choose “MIKA is on it, or it doesn't start” when the program wants to check the radio
+fw tdh8test MIKA_v0.2_TD-H8-test.bin 58750 369bef23acebf8e7d60f301f00e1ea98367edaca52eddd68a53698644be85194 2.98 MIKA v0.2
+note tdh8test Receives only: nothing in it can transmit. Power, and VOX on 7 held, only say RECEIVE ONLY
+note tdh8test New: the buttons of the other MIKA radios. Held: 0 FM broadcast, 1 scan, 2 A/B, 3 channels or VFO, 4 copy a channel into the VFO, 5 weather, 6 power, 8 reverse, 9 last heard, # locks the keys
+note tdh8test New: side key 1 is power, held the spectrum. Side key 2 is the weather channels, held the monitor. If the two are the other way round on your radio, say so
+note tdh8test New: the battery. A full one showed 15 %. The new scale is worked out from that, not measured. A full battery should show 90 % or more
+note tdh8test New: the top line sits lower, because the case covered part of it
+note tdh8test To go back, use step 3 with H8_230923.BIN, and choose “MIKA is on it, or it doesn't start” when the program wants to check the radio. Choose Continue first, and only then switch the radio on with the flashlight key held
 note tdh8test Don't save channels or change settings with it yet. Your channels stay as they are
 fw uv60d KITSUNE_v2.23_UV60D.bin 61014 90d223b4aacae653c08d83f68e6f15f3f6f3b5838eb077c1e69a20422ec5e5b6 2.44 KITSUNE v2.23
 note uv60d The spectrum scans the whole band by itself and stops at its end: when you open it, in another band with 2 and 5, and when Up or Down is held. A signal doesn't stop it on the way. The screen says SCAN and how far it is, and then how many peaks there are

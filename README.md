@@ -126,7 +126,7 @@ A MIKA **test program** gets into this radio the same way, but it runs from the 
 works on a real radio; [MIKA-RT-900-BT](https://github.com/DarthShibas/MIKA-RT-900-BT) says what the newest one tries.
 
 **TD-H8:** the update mode is the flashlight key held while switching the radio on, not PTT, because PTT shares its line with the cable. The page can install the MIKA test version and put TIDRADIO's
-firmware back, from H8_230923.BIN. If it breaks off, or MIKA is on the radio, choose **MIKA is on it, or it doesn't start** when the program wants to check the radio.
+firmware back, from H8_230923.BIN. If it breaks off, or MIKA is on the radio, choose **MIKA is on it, or it doesn't start** when the program wants to check the radio. Both are confirmed on a real radio. MIKA there has the buttons of the table below since its version 0.2, except for power and VOX: it only receives.
 
 **FT5DR:** hold F MENU, touch SD CARD, choose 1 BACKUP and Write to SD. Put the card into the Mac, choose Read SD card, edit, and Write SD card. Back in the
 radio, the same menu has Read from SD. The first time, macOS asks whether KITSUNE CPS SD Card
