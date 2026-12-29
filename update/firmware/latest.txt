@@ -1,8 +1,11 @@
 KITSUNE-FIRMWARE 1
-fw rt4d KITSUNE_v2.28_RT-4D.bin 219968 7f48f170f33f2927f2a30a65b8726487ca7d2b12986a81cf43696eebddb35995 2.68 KITSUNE v2.28
-note rt4d Contrast is 4 as standard, instead of 8: on a real radio 8 still showed gray dots in the background, and 4 looks better
-note rt4d A contrast you have chosen yourself stays. To change it: Menu, Screen, Contrast, or here on the Settings page, in the group Screen
-note rt4d Nothing else changed
+fw rt4d KITSUNE_v2.29_RT-4D.bin 223624 12d8834076ccdd8c00f4ea48b31954f6310a0d952d52586539172c8838afaa72 2.68 KITSUNE v2.29
+note rt4d A new spectrum, with whole bands, as on every MIKA and KITSUNE radio. Before, it showed 64 steps around the channel, without sound
+note rt4d It scans the whole band by itself and stops at its end: when you open it, in another band with 2 and 5, and when Up or Down is held. A signal doesn't stop it on the way. The screen says SCAN and how far it is, and then how many peaks there are
+note rt4d Up and Down go from peak to peak and play what is there. If a peak has gone silent, it says HOLD and waits until it comes back
+note rt4d 6 and 9 set how far above the noise a peak has to be, from 0 to 40 dB, 3 dB each. Held, they keep going
+note rt4d It opens on DMR channels too now, and has a band FM RADIO
+note rt4d Tested in an emulator, not on a real radio yet
 fw rt752 MIKA_v2.13_RT-752.bin 122880 b556a092402944b2d2ae2527c1f9a6d8087b0625af358b9d384aebfcf189e102 2.94 MIKA v2.13
 note rt752 The spectrum scans the whole band, and then stops. No signal stops it before the end. It says how far it is, and then how many peaks there are
 note rt752 UP and DOWN go from peak to peak of the finished picture and play them
@@ -10,12 +13,12 @@ note rt752 UP or DOWN held: a new scan of the whole band, from its start. So do 
 note rt752 6 and 9 go down to 0 dB, instead of 7. SEARCH is now called SCAN
 note rt752 Fixed: UP or DOWN pressed too early while a signal played left it at SEARCH for good
 note rt752 Tested in an emulator, not on a real radio yet
-fw rt890 MIKA_v3.15_RT-890.bin 60416 ee884319841dd7a9ce578d608d5c68f5340ed5af6a823e34812e5aad4193a676 2.85 MIKA v3.15
-note rt890 A and B have a zone each, such as Local on A and SHTF on B. Hold the star key for the zone of the side in use: the screen says Zone A or Zone B
-note rt890 When you choose All, that side says ALL CHANNELS. Before, it still showed the name of a zone
-note rt890 A plus behind the name means that the channel is in other zones too
-note rt890 After the update both sides start in the zone you had
-note rt890 Runs on a real radio: A and B show different zones there
+fw rt890 MIKA_v3.16_RT-890.bin 60416 d7f08316d585ae6d31bac5756844738651c86e78cd0a4438f560ecacef9bcf02 2.85 MIKA v3.16
+note rt890 The spectrum scans the whole band by itself and stops at its end: when you open it, in another band with 2 and 5, and when Up or Down is held. A signal doesn't stop it on the way. The screen says SCAN and how far it is, and then how many peaks there are
+note rt890 Up and Down go from peak to peak and play what is there. If a peak has gone silent, it says HOLD and waits until it comes back
+note rt890 6 and 9 set how far above the noise a peak has to be, from 0 to 40 dB, 3 dB each. Held, they keep going
+note rt890 It works the same way on every MIKA and KITSUNE radio now
+note rt890 Tested in an emulator, not on a real radio yet
 fw rt900bttest MIKA_v0.3_RT-900-BT-test.bin 10208 275ae804f6ad92c9b23d35e90ca4bf5171c93216d74c45d5d5dc692144fd822f 2.96 MIKA v0.3
 note rt900bttest Turn the volume low first. This one tries MIKA's own update mode again, and reads every place in the memory from the radio itself. It writes itself into the small area beside Radtel's firmware that every update uses. That takes about half a minute
 note rt900bttest Then it plays the strongest weather station. The radio's speaker is off while the plug is in, so pull the plug out of the radio when its screen says so. Leave this window open: the radio keeps the report meanwhile
@@ -28,7 +31,9 @@ note tdh8test Listen to a weather station: type 162550. Try the volume, and sque
 note tdh8test Hold 8 for FM broadcast, V/M goes back. The held digits aren't the ones of other MIKA radios yet: 1 monitor, 2 power, 3 spectrum, 9 dual watch, 0 width
 note tdh8test To go back, use step 3 with H8_230923.BIN, and choose “MIKA is on it, or it doesn't start” when the program wants to check the radio
 note tdh8test Don't save channels or change settings with it yet. Your channels stay as they are
-fw uv60d KITSUNE_v2.22_UV60D.bin 60842 ad66c9d352ffc395923ba20aeb43b6f501fd6267d69e310bacb07b8cf422535f 2.44 KITSUNE v2.22
-note uv60d Zones have names: SHTF, LOCAL and so on. Give them on the Zones page of KITSUNE CPS 2.75
-note uv60d The radio shows the name in the list of zones, at the top of the main screen and above the channel list
-note uv60d Confirmed on a real radio: a zone SHTF with 200 channels
+fw uv60d KITSUNE_v2.23_UV60D.bin 61014 90d223b4aacae653c08d83f68e6f15f3f6f3b5838eb077c1e69a20422ec5e5b6 2.44 KITSUNE v2.23
+note uv60d The spectrum scans the whole band by itself and stops at its end: when you open it, in another band with 2 and 5, and when Up or Down is held. A signal doesn't stop it on the way. The screen says SCAN and how far it is, and then how many peaks there are
+note uv60d Up and Down go from peak to peak and play what is there. If a peak has gone silent, it says HOLD and waits until it comes back
+note uv60d 6 and 9 set how far above the noise a peak has to be, from 0 to 40 dB, 3 dB each. Held, they keep going
+note uv60d It works the same way on every MIKA and KITSUNE radio now
+note uv60d Tested in an emulator, not on a real radio yet
