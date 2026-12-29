@@ -31,7 +31,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - The **UV-5RX3** for 2 m, 1.25 m and 70 cm, with its maker's firmware: channels, all settings, DTMF codes, band limits and VFO.
   Reading and writing are confirmed on a real one, and it transmits on all three bands
 - The **TD-H8**, first and second generation, with its maker's firmware: its 199 channels, 25 FM stations, settings, three keys and DTMF codes. The full backup
-  checks whether the factory power settings of the radio came along. Tried with a simulated radio, not on a real one yet
+  checks whether the factory power settings of the radio came along. Reading and writing are confirmed on a real one
 - The **TD-M8S** with its maker's firmware: its 22 channels, all settings and its side key.
   Reading and writing are confirmed on a real one
 - The **TD-V2** with its maker's firmware: its 16 channels, all settings and its side key.
@@ -62,7 +62,7 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - **TD-H8:** nothing here ever writes the power settings, or changes the mode of the radio: open, amateur radio or GMRS
 - **TD-H8:** opens and saves the .img files of CHIRP. A TD-H3 and a TD-H8 of the third generation, with versions that begin with 25, are recognized on the cable and left alone
 - **TD-H8:** transmit time limit, microphone gain, language and Bluetooth stay in the radio's own menu, because where its firmware keeps them isn't confirmed
-- **TD-H8:** tried with a simulated radio and against CHIRP's own driver, but not on a real radio yet
+- **TD-H8:** tried with a simulated radio and against CHIRP's own driver. Reading and writing were confirmed on a real TD-H8 the same day
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
