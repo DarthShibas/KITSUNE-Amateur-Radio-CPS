@@ -120,7 +120,8 @@ out of the radio and switch it off. Hold both keys under PTT, the orange one and
 It takes half a minute if the radio has this version already, and about three minutes if not. If it breaks off, the screen stays empty when the radio is switched on: choose the file
 again and **The radio doesn't start**. Charge the battery first: a power failure in one thousandth of a second near the end is the only thing the cable can't repair.
 
-A MIKA **test program** gets into this radio the same way, but it runs from the memory only and replaces nothing. Choose **Get the newest test program…**, and the page says what to do.
+A MIKA **test program** gets into this radio the same way, but it runs from the memory only and replaces nothing. Choose **Get the newest test program…**, and the page says what to do. The first one
+works on a real radio; [MIKA-RT-900-BT](https://github.com/DarthShibas/MIKA-RT-900-BT) says what the newest one tries.
 
 **FT5DR:** hold F MENU, touch SD CARD, choose 1 BACKUP and Write to SD. Put the card into the Mac, choose Read SD card, edit, and Write SD card. Back in the
 radio, the same menu has Read from SD. The first time, macOS asks whether KITSUNE CPS SD Card

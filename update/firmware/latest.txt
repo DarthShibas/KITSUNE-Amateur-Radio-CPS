@@ -13,11 +13,11 @@ note rt890 When you choose All, that side says ALL CHANNELS. Before, it still sh
 note rt890 A plus behind the name means that the channel is in other zones too
 note rt890 After the update both sides start in the zone you had
 note rt890 Runs on a real radio: A and B show different zones there
-fw rt900bttest MIKA_v0.1_RT-900-BT-test.bin 5408 1dcd85d95c5649c5da4f914ee311fe5413a2da6b375775932e4bd8fc069c8d4a 2.96 MIKA v0.1
-note rt900bttest Shows the keys on the screen, reads the radio chip and two voltages, and tries the cable in both directions
-note rt900bttest Press every key on the front once, row by row, from the top left to the bottom right
-note rt900bttest Then every key on the side once, from the top down, with PTT. While held, one of them should switch a lamp on, and one the screen's light off: watch which
-note rt900bttest Then turn the knob a little both ways, without switching the radio off
+fw rt900bttest MIKA_v0.2_RT-900-BT-test.bin 8736 a27864e92af7b616f4b6c2839c315ccb3992b759467dad27b06878f8690f7ad5 2.96 MIKA v0.2
+note rt900bttest Turn the volume low first. This one tries MIKA's own update mode: it fetches itself a second time and writes itself into the small area beside Radtel's firmware that every update uses. That takes about half a minute
+note rt900bttest Then it plays the strongest weather station. Up and Down change the station, 0 switches the sound off and on. The report names the stations and how strong they are
+note rt900bttest Hold PTT for a second. The radio only shows it, it doesn't transmit. Then turn the channel knob three clicks to the right and three to the left
+note rt900bttest At the end switch the radio off with its knob, with the cable still in. It should go off by itself now. Then choose Copy
 fw uv60d KITSUNE_v2.22_UV60D.bin 60842 ad66c9d352ffc395923ba20aeb43b6f501fd6267d69e310bacb07b8cf422535f 2.44 KITSUNE v2.22
 note uv60d Zones have names: SHTF, LOCAL and so on. Give them on the Zones page of KITSUNE CPS 2.75
 note uv60d The radio shows the name in the list of zones, at the top of the main screen and above the channel list
