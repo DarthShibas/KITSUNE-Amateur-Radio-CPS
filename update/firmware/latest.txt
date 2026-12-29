@@ -13,11 +13,11 @@ note rt890 When you choose All, that side says ALL CHANNELS. Before, it still sh
 note rt890 A plus behind the name means that the channel is in other zones too
 note rt890 After the update both sides start in the zone you had
 note rt890 Runs on a real radio: A and B show different zones there
-fw rt900bttest MIKA_v0.2_RT-900-BT-test.bin 8736 a27864e92af7b616f4b6c2839c315ccb3992b759467dad27b06878f8690f7ad5 2.96 MIKA v0.2
-note rt900bttest Turn the volume low first. This one tries MIKA's own update mode: it fetches itself a second time and writes itself into the small area beside Radtel's firmware that every update uses. That takes about half a minute
-note rt900bttest Then it plays the strongest weather station. Up and Down change the station, 0 switches the sound off and on. The report names the stations and how strong they are
-note rt900bttest Hold PTT for a second. The radio only shows it, it doesn't transmit. Then turn the channel knob three clicks to the right and three to the left
-note rt900bttest At the end switch the radio off with its knob, with the cable still in. It should go off by itself now. Then choose Copy
+fw rt900bttest MIKA_v0.3_RT-900-BT-test.bin 10208 275ae804f6ad92c9b23d35e90ca4bf5171c93216d74c45d5d5dc692144fd822f 2.96 MIKA v0.3
+note rt900bttest Turn the volume low first. This one tries MIKA's own update mode again, and reads every place in the memory from the radio itself. It writes itself into the small area beside Radtel's firmware that every update uses. That takes about half a minute
+note rt900bttest Then it plays the strongest weather station. The radio's speaker is off while the plug is in, so pull the plug out of the radio when its screen says so. Leave this window open: the radio keeps the report meanwhile
+note rt900bttest With the plug out, press OK if you hear the weather radio clearly, or the star key if you don't. Up and Down change the station, 0 switches the sound off and on. Hold PTT for a second: the radio only shows it, it doesn't transmit. Turn the channel knob three clicks to the right and three to the left
+note rt900bttest Put the plug back in and wait ten seconds, so the rest of the report arrives. Then switch the radio off with its knob and choose Copy. The report names the weather stations and how strong they are
 fw tdh8test MIKA_v0.1_TD-H8-test.bin 58802 b48f873ce97c4fa17f0f35326110a3882b92b3097e8619068c9139d32eb4f5cf 2.98 MIKA v0.1
 note tdh8test Receives only. PTT shows TX NOT ALLOWED
 note tdh8test Look whether the screen is right and upright, and whether every key does something
