@@ -4,7 +4,7 @@ emulators that run the real firmware. Results that need a real radio are in CHAN
 Emulators, all built with  gcc -O2 -o NAME FILE.c -lm
   emu4d    KITSUNE-RT-4D, source/tools-kitsune        emu752   MIKA-RT-752, source/emulator
   emu890   MIKA-RT-890, source/toolchain          emuk5    KITSUNE-UV-60D, emulator
-Memories: made.py for the RT-4D, RT-890, RT-900 BT, UV-13 Pro, UV-5RX3, KG-UV9PX+, KG-UV980P, TD-M8S, TD-V2, QRZ-1, FT5D and TD-H8, fixture.py in MIKA-RT-752 (source/tools), uv60d_keys.py for the UV60D. Start the
+Memories: made.py for the RT-4D, RT-890, RT-900 BT, UV-13 Pro, UV-5RX3, KG-UV9PX+, KG-UV980P, TD-M8S, TD-V2, QRZ-1, FT5D, TD-H8 and RT-470X, fixture.py in MIKA-RT-752 (source/tools), uv60d_keys.py for the UV60D. Start the
 firmware once with a new memory and save it before same.py. How each test is started is in its first lines.
 
 The program alone, no radio:
@@ -15,7 +15,7 @@ The program alone, no radio:
   gmrs.py          the GMRS channels, and receive only outside the ham bands
   allow.py         RT-752: receive only or not for each channel, and the menu numbers
   allzone.py       RT-4D: Write radio leaves the old "All channels" zones out
-  shared_byte.py   settings that share a byte are all written: UV-13 Pro, UV-5RX3, RT-900 BT, TD-M8S, TD-V2, QRZ-1
+  shared_byte.py   settings that share a byte are all written: UV-13 Pro, UV-5RX3, RT-900 BT, TD-M8S, TD-V2, QRZ-1, TD-H8, RT-470X
   update.py        the Update button, with good and damaged updates
   adding.py        the page Add channels: every list into every radio, short lists of SHTF 200, weather by place, files, and stand-ins for RepeaterBook and RadioReference
   whole.py         the date of the last backup of the whole radio
@@ -48,5 +48,6 @@ With a radio:
   tdm8s.py         TD-M8S (radio_tdm8s.py), with faults, and a BF-888 that has to be refused
   tdh8.py          TD-H8 (radio_tdh8.py), every setting, with faults, radios that have to be refused, the full backup with and without the power settings, and against CHIRP's own driver
   tdh8_fw.py       TD-H8: the maker's firmware and the MIKA test version on a simulated loader, with faults and repairs. Needs the maker's file, which isn't here
+  rt470x.py        RT-470X (radio_rt470x.py), with faults, other radios and an unknown firmware, and against CHIRP's own driver
   tdv2.py          TD-V2 (radio_tdm8s.py with V2=1), with faults, against the bytes of its maker's program, and a TD-M8S that has to be refused
   qrz1.py          QRZ-1 (radio_qrz1.py), every setting, files of RT Systems, with faults, and against CHIRP's own driver

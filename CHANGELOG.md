@@ -3,6 +3,16 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 3.0
+
+- **New radio: Radtel RT-470X**, the 5 W model, with the firmware it came with: 256 channels, its settings, top key and side keys, DTMF codes, IDs with names, CSV files, a backup before every
+  write, and the full backup
+- **RT-470X:** works with the old and the new circuit board, and says after reading which one the radio has. That matters for Radtel's firmware files: the wrong one can stop the radio for good
+- **RT-470X:** opens and saves the .img files of CHIRP
+- **RT-470X:** an RT-470 with 10 W is left alone. A radio with a firmware the program doesn't know can be read, but isn't written
+- **RT-470X:** its FM stations and the frequencies of its VFO can't be changed here, because how the radio keeps them isn't known well enough
+- The RT-470X was tried with a simulated radio and against CHIRP's own driver, **not on a real one yet**
+
 ## CPS 2.99
 
 - **TD-H8: the way back from the MIKA test version is easier to find.** MIKA can't answer the check of the radio, and after "No radio answered" there was no way on. Now both windows say that this is

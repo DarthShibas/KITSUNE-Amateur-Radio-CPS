@@ -1,11 +1,13 @@
 KITSUNE-CPS-UPDATE 1
-version 2.99
-bundle KITSUNE-CPS-2.99.bundle 1632014 a60dbc0b051e66f744d5b7770f1dbc8d938abed7937a8b31c3b9ca6ad24fe7dc
-fw rt4d KITSUNE v2.28
-fw rt752 MIKA v2.12
-fw rt890 MIKA v3.15
-fw uv60d KITSUNE v2.22
-note TD-H8: the way back from the MIKA test version is easier to find. MIKA can't answer the check of the radio, and after "No radio answered" there was no way on. Now both windows say that this is normal, and offer "MIKA is on it, or it doesn't start"
-note Every radio with firmware to install: after "No radio answered" you can go on without the check, for a radio that doesn't start any more
-note TD-H8: the MIKA test version runs on a real radio. Installing it worked, the screen is right, and it receives. FM broadcast is on 8 held, not 0
-note Going back to TIDRADIO's firmware was tried with a simulated radio, and isn't confirmed on a real one yet
+version 3.0
+bundle KITSUNE-CPS-3.0.bundle 1657987 419035c8023256eed9878c3e236262f270dba00b94e00d4a3cc094ce1d5e8edd
+fw rt4d KITSUNE v2.29
+fw rt752 MIKA v2.13
+fw rt890 MIKA v3.16
+fw uv60d KITSUNE v2.23
+note New radio: Radtel RT-470X, the 5 W model, with the firmware it came with: 256 channels, its settings, top key and side keys, DTMF codes, IDs with names, CSV files, a backup before every write, and the full backup
+note RT-470X: works with the old and the new circuit board, and says after reading which one the radio has. That matters for Radtel's firmware files: the wrong one can stop the radio for good
+note RT-470X: opens and saves the .img files of CHIRP
+note RT-470X: an RT-470 with 10 W is left alone. A radio with a firmware the program doesn't know can be read, but isn't written
+note RT-470X: its FM stations and the frequencies of its VFO can't be changed here, because how the radio keeps them isn't known well enough
+note The RT-470X was tried with a simulated radio and against CHIRP's own driver, not on a real one yet

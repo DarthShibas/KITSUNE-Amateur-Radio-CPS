@@ -1,10 +1,10 @@
 <img src="images/icon.png" width="128" alt="KITSUNE">
 
-# KITSUNE CPS 2.99
+# KITSUNE CPS 3.0
 
-A free, open-source Mac program for fourteen radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
+A free, open-source Mac program for fifteen radios. It edits channels and settings, backs up and installs firmware on the **RT-4D**, the
 **RT-890**, the **RT-752** and the **KSUN UV60D**. It also edits the channels and settings of the **Baofeng UV-13 Pro V2** and **UV-5RX3**, the
-**Radtel RT-900 BT**, the **Wouxun KG-UV9PX+** and **KG-UV980P**, the **TIDRADIO TD-H8**, **TD-M8S** and **TD-V2**, the **Explorer QRZ-1** and the **Yaesu FT5DR**, which keep
+**Radtel RT-470X** and **RT-900 BT**, the **Wouxun KG-UV9PX+** and **KG-UV980P**, the **TIDRADIO TD-H8**, **TD-M8S** and **TD-V2**, the **Explorer QRZ-1** and the **Yaesu FT5DR**, which keep
 their maker's firmware. On the RT-900 BT it can also put Radtel's own firmware back.
 
 **This is a personal project.** Anyone is welcome to use the program and the custom firmware, at their own risk. I only add radios that I own.
@@ -28,6 +28,8 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - The **KG-UV980P**, a mobile radio for 10 m, 6 m, 2 m and 70 cm, the same way: channels and all settings, 20 FM stations, keys, scan groups and VFO.
   On both Wouxun radios, a list such as SHTF 200 can become a scan group of its own.
   Reading, writing and the backup are confirmed on a real one
+- The **RT-470X** with its maker's firmware: its 256 channels, settings, three keys, DTMF codes and IDs. It says whether the radio has the old or the new circuit board.
+  Tried with a simulated radio, not on a real one yet
 - The **UV-5RX3** for 2 m, 1.25 m and 70 cm, with its maker's firmware: channels, all settings, DTMF codes, band limits and VFO.
   Reading and writing are confirmed on a real one, and it transmits on all three bands
 - The **TD-H8**, first and second generation, with its maker's firmware: its 199 channels, 25 FM stations, settings, three keys and DTMF codes. The full backup
@@ -54,13 +56,15 @@ Independent and unofficial: not made or endorsed by Radtel, Baofeng, Wouxun, TID
 - All DMR users from RadioID.net, packed so that every one fits into the RT-4D
 - Everything stays on your Mac
 
-## New in CPS 2.99
+## New in CPS 3.0
 
-- **TD-H8: the way back from the MIKA test version is easier to find.** MIKA can't answer the check of the radio, and after "No radio answered" there was no way on. Now both windows say that this is
-  normal, and offer "MIKA is on it, or it doesn't start"
-- **Every radio with firmware to install:** after "No radio answered" you can go on without the check, for a radio that doesn't start any more
-- **TD-H8: the MIKA test version runs on a real radio.** Installing it worked, the screen is right, and it receives. FM broadcast is on 8 held, not 0
-- Going back to TIDRADIO's firmware was tried with a simulated radio, and isn't confirmed on a real one yet
+- **New radio: Radtel RT-470X**, the 5 W model, with the firmware it came with: 256 channels, its settings, top key and side keys, DTMF codes, IDs with names, CSV files, a backup before every
+  write, and the full backup
+- **RT-470X:** works with the old and the new circuit board, and says after reading which one the radio has. That matters for Radtel's firmware files: the wrong one can stop the radio for good
+- **RT-470X:** opens and saves the .img files of CHIRP
+- **RT-470X:** an RT-470 with 10 W is left alone. A radio with a firmware the program doesn't know can be read, but isn't written
+- **RT-470X:** its FM stations and the frequencies of its VFO can't be changed here, because how the radio keeps them isn't known well enough
+- The RT-470X was tried with a simulated radio and against CHIRP's own driver, **not on a real one yet**
 
 All versions are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -68,8 +72,8 @@ All versions are in [CHANGELOG.md](CHANGELOG.md).
 
 | File | For |
 |---|---|
-| [KITSUNE-CPS-2.99.dmg](downloads/KITSUNE-CPS-2.99.dmg) | The program. Contains the firmware files for four radios |
-| [KITSUNE-CPS-2.99-mac.zip](downloads/KITSUNE-CPS-2.99-mac.zip) | The same, if the .dmg won't open |
+| [KITSUNE-CPS-3.0.dmg](downloads/KITSUNE-CPS-3.0.dmg) | The program. Contains the firmware files for four radios |
+| [KITSUNE-CPS-3.0-mac.zip](downloads/KITSUNE-CPS-3.0-mac.zip) | The same, if the .dmg won't open |
 
 On a file's page, use the download button at the top right. Checksums are in `SHA256SUMS`.
 The firmware files alone are on the pages of the radios: see [The radios](#the-radios).
@@ -110,7 +114,7 @@ yet, then hold 1 to clear it. EXIT starts without it, and then nothing is saved.
 | Lamp during the update | Up to the maker's loader | Flashes | Up to the maker's loader | On: the maker's loader |
 | Reading and writing channels | Switch on normally. KITSUNE v1.5 and older: hold DOWN while switching on | Switch on normally | Switch on normally | Switch on normally |
 
-The UV-13 Pro V2, the UV-5RX3, the RT-900 BT, the KG-UV9PX+, the KG-UV980P, the TD-H8, the TD-M8S, the TD-V2, the QRZ-1 and the FT5DR aren't in the table: there is no firmware of ours for them. For
+The UV-13 Pro V2, the UV-5RX3, the RT-470X, the RT-900 BT, the KG-UV9PX+, the KG-UV980P, the TD-H8, the TD-M8S, the TD-V2, the QRZ-1 and the FT5DR aren't in the table: there is no firmware of ours for them. For
 their channels, switch them on normally. Three of them have something of their own:
 
 **RT-900 BT:** the page can put Radtel's own firmware back. Choose Radtel's file; the program checks it, and then the radio, switched on normally. When it says so, pull the plug
@@ -135,7 +139,7 @@ during an update wherever our firmware does the update itself.
 
 Every MIKA and KITSUNE firmware comes with the same buttons and settings. This is the rule for new versions and new radios too. The
 Buttons page of the CPS changes them. The KG-UV9PX+ keeps its maker's buttons; there the page changes PF1 pressed, PF2 held and PF3 held, and on
-the KG-UV980P the keys A, B, C and PF1. On the TD-H8 it changes the top key and both side keys, pressed and held. The TD-M8S and the
+the KG-UV980P the keys A, B, C and PF1. On the TD-H8 it changes the top key and both side keys, pressed and held, and on the RT-470X the top key pressed and both side keys pressed and held. The TD-M8S and the
 TD-V2 have one side key: monitor, power, alarm or nothing. The buttons of the UV-5RX3, the QRZ-1 and the FT5DR stay as they are.
 
 | Button | Press | Hold |
@@ -180,6 +184,7 @@ because its DMR module knows only these: 1.65 and 5.4 W, measured on one radio. 
 The FT5DR keeps its maker's four powers. The program uses three of them: Low 1 W (its L2), Medium 2.5 W (L3) and High 5 W, as Yaesu gives them.
 The QRZ-1 keeps its maker's powers: 1, 2 and 5 W by its manual.
 The TD-H8 keeps its maker's powers: 1, 4 and 8 W by CHIRP's list, not measured. In its GMRS mode it has High and Low only.
+The RT-470X keeps its maker's powers: 2, 4 and 5 W by CHIRP's list, not measured.
 The TD-V2 has High and Low only: 2 W and half a watt, by its maker's guide.
 The UV-5RX3 has High and Low only. Measured on one radio: **3.9 and 0.72 W** on 2 m, **5.08 and 0.73 W** on 70 cm, and **5.5 W** on 1.25 m, on Low as well as on High. The program stores Low there as
 on the other bands, so this comes from the radio. Its manual says 5 W on 2 m, 4 W on the other two, and 1 W on Low.
@@ -198,7 +203,7 @@ The powers of our firmware are fixed, there is nothing to set. Radios of one kin
 - The FT5DR transmits on 144 to 148 and 430 to 450 MHz, and can't lock a channel there against transmitting
 - The QRZ-1 transmits on 144 to 148 and 420 to 450 MHz as sold. If it was unlocked with the code of its seller, it transmits on 136 to 174 and 400 to 480 MHz.
   The program reads which it is, and never changes it
-- The UV-13 Pro V2, the UV-5RX3, the RT-900 BT, the KG-UV9PX+, the KG-UV980P, the TD-H8, the TD-M8S, the TD-V2 and the QRZ-1 do what their maker's firmware does, so there GMRS 8 to 14 isn't limited to
+- The UV-13 Pro V2, the UV-5RX3, the RT-470X, the RT-900 BT, the KG-UV9PX+, the KG-UV980P, the TD-H8, the TD-M8S, the TD-V2 and the QRZ-1 do what their maker's firmware does, so there GMRS 8 to 14 isn't limited to
   half a watt
 
 Transmit only where you are licensed to.
@@ -206,7 +211,7 @@ Transmit only where you are licensed to.
 ## What it can't do
 
 - It runs on Macs only
-- It installs our firmware on four radios. The other ten keep their maker's firmware, and only their channels and settings can be changed. On the RT-900 BT and the TD-H8 the maker's
+- It installs our firmware on four radios. The other eleven keep their maker's firmware, and only their channels and settings can be changed. On the RT-900 BT and the TD-H8 the maker's
   firmware can be put back as well. What each firmware can't do is on its own page
 - Channels for P25, D-STAR, NXDN and other digital modes: none of these radios has them. DMR is on the RT-4D, C4FM on the FT5DR
 - RepeaterBook and RadioReference can be searched from the program only after those sites have approved it. Until then it opens the CSV files you download there
@@ -231,6 +236,7 @@ Transmit only where you are licensed to.
 | Baofeng UV-13 Pro V2 (board UV13S) | None, its maker's firmware stays. Channels and settings in KITSUNE CPS |
 | Baofeng UV-5RX3, with 1.25 m | None: it can't be updated. Channels and all settings in KITSUNE CPS |
 | Radtel RT-900 BT | None so far, its maker's firmware stays, and can be put back. Channels, settings and side keys in KITSUNE CPS. [MIKA-RT-900-BT](https://github.com/DarthShibas/MIKA-RT-900-BT) |
+| Radtel RT-470X | None so far, its maker's firmware stays. Channels, settings, keys and DTMF codes in KITSUNE CPS. [MIKA-RT-470X](https://github.com/DarthShibas/MIKA-RT-470X) |
 | Wouxun KG-UV9PX+ | None, its maker's firmware stays. Channels and all settings in KITSUNE CPS |
 | Wouxun KG-UV980P, a mobile radio | None, its maker's firmware stays. Channels and all settings in KITSUNE CPS |
 | TIDRADIO TD-H8, first and second generation | So far a test version that receives only. Its maker's firmware can be put back. Channels, settings, FM stations and keys in KITSUNE CPS. [MIKA-TD-H8](https://github.com/DarthShibas/MIKA-TD-H8) |
