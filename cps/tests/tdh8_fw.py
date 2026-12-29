@@ -9,7 +9,7 @@ def radio(n, **env):
     open(n, 'wb').write(a); L = subprocess.Popen([sys.executable, H + '/radio_tdh8.py', n, n + '.pty'], env={**os.environ, **env})
     while not os.path.exists(n + '.pty') or not rd(n + '.pty'): time.sleep(.05)
     return L, open(n + '.pty').read()
-R = {k: radio(k, **e) for k, e in {'good': {}, 'lost': {'NOANS': '37', 'LATE': '2'}, 'spoil': {'SPOIL': '29'}, 'both': {'NOANS': '41', 'SPOIL': '23'}, 'dies': {'STOPAT': '700'}, 'zero': {'STOPAT': '1'}, 'last': {'NOANS': str((len(mika) + 31) // 32)}, 'never': {}, 'h3': {'HELLO': '5c'}}.items()}
+R = {k: radio(k, **e) for k, e in {'good': {}, 'lost': {'NOANS': '37', 'LATE': '2'}, 'spoil': {'SPOIL': '29'}, 'both': {'NOANS': '41', 'SPOIL': '23'}, 'dies': {'STOPAT': '700'}, 'zero': {'STOPAT': '1'}, 'last': {'NOANS': str((len(mika) + 31) // 32)}, 'never': {}, 'mika': {'DEAF': '99999'}, 'h3': {'HELLO': '5c'}}.items()}
 F = 'MIKA_v0.1_TD-H8-test.bin'; open('web/firmware/' + F, 'wb').write(mika); open('web/firmware/latest.txt', 'w').write(f'KITSUNE-FIRMWARE 1\nfw tdh8test {F} {len(mika)} {hashlib.sha256(mika).hexdigest()} 2.97 MIKA v0.1\nnote tdh8test Receives only\n')
 W = http.server.ThreadingHTTPServer(('127.0.0.1', 0), type('Q', (http.server.SimpleHTTPRequestHandler,), {'__init__': lambda s, *x, **k: http.server.SimpleHTTPRequestHandler.__init__(s, *x, directory=T + '/web', **k), 'log_message': lambda *x: None})); threading.Thread(target=W.serve_forever, daemon=True).start()
 S = subprocess.Popen(['perl', C + '/server.pl'], env={**os.environ, 'KITSUNE_NO_OPEN': '1', 'KITSUNE_PORTS': ':'.join(p for _, p in R.values()), 'KITSUNE_STORE': T + '/store', 'KITSUNE_UPDATES': T + '/upd', 'KITSUNE_FROM': f'http://127.0.0.1:{W.server_port}/'}, stdout=subprocess.PIPE, text=True); url = S.stdout.readline().strip()
@@ -25,7 +25,7 @@ with sync_playwright() as P:
         pg.wait_for_function('()=>/^(Check the radio|Install )/.test(document.querySelector("#dt").textContent)'); known = pg.inner_text('#dt').startswith('Install')   # after an install that broke off the radio is still known
         if not known: pick(k)
         if known: pass
-        elif dead: press('The radio doesn’t start…'); title('Without the check'); press('It is a TD-H8')
+        elif dead: press('MIKA is on it, or it doesn’t start…'); title('Without the check'); press('It is a TD-H8')
         else: press('Continue')
         title('Install ' + name); pick(k); t = dlg(); press('Continue'); time.sleep(.7)
         if key: os.kill(R[k][0].pid, signal.SIGUSR2)
@@ -41,6 +41,7 @@ with sync_playwright() as P:
     test(); title('MIKA test'); press('Go on'); t, r = go('last', name='MIKA'); ok('only the last answer lost: says so', flash('last')[:len(full(mika))] == full(mika) and 'didn’t confirm the last block' in r, r)
     test(); title('MIKA test'); press('Go on'); t, r = go('dies', name='MIKA'); ok('broken off: how far, and that it can be repaired', 'block 701 of' in r and 'can be repaired' in r and '\\n' not in r, r)
     maker(tid); press('Go on'); t, r = go('dies', True, name='TIDRADIO'); ok('   and it is repaired with TIDRADIO’s file', flash('dies')[:len(full(tid))] == full(tid), r)
+    pg.evaluate('saw=null'); maker(tid); press('Go on'); title('Check the radio'); pick('mika'); press('Continue'); title('No radio answered', 90); r = dlg(); ok('a radio with MIKA on it doesn’t answer: the way on is offered there', 'that is normal' in r, r); press('MIKA is on it, or it doesn’t start…'); title('Without the check'); press('It is a TD-H8'); title('Install TIDRADIO'); pick('mika'); press('Continue'); time.sleep(.7); os.kill(R['mika'][0].pid, signal.SIGUSR2); title('Finished', 120); ok('   and TIDRADIO’s firmware is back', flash('mika')[:len(full(tid))] == full(tid), dlg()); pg.click('#db button.go')
     test(); title('MIKA test'); press('Go on'); t, r = go('never', key=False, name='MIKA'); ok('no update mode: nothing changed', 'Nothing was changed' in r and not os.path.exists('never.flash'), r)
     test(); title('MIKA test'); press('Go on') if pg.evaluate('saw=null') is None else 0; title('Check the radio'); pick('h3'); press('Continue'); pg.wait_for_function('()=>/Another radio|No radio answered/.test(document.querySelector("#dt").textContent)', timeout=60000); ok('a TD-H3 isn’t installed on', not os.path.exists('h3.flash'), dlg()); pg.click('#db button:first-child')
     ok('no page errors', not errs, errs)

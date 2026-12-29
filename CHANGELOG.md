@@ -3,6 +3,14 @@
 Newest first. What the current version does as a whole is on the [front page](README.md). Up to 2.71 the program was in
 [KITSUNE-RT-4D](https://github.com/DarthShibas/KITSUNE-RT-4D), together with the firmware for that radio, so the parts below describe that firmware too, up to KITSUNE v2.26.
 
+## CPS 2.99
+
+- **TD-H8: the way back from the MIKA test version is easier to find.** MIKA can't answer the check of the radio, and after "No radio answered" there was no way on. Now both windows say that this is
+  normal, and offer "MIKA is on it, or it doesn't start"
+- **Every radio with firmware to install:** after "No radio answered" you can go on without the check, for a radio that doesn't start any more
+- **TD-H8: the MIKA test version runs on a real radio.** Installing it worked, the screen is right, and it receives. FM broadcast is on 8 held, not 0
+- Going back to TIDRADIO's firmware was tried with a simulated radio, and isn't confirmed on a real one yet
+
 ## CPS 2.98
 
 - **TD-H8: a first test version of MIKA** can be installed from the Firmware page, for radios of the first and second generation with version 230923. It receives only: there is nothing in it that could

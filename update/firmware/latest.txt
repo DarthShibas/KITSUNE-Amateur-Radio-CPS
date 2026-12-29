@@ -23,7 +23,8 @@ fw tdh8test MIKA_v0.1_TD-H8-test.bin 58802 b48f873ce97c4fa17f0f35326110a3882b92b
 note tdh8test Receives only. PTT shows TX NOT ALLOWED
 note tdh8test Look whether the screen is right and upright, and whether every key does something
 note tdh8test Listen to a weather station: type 162550. Try the volume, and squelch in the menu
-note tdh8test Hold 0 for FM broadcast. MENU opens the menu, V/M goes back
+note tdh8test Hold 8 for FM broadcast, V/M goes back. The held digits aren't the ones of other MIKA radios yet: 1 monitor, 2 power, 3 spectrum, 9 dual watch, 0 width
+note tdh8test To go back, use step 3 with H8_230923.BIN, and choose “MIKA is on it, or it doesn't start” when the program wants to check the radio
 note tdh8test Don't save channels or change settings with it yet. Your channels stay as they are
 fw uv60d KITSUNE_v2.22_UV60D.bin 60842 ad66c9d352ffc395923ba20aeb43b6f501fd6267d69e310bacb07b8cf422535f 2.44 KITSUNE v2.22
 note uv60d Zones have names: SHTF, LOCAL and so on. Give them on the Zones page of KITSUNE CPS 2.75

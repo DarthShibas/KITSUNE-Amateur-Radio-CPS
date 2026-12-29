@@ -1,13 +1,11 @@
 KITSUNE-CPS-UPDATE 1
-version 2.98
-bundle KITSUNE-CPS-2.98.bundle 1630919 17b699a9268b9cedcbe1f8b11ed8265bada1d4a888bcb2cbbbb3fc14e5bdbe69
+version 2.99
+bundle KITSUNE-CPS-2.99.bundle 1632014 a60dbc0b051e66f744d5b7770f1dbc8d938abed7937a8b31c3b9ca6ad24fe7dc
 fw rt4d KITSUNE v2.28
-fw rt752 MIKA v2.11
+fw rt752 MIKA v2.12
 fw rt890 MIKA v3.15
 fw uv60d KITSUNE v2.22
-note TD-H8: a first test version of MIKA can be installed from the Firmware page, for radios of the first and second generation with version 230923. It receives only: there is nothing in it that could transmit. It shows whether MIKA runs on this hardware
-note TD-H8: puts TIDRADIO's own firmware back, from the file H8_230923.BIN, to go back from MIKA or to repair the radio. The program takes only this file, unchanged, and refuses versions for other hardware. TIDRADIO doesn't offer it any more, so keep your copy
-note TD-H8: the update mode is the flashlight key held while switching on, not PTT. If an update breaks off, the same steps can be done again: the part that takes the update is never overwritten
-note TD-H8: the test version asks for the full backup first, because the factory power settings are in it
-note A full backup you gave a number counts too, such as TD-H8-1, and its date shows at the top
-note Installing and going back were tried with a simulated radio that loses and damages data and breaks off, but not on a real radio yet
+note TD-H8: the way back from the MIKA test version is easier to find. MIKA can't answer the check of the radio, and after "No radio answered" there was no way on. Now both windows say that this is normal, and offer "MIKA is on it, or it doesn't start"
+note Every radio with firmware to install: after "No radio answered" you can go on without the check, for a radio that doesn't start any more
+note TD-H8: the MIKA test version runs on a real radio. Installing it worked, the screen is right, and it receives. FM broadcast is on 8 held, not 0
+note Going back to TIDRADIO's firmware was tried with a simulated radio, and isn't confirmed on a real one yet

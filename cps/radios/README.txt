@@ -34,6 +34,7 @@ page's menu lists what they register. The file calls addRadio({...}) once, with:
                          part of the program. read(bytes) checks it and gives {name, say, ...} or throws an Err; write(that, port) does the rest, with
                          the cable too, and gives the last sentence. how is for a radio that works, dark for one that doesn't start. rt900bt.js
 
+  mute                   a sentence for the check before an install: a firmware that can be on this radio doesn't answer it. tdh8.js
   lab {id, read, run}    test programs from the list on GitHub. With write(that, port) instead of run it is a test version that is installed: then also title, button,
                          first (what to say without a full backup), say, how and dark as for mk. tdh8.js
 
